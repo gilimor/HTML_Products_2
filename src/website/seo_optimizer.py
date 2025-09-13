@@ -88,44 +88,51 @@ class SEOOptimizer:
         Returns:
             Dictionary of meta tags
         """
+        # Extract and optimize basic data
         title = page_data.get('title', '')
         description = page_data.get('description', '')
         keywords = page_data.get('keywords', [])
         language = page_data.get('language', 'he')
         
-        # Optimize title and description
         optimized_title = self.optimize_title(title)
         optimized_description = self.optimize_description(description)
-        
-        # Generate keywords string
         keywords_str = ', '.join(keywords) if keywords else ''
         
-        meta_tags = {
-            'title': optimized_title,
-            'description': optimized_description,
-            'keywords': keywords_str,
+        # Build meta tags
+        meta_tags = self._build_basic_meta_tags(optimized_title, optimized_description, keywords_str, language)
+        meta_tags.update(self._build_open_graph_tags(optimized_title, optimized_description, language))
+        meta_tags.update(self._build_twitter_card_tags(optimized_title, optimized_description))
+        
+        return meta_tags
+    
+    def _build_basic_meta_tags(self, title: str, description: str, keywords: str, language: str) -> Dict[str, str]:
+        """Build basic meta tags"""
+        return {
+            'title': title,
+            'description': description,
+            'keywords': keywords,
             'language': language,
             'robots': 'index, follow',
             'viewport': 'width=device-width, initial-scale=1.0',
             'charset': 'UTF-8'
         }
-        
-        # Add Open Graph tags
-        meta_tags.update({
-            'og:title': optimized_title,
-            'og:description': optimized_description,
+    
+    def _build_open_graph_tags(self, title: str, description: str, language: str) -> Dict[str, str]:
+        """Build Open Graph meta tags"""
+        return {
+            'og:title': title,
+            'og:description': description,
             'og:type': 'website',
             'og:locale': 'he_IL' if language == 'he' else 'en_US'
-        })
-        
-        # Add Twitter Card tags
-        meta_tags.update({
+        }
+    
+    def _build_twitter_card_tags(self, title: str, description: str) -> Dict[str, str]:
+        """Build Twitter Card meta tags"""
+        return {
             'twitter:card': 'summary_large_image',
-            'twitter:title': optimized_title,
-            'twitter:description': optimized_description
-        })
-        
-        return meta_tags
+            'twitter:title': title,
+            'twitter:description': description
+        }
     
     def generate_structured_data(self, page_data: Dict[str, Any]) -> Dict[str, Any]:
         """
@@ -321,35 +328,65 @@ Disallow: /api/
         max_score = 100
         recommendations = []
         
-        # Check title
-        title = page_data.get('title', '')
-        if title:
-            if 30 <= len(title) <= 60:
-                score += 20
-            else:
-                recommendations.append("Title should be between 30-60 characters")
-        else:
-            recommendations.append("Missing title")
+        # Check basic elements
+        title_score, title_recs = self._check_title_seo(page_data.get('title', ''))
+        score += title_score
+        recommendations.extend(title_recs)
         
-        # Check description
-        description = page_data.get('description', '')
-        if description:
-            if 120 <= len(description) <= 160:
-                score += 20
-            else:
-                recommendations.append("Description should be between 120-160 characters")
-        else:
-            recommendations.append("Missing description")
+        desc_score, desc_recs = self._check_description_seo(page_data.get('description', ''))
+        score += desc_score
+        recommendations.extend(desc_recs)
         
-        # Check keywords
-        keywords = page_data.get('keywords', [])
+        keywords_score, keywords_recs = self._check_keywords_seo(page_data.get('keywords', []))
+        score += keywords_score
+        recommendations.extend(keywords_recs)
+        
+        # Check content elements
+        content = page_data.get('content', '')
+        content_score, content_recs = self._check_content_seo(content)
+        score += content_score
+        recommendations.extend(content_recs)
+        
+        return {
+            'score': score,
+            'max_score': max_score,
+            'percentage': round((score / max_score) * 100, 1),
+            'recommendations': recommendations
+        }
+    
+    def _check_title_seo(self, title: str) -> Tuple[int, List[str]]:
+        """Check title SEO score"""
+        if not title:
+            return 0, ["Missing title"]
+        
+        if 30 <= len(title) <= 60:
+            return 20, []
+        else:
+            return 0, ["Title should be between 30-60 characters"]
+    
+    def _check_description_seo(self, description: str) -> Tuple[int, List[str]]:
+        """Check description SEO score"""
+        if not description:
+            return 0, ["Missing description"]
+        
+        if 120 <= len(description) <= 160:
+            return 20, []
+        else:
+            return 0, ["Description should be between 120-160 characters"]
+    
+    def _check_keywords_seo(self, keywords: List[str]) -> Tuple[int, List[str]]:
+        """Check keywords SEO score"""
         if keywords:
-            score += 15
+            return 15, []
         else:
-            recommendations.append("Missing keywords")
+            return 0, ["Missing keywords"]
+    
+    def _check_content_seo(self, content: str) -> Tuple[int, List[str]]:
+        """Check content SEO score"""
+        score = 0
+        recommendations = []
         
         # Check content length
-        content = page_data.get('content', '')
         if len(content) >= 300:
             score += 15
         else:
@@ -373,12 +410,7 @@ Disallow: /api/
         else:
             recommendations.append("Add internal links")
         
-        return {
-            'score': score,
-            'max_score': max_score,
-            'percentage': round((score / max_score) * 100, 1),
-            'recommendations': recommendations
-        }
+        return score, recommendations
     
     def save_sitemap(self, pages: List[Dict[str, Any]], file_path: str) -> bool:
         """

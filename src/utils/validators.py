@@ -14,6 +14,8 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Union, Tuple
 from datetime import datetime
 from utils.logger import Logger
+from utils.exceptions import ValidationError, validate_required_fields, validate_field_type, validate_string_length
+from utils.types import PostData, ProductData, MediaFileData, ConfigData, Result, is_post_data, is_product_data, is_media_file_data
 
 
 class Validators:
@@ -286,52 +288,80 @@ class Validators:
         Returns:
             Tuple of (is_valid, list_of_errors)
         """
-        errors = []
-        
-        # Required fields
+        try:
+            # Use the new validation functions
+            self._validate_post_required_fields(post_data)
+            self._validate_post_field_types(post_data)
+            self._validate_post_field_values(post_data)
+            
+            return True, []
+            
+        except ValidationError as e:
+            return False, e.errors if e.errors else [e.message]
+        except Exception as e:
+            self.logger.error(f"Unexpected validation error: {e}")
+            return False, [f"Validation error: {str(e)}"]
+    
+    def _validate_post_required_fields(self, post_data: Dict[str, Any]) -> None:
+        """Validate required fields for post data"""
         required_fields = ['post_id', 'timestamp', 'content']
-        for field in required_fields:
-            if field not in post_data or not post_data[field]:
-                errors.append(f"Missing required field: {field}")
-        
+        validate_required_fields(post_data, required_fields)
+    
+    def _validate_post_field_types(self, post_data: Dict[str, Any]) -> None:
+        """Validate field types for post data"""
         # Validate post_id
+        if 'post_id' in post_data:
+            validate_field_type(post_data, 'post_id', str)
+        
+        # Validate timestamp
+        if 'timestamp' in post_data:
+            validate_field_type(post_data, 'timestamp', (int, float))
+        
+        # Validate content
+        if 'content' in post_data:
+            validate_field_type(post_data, 'content', str)
+            validate_string_length(post_data, 'content', min_length=1)
+        
+        # Validate media_files
+        if 'media_files' in post_data:
+            validate_field_type(post_data, 'media_files', list)
+            for i, media_file in enumerate(post_data['media_files']):
+                if not isinstance(media_file, str):
+                    raise ValidationError(f"Media file {i} must be a string", field=f"media_files[{i}]")
+        
+        # Validate tags
+        if 'tags' in post_data:
+            validate_field_type(post_data, 'tags', list)
+            for i, tag in enumerate(post_data['tags']):
+                if not isinstance(tag, str):
+                    raise ValidationError(f"Tag {i} must be a string", field=f"tags[{i}]")
+    
+    def _validate_post_field_values(self, post_data: Dict[str, Any]) -> None:
+        """Validate field values for post data"""
+        # Validate post_id format
         if 'post_id' in post_data and not self.is_valid_post_id(post_data['post_id']):
-            errors.append("Invalid post_id format")
+            raise ValidationError("Invalid post_id format", field='post_id', value=post_data['post_id'])
         
         # Validate timestamp
         if 'timestamp' in post_data and not self.is_valid_timestamp(post_data['timestamp']):
-            errors.append("Invalid timestamp format")
+            raise ValidationError("Invalid timestamp format", field='timestamp', value=post_data['timestamp'])
         
-        # Validate content
-        if 'content' in post_data and not post_data['content']:
-            errors.append("Content cannot be empty")
-        
-        # Validate media_files if present
+        # Validate media files
         if 'media_files' in post_data:
-            if not isinstance(post_data['media_files'], list):
-                errors.append("media_files must be a list")
-            else:
-                for media_file in post_data['media_files']:
-                    if not isinstance(media_file, str):
-                        errors.append("All media files must be strings")
-                    elif not self.is_valid_file_path(media_file):
-                        errors.append(f"Invalid media file path: {media_file}")
+            for i, media_file in enumerate(post_data['media_files']):
+                if not self.is_valid_file_path(media_file):
+                    raise ValidationError(f"Invalid media file path: {media_file}", field=f"media_files[{i}]", value=media_file)
         
-        # Validate tags if present
+        # Validate tags
         if 'tags' in post_data:
-            if not isinstance(post_data['tags'], list):
-                errors.append("tags must be a list")
-            else:
-                for tag in post_data['tags']:
-                    if not self.is_valid_tag(tag):
-                        errors.append(f"Invalid tag format: {tag}")
+            for i, tag in enumerate(post_data['tags']):
+                if not self.is_valid_tag(tag):
+                    raise ValidationError(f"Invalid tag format: {tag}", field=f"tags[{i}]", value=tag)
         
-        # Validate category if present
+        # Validate category
         if 'category' in post_data and post_data['category']:
             if not self.is_valid_category(post_data['category']):
-                errors.append("Invalid category format")
-        
-        return len(errors) == 0, errors
+                raise ValidationError("Invalid category format", field='category', value=post_data['category'])
     
     def validate_config_data(self, config_data: Dict[str, Any]) -> Tuple[bool, List[str]]:
         """
@@ -375,6 +405,103 @@ class Validators:
                     errors.append(f"Invalid log level. Must be one of: {valid_levels}")
         
         return len(errors) == 0, errors
+    
+    def validate_post_data_typed(self, post_data: Any) -> Result[PostData]:
+        """
+        Validate post data with typed result
+        
+        Args:
+            post_data: Data to validate
+            
+        Returns:
+            Result containing PostData or error
+        """
+        try:
+            if not is_post_data(post_data):
+                return Result.failure("Invalid post data structure")
+            
+            # Convert to PostData type
+            typed_data = PostData(post_data)
+            
+            # Validate using existing method
+            is_valid, errors = self.validate_post_data(typed_data)
+            if not is_valid:
+                return Result.failure(f"Validation failed: {', '.join(errors)}")
+            
+            return Result.success(typed_data)
+            
+        except Exception as e:
+            return Result.failure(f"Validation error: {str(e)}")
+    
+    def validate_product_data_typed(self, product_data: Any) -> Result[ProductData]:
+        """
+        Validate product data with typed result
+        
+        Args:
+            product_data: Data to validate
+            
+        Returns:
+            Result containing ProductData or error
+        """
+        try:
+            if not is_product_data(product_data):
+                return Result.failure("Invalid product data structure")
+            
+            # Convert to ProductData type
+            typed_data = ProductData(product_data)
+            
+            # Basic validation
+            if not typed_data.get('name'):
+                return Result.failure("Product name is required")
+            
+            if not typed_data.get('description'):
+                return Result.failure("Product description is required")
+            
+            if not isinstance(typed_data.get('price'), (int, float)):
+                return Result.failure("Product price must be a number")
+            
+            if typed_data.get('price', 0) < 0:
+                return Result.failure("Product price cannot be negative")
+            
+            return Result.success(typed_data)
+            
+        except Exception as e:
+            return Result.failure(f"Validation error: {str(e)}")
+    
+    def validate_media_file_data_typed(self, media_data: Any) -> Result[MediaFileData]:
+        """
+        Validate media file data with typed result
+        
+        Args:
+            media_data: Data to validate
+            
+        Returns:
+            Result containing MediaFileData or error
+        """
+        try:
+            if not is_media_file_data(media_data):
+                return Result.failure("Invalid media file data structure")
+            
+            # Convert to MediaFileData type
+            typed_data = MediaFileData(media_data)
+            
+            # Basic validation
+            if not typed_data.get('filename'):
+                return Result.failure("Filename is required")
+            
+            if not typed_data.get('file_path'):
+                return Result.failure("File path is required")
+            
+            if not isinstance(typed_data.get('file_size'), int):
+                return Result.failure("File size must be an integer")
+            
+            if typed_data.get('file_size', 0) < 0:
+                return Result.failure("File size cannot be negative")
+            
+            return Result.success(typed_data)
+            
+        except Exception as e:
+            return Result.failure(f"Validation error: {str(e)}")
 
 
 def main():

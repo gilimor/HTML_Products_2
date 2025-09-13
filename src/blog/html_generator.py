@@ -194,6 +194,17 @@ class HTMLGenerator:
     
     def _generate_post_preview_html(self, post: Dict[str, Any]) -> str:
         """Generate HTML for post preview in index"""
+        # Extract post data
+        post_data = self._extract_post_preview_data(post)
+        
+        # Generate HTML components
+        preview_image = self._generate_preview_image(post_data['media_files'])
+        tags_html = self._generate_tags_html(post_data['tags'])
+        
+        return self._build_post_preview_html(post_data, preview_image, tags_html)
+    
+    def _extract_post_preview_data(self, post: Dict[str, Any]) -> Dict[str, Any]:
+        """Extract data needed for post preview"""
         post_id = post.get('post_id', '')
         title = post.get('title', '')
         content = post.get('content', '')
@@ -209,29 +220,47 @@ class HTMLGenerator:
         # Truncate content
         preview_content = self.helpers.truncate_text(content, 200)
         
-        # Get first image for preview
-        preview_image = ""
+        return {
+            'post_id': post_id,
+            'title': title,
+            'preview_content': preview_content,
+            'formatted_date': formatted_date,
+            'category': category,
+            'media_files': media_files,
+            'tags': tags
+        }
+    
+    def _generate_preview_image(self, media_files: List[str]) -> str:
+        """Generate preview image HTML"""
         for media_file in media_files:
             if self.helpers.is_image_file(media_file):
-                preview_image = f'<img src="{media_file}" alt="תמונה" class="preview-image">'
-                break
+                return f'<img src="{media_file}" alt="תמונה" class="preview-image">'
+        return ""
+    
+    def _generate_tags_html(self, tags: List[str]) -> str:
+        """Generate tags HTML"""
+        if not tags:
+            return ""
         
-        # Generate tags HTML
         tags_html = ""
-        if tags:
-            for tag in tags[:3]:  # Show only first 3 tags
-                tags_html += f'<span class="tag">{tag}</span>'
+        for tag in tags[:3]:  # Show only first 3 tags
+            tags_html += f'<span class="tag">{tag}</span>'
+        return tags_html
+    
+    def _build_post_preview_html(self, post_data: Dict[str, Any], preview_image: str, tags_html: str) -> str:
+        """Build the complete post preview HTML"""
+        category_html = f'<span class="post-category">{post_data["category"]}</span>' if post_data['category'] else ''
         
         return f"""
         <article class="post-preview">
-            <a href="posts/{post_id}.html" class="post-link">
+            <a href="posts/{post_data['post_id']}.html" class="post-link">
                 {preview_image}
                 <div class="post-preview-content">
-                    <h2 class="post-preview-title">{title}</h2>
-                    <p class="post-preview-text">{preview_content}</p>
+                    <h2 class="post-preview-title">{post_data['title']}</h2>
+                    <p class="post-preview-text">{post_data['preview_content']}</p>
                     <div class="post-preview-meta">
-                        <span class="post-date">{formatted_date}</span>
-                        {f'<span class="post-category">{category}</span>' if category else ''}
+                        <span class="post-date">{post_data['formatted_date']}</span>
+                        {category_html}
                     </div>
                     <div class="post-tags">
                         {tags_html}
@@ -247,30 +276,48 @@ class HTMLGenerator:
         
         pagination_html = '<div class="pagination">'
         
-        # Previous page
-        if page > 1:
-            prev_page = page - 1
-            if prev_page == 1:
-                pagination_html += f'<a href="index.html" class="page-link">← הקודם</a>'
-            else:
-                pagination_html += f'<a href="index_{prev_page}.html" class="page-link">← הקודם</a>'
+        # Add previous page link
+        pagination_html += self._generate_previous_page_link(page)
         
-        # Page numbers
-        for p in range(1, total_pages + 1):
-            if p == page:
-                pagination_html += f'<span class="page-link current">{p}</span>'
-            elif p == 1:
-                pagination_html += f'<a href="index.html" class="page-link">{p}</a>'
-            else:
-                pagination_html += f'<a href="index_{p}.html" class="page-link">{p}</a>'
+        # Add page numbers
+        pagination_html += self._generate_page_numbers(page, total_pages)
         
-        # Next page
-        if page < total_pages:
-            next_page = page + 1
-            pagination_html += f'<a href="index_{next_page}.html" class="page-link">הבא →</a>'
+        # Add next page link
+        pagination_html += self._generate_next_page_link(page, total_pages)
         
         pagination_html += '</div>'
         return pagination_html
+    
+    def _generate_previous_page_link(self, page: int) -> str:
+        """Generate previous page link"""
+        if page <= 1:
+            return ""
+        
+        prev_page = page - 1
+        if prev_page == 1:
+            return '<a href="index.html" class="page-link">← הקודם</a>'
+        else:
+            return f'<a href="index_{prev_page}.html" class="page-link">← הקודם</a>'
+    
+    def _generate_page_numbers(self, page: int, total_pages: int) -> str:
+        """Generate page number links"""
+        page_numbers = ""
+        for p in range(1, total_pages + 1):
+            if p == page:
+                page_numbers += f'<span class="page-link current">{p}</span>'
+            elif p == 1:
+                page_numbers += f'<a href="index.html" class="page-link">{p}</a>'
+            else:
+                page_numbers += f'<a href="index_{p}.html" class="page-link">{p}</a>'
+        return page_numbers
+    
+    def _generate_next_page_link(self, page: int, total_pages: int) -> str:
+        """Generate next page link"""
+        if page >= total_pages:
+            return ""
+        
+        next_page = page + 1
+        return f'<a href="index_{next_page}.html" class="page-link">הבא →</a>'
     
     def _format_content(self, content: str) -> str:
         """Format post content for HTML display"""
