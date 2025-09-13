@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="icon" href="../assets/favicon/icon-192.png" sizes="192x192" />
+    <link rel="icon" href="../assets/favicon/icon-512.png" sizes="512x512" />
+    <title>מוצר — Limor Shaked</title>
+    <meta name="description" content="דף פרטי מוצר בקטלוג Limor Shaked." />
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body class="he">
+    <header class="site-header" role="banner">
+      <div class="brand">
+        <a href="./index.html" aria-label="חזרה לקטלוג">Limor Shaked</a>
+        <span class="tagline">טיפוח עור חדשני — יופי נצחי</span>
+      </div>
+      <nav class="site-nav" aria-label="ניווט ראשי">
+        <a href="./index.html">קטלוג</a>
+        <a href="./about.html">אודות</a>
+        <a href="./professional.html">מקצועי</a>
+        <a href="./faq.html">שאלות נפוצות</a>
+        <a href="./marketing.html">שיווק</a>
+        <a class="lang-switch" id="lang-switch" href="../en/product.html" hreflang="en">EN</a>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <article id="product" itemscope itemtype="https://schema.org/Product">
+        <header>
+          <h1 id="product-name" itemprop="name"></h1>
+          <p id="product-subtitle" class="subtitle"></p>
+          <p id="product-tagline" class="tagline-line"></p>
+        </header>
+
+        <figure class="product-hero">
+          <img id="img-front" src="" alt="" itemprop="image" />
+          <figcaption id="img-alt">תמונה</figcaption>
+        </figure>
+
+        <section>
+          <h2>יתרונות</h2>
+          <ul id="benefits"></ul>
+        </section>
+
+        <section>
+          <h2>הוראות שימוש</h2>
+          <p id="directions"></p>
+        </section>
+
+        <section>
+          <h2>רכיבים פעילים עיקריים</h2>
+          <ul id="key-actives"></ul>
+        </section>
+
+        <section>
+          <h2>INCI</h2>
+          <p id="inci" class="mono"></p>
+        </section>
+
+        <section>
+          <h2>אזהרות</h2>
+          <p id="warnings"></p>
+        </section>
+
+        <footer class="product-footer">
+          <span id="volume" class="pill"></span>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <small>© Limor Shaked — Innovative Skincare</small>
+    </footer>
+
+    <script src="../assets/app.js" defer></script>
+  </body>
+  </html>

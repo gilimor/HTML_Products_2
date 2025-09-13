@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>דוגמה מפורטת לתסריט טיקטוק - לימור שקד</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            border-radius: 15px;
+            color: white;
+        }
+        
+        .script-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid #ff6b6b;
+        }
+        
+        .timing {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #1976d2;
+            font-size: 1.1em;
+        }
+        
+        .visual-instruction {
+            background: #f3e5f5;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            color: #7b1fa2;
+            font-weight: bold;
+        }
+        
+        .audio-info {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+        
+        .text-overlay {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            color: #e65100;
+            font-weight: bold;
+        }
+        
+        .camera-instruction {
+            background: #fce4ec;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            color: #c2185b;
+            font-weight: bold;
+        }
+        
+        .lighting-instruction {
+            background: #e0f2f1;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            color: #00695c;
+            font-weight: bold;
+        }
+        
+        .action-instruction {
+            background: #f1f8e9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            color: #558b2f;
+            font-weight: bold;
+        }
+        
+        .effect-instruction {
+            background: #f9fbe7;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            color: #827717;
+            font-weight: bold;
+        }
+        
+        .production-notes {
+            background: #fff3e0;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border-left: 5px solid #ff9800;
+        }
+        
+        .production-notes h3 {
+            margin-top: 0;
+            color: #e65100;
+            font-size: 1.5em;
+        }
+        
+        .equipment-list {
+            background: #e8f5e8;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .editing-notes {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .hashtags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .hashtag {
+            background: #e9ecef;
+            color: #495057;
+            padding: 8px 12px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .viral-tips {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .tip-card {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎬 דוגמה מפורטת לתסריט טיקטוק</h1>
+            <p>לימור שקד - קליניקה לטיפולי עור מתקדמים</p>
+            <p>תסריט מלא עם הוראות הפקה מפורטות</p>
+        </div>
+        
+        <div class="viral-tips">
+            <h3>💡 טיפים ליצירת סרטון ויראלי</h3>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <strong>הוק חזק</strong><br>
+                    התחילו עם שאלה מעוררת סקרנות או עובדה מפתיעה תוך 3 שניות
+                </div>
+                <div class="tip-card">
+                    <strong>תוכן מהיר</strong><br>
+                    העבירו את המסר במהירות - כל 3-5 שניות משהו חדש
+                </div>
+                <div class="tip-card">
+                    <strong>אינטראקציה</strong><br>
+                    שאלו שאלות, הזמינו לתגובות, יצרו מעורבות
+                </div>
+                <div class="tip-card">
+                    <strong>מוזיקה טרנדית</strong><br>
+                    השתמשו במוזיקה פופולרית שמתאימה לתוכן
+                </div>
+            </div>
+        </div>
+        
+        <div class="script-section">
+            <h2>📋 תסריט: POV שגרת טיפוח - תאי גלואו</h2>
+            <p><strong>יום:</strong> 1 | <strong>שבוע:</strong> 1 | <strong>נושא:</strong> היכרות עם המוצרים</p>
+            <p><strong>פורמט:</strong> POV Skincare Routine | <strong>אורך:</strong> 30 שניות</p>
+            
+            <div class="timing">0-2s: הוק</div>
+            <div class="visual-instruction">לימור מסתכלת למצלמה</div>
+            <div class="text-overlay">POV: איך אני עושה שגרת טיפוח</div>
+            <div class="audio-info">התחלת המוזיקה: "Get Ready With Me - Trending Audio"</div>
+            <div class="camera-instruction">זום קרוב על הפנים</div>
+            <div class="lighting-instruction">תאורה טבעית, רכה</div>
+            
+            <div class="timing">2-8s: שלב 1 - ניקוי</div>
+            <div class="visual-instruction">לימור מנקה את הפנים עם קצף ניקוי</div>
+            <div class="text-overlay">שלב 1: ניקוי עמוק</div>
+            <div class="audio-info">מוזיקה מתגברת</div>
+            <div class="camera-instruction">POV - נקודת מבט ראשונה</div>
+            <div class="lighting-instruction">תאורה בהירה</div>
+            <div class="action-instruction">תנועות עגולות עדינות</div>
+            
+            <div class="timing">8-14s: שלב 2 - טונר</div>
+            <div class="visual-instruction">מריחת טונר עם כותנה</div>
+            <div class="text-overlay">שלב 2: איזון pH</div>
+            <div class="audio-info">מוזיקה מתגברת</div>
+            <div class="camera-instruction">זום על הידיים</div>
+            <div class="lighting-instruction">תאורה טבעית</div>
+            <div class="action-instruction">טפיחות עדינות</div>
+            
+            <div class="timing">14-20s: שלב 3 - סרום</div>
+            <div class="visual-instruction">מריחת סרום ויטמין C (תאי גלואו)</div>
+            <div class="text-overlay">שלב 3: זוהר מיידי</div>
+            <div class="audio-info">שיא המוזיקה</div>
+            <div class="camera-instruction">זום על הפנים</div>
+            <div class="lighting-instruction">תאורה זוהרת</div>
+            <div class="action-instruction">עיסוי עדין</div>
+            <div class="effect-instruction">אפקט זוהר על הסרום</div>
+            
+            <div class="timing">20-26s: שלב 4 - קרם</div>
+            <div class="visual-instruction">מריחת קרם לחות</div>
+            <div class="text-overlay">שלב 4: לחות עמוקה</div>
+            <div class="audio-info">מוזיקה מתגברת</div>
+            <div class="camera-instruction">POV מלא</div>
+            <div class="lighting-instruction">תאורה רכה</div>
+            <div class="action-instruction">תנועות עגולות</div>
+            
+            <div class="timing">26-30s: תוצאה + CTA</div>
+            <div class="visual-instruction">תוצאה - עור זוהר</div>
+            <div class="text-overlay">תוצאה: עור מושלם!</div>
+            <div class="audio-info">סיום המוזיקה</div>
+            <div class="camera-instruction">זום קרוב על התוצאה</div>
+            <div class="lighting-instruction">תאורה זוהרת</div>
+            <div class="action-instruction">חיוך למצלמה</div>
+            <div class="effect-instruction">אפקטי זוהר וניצוצות</div>
+        </div>
+        
+        <div class="production-notes">
+            <h3>📋 הוראות הפקה מפורטות</h3>
+            
+            <div class="equipment-list">
+                <h4>🎥 ציוד נדרש:</h4>
+                <ul>
+                    <li>טלפון עם מצלמה איכותית (iPhone 12 ומעלה או Samsung Galaxy S21 ומעלה)</li>
+                    <li>תאורה טבעית או טבעת תאורה</li>
+                    <li>מעמד לטלפון</li>
+                    <li>רקע נקי ופשוט</li>
+                    <li>כל מוצרי הטיפוח מוכנים מראש</li>
+                </ul>
+            </div>
+            
+            <div class="editing-notes">
+                <h4>✂️ הוראות עריכה:</h4>
+                <ul>
+                    <li>מעברים מהירים בין השלבים (0.5 שניות)</li>
+                    <li>אפקטי זוהר על התוצאה הסופית</li>
+                    <li>טקסט גדול ובולט עם צל</li>
+                    <li>מוזיקה מסונכרנת עם התנועות</li>
+                    <li>זום חלק על התוצאה</li>
+                </ul>
+            </div>
+            
+            <div class="equipment-list">
+                <h4>🎵 מוזיקה וסאונד:</h4>
+                <ul>
+                    <li>התחלה רכה (0-2s)</li>
+                    <li>מוזיקה מתגברת (2-14s)</li>
+                    <li>שיא המוזיקה (14-20s)</li>
+                    <li>מוזיקה מתגברת (20-26s)</li>
+                    <li>סיום חזק (26-30s)</li>
+                </ul>
+            </div>
+            
+            <div class="editing-notes">
+                <h4>📱 פלטפורמות עריכה מומלצות:</h4>
+                <ul>
+                    <li>CapCut (חינמי, קל לשימוש)</li>
+                    <li>InShot (חינמי, אפקטים רבים)</li>
+                    <li>Adobe Premiere Rush (מקצועי)</li>
+                    <li>Final Cut Pro (Mac בלבד)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="hashtags">
+            <span class="hashtag">#לימורשקד</span>
+            <span class="hashtag">#limorshaked</span>
+            <span class="hashtag">#תאיגלואו</span>
+            <span class="hashtag">#ויטמיןC</span>
+            <span class="hashtag">#שגרתטיפוח</span>
+            <span class="hashtag">#skincareroutine</span>
+            <span class="hashtag">#beauty</span>
+            <span class="hashtag">#viral</span>
+            <span class="hashtag">#fyp</span>
+            <span class="hashtag">#foryou</span>
+        </div>
+    </div>
+</body>
+</html>
+
+

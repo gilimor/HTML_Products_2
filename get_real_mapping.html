@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Extract Real Mapping Data</title>
+    <meta charset="utf-8">
+</head>
+<body>
+    <h1>חילוץ נתוני המיון האמיתיים</h1>
+    <p>לחץ על הכפתור למטה כדי לחלץ את נתוני המיון האמיתיים</p>
+    
+    <button onclick="extractMapping()" style="padding: 20px; font-size: 18px; background: #4CAF50; color: white; border: none; border-radius: 5px;">
+        חלץ נתוני מיון
+    </button>
+    
+    <div id="result" style="margin-top: 20px; padding: 20px; background: #f0f0f0; border-radius: 5px;"></div>
+    
+    <script>
+        function extractMapping() {
+            // Load the mapping from localStorage
+            const mapping = JSON.parse(localStorage.getItem('imageMapping') || '{}');
+            const learningData = JSON.parse(localStorage.getItem('learningData') || '{}');
+            const colorLearning = JSON.parse(localStorage.getItem('colorLearning') || '{}');
+            
+            const result = {
+                mapping: mapping,
+                learningData: learningData,
+                colorLearning: colorLearning,
+                totalSorted: Object.keys(mapping).length
+            };
+            
+            // Display the data
+            document.getElementById('result').innerHTML = `
+                <h3>נתוני מיון:</h3>
+                <p><strong>תמונות ממוינות:</strong> ${result.totalSorted}</p>
+                <p><strong>נתוני למידה:</strong> ${Object.keys(learningData).length} תמונות</p>
+                <p><strong>נתוני צבעים:</strong> ${Object.keys(colorLearning).length} מוצרים</p>
+                
+                <h4>פירוט לפי מוצר:</h4>
+                <pre id="mappingDetails"></pre>
+                
+                <button onclick="downloadData()" style="padding: 10px; background: #2196F3; color: white; border: none; border-radius: 3px; margin-top: 10px;">
+                    הורד נתונים כ-JSON
+                </button>
+            `;
+            
+            // Show mapping details
+            const counts = {};
+            for (const [filename, productId] of Object.entries(mapping)) {
+                counts[productId] = (counts[productId] || 0) + 1;
+            }
+            
+            let details = '';
+            for (const [productId, count] of Object.entries(counts)) {
+                details += `מוצר ${productId}: ${count} תמונות\n`;
+            }
+            document.getElementById('mappingDetails').textContent = details;
+            
+            // Store data globally for download
+            window.mappingData = result;
+        }
+        
+        function downloadData() {
+            if (!window.mappingData) {
+                alert('אין נתונים להורדה. לחץ קודם על "חלץ נתוני מיון"');
+                return;
+            }
+            
+            const dataStr = JSON.stringify(window.mappingData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'real_mapping_data.json';
+            a.click();
+            
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

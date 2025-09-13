@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Sorter - Limor Shaked</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f5f5f5; direction: rtl; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .header { text-align: center; margin-bottom: 20px; }
+        .progress { margin-bottom: 20px; }
+        .progress-bar { width: 100%; height: 20px; background: #ddd; border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: #4CAF50; transition: width 0.3s; }
+        .stats { display: flex; justify-content: space-around; margin-bottom: 20px; }
+        .stat { text-align: center; }
+        .stat-number { font-size: 24px; font-weight: bold; color: #333; }
+        .stat-label { font-size: 12px; color: #666; }
+        .filename { background: #f0f0f0; padding: 10px; border-radius: 5px; margin-bottom: 15px; font-family: monospace; }
+        .image-container { 
+            display: inline-block;
+            margin-bottom: 20px; 
+            position: relative;
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .image-display { 
+            position: relative;
+            display: inline-block;
+        }
+        .image-display img { 
+            max-width: 100%; 
+            max-height: 500px; 
+            border: 3px solid #fff; 
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            display: block;
+        }
+        .controls-left, .controls-right { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 6px; 
+            width: 120px;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+        .controls-left { 
+            left: -165px;
+        }
+        .controls-right { 
+            right: -165px;
+        }
+        .btn-product { 
+            margin: 2px 0; 
+            font-size: 11px;
+            padding: 5px 8px;
+            background: rgba(255, 255, 255, 0.98);
+            border: 2px solid rgba(0, 0, 0, 0.15);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(8px);
+            border-radius: 8px;
+            font-weight: bold;
+            min-width: 100px;
+        }
+        .btn-recommendation {
+            background: #4CAF50 !important;
+            color: white !important;
+            font-weight: bold !important;
+            margin-bottom: 10px !important;
+            box-shadow: 0 8px 16px rgba(76, 175, 80, 0.4) !important;
+            border: 2px solid #45a049 !important;
+        }
+        .btn-recommendation:hover {
+            background: #45a049 !important;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(76, 175, 80, 0.5) !important;
+        }
+        .btn { padding: 10px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .btn-product { 
+            color: white; 
+            font-weight: bold; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        .btn-product:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+        }
+        .btn-product:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .btn-0 { background: linear-gradient(135deg, #FF69B4, #FF1493) !important; } /* thai-glow-serum - hot pink gradient */
+        .btn-1 { background: linear-gradient(135deg, #32CD32, #228B22) !important; } /* bangkok-renew - lime green gradient */
+        .btn-2 { background: linear-gradient(135deg, #8A2BE2, #4B0082) !important; } /* pai-neck - blue violet gradient */
+        .btn-3 { background: linear-gradient(135deg, #4169E1, #0000CD) !important; } /* chang-mai-spf - royal blue gradient */
+        .btn-4 { background: linear-gradient(135deg, #00BFFF, #1E90FF) !important; } /* chang-rai-foam - deep sky blue gradient */
+        .btn-5 { background: linear-gradient(135deg, #FF8C00, #FF7F50) !important; } /* krabi-fade - dark orange gradient */
+        .btn-6 { background: linear-gradient(135deg, #A0522D, #8B4513) !important; } /* khao-sok-relax - sienna gradient */
+        .btn-7 { background: linear-gradient(135deg, #FFD700, #FFA500) !important; } /* ko-pha-ngan-hydrate - gold gradient */
+        .btn-8 { background: linear-gradient(135deg, #00FF7F, #00CED1) !important; } /* ko-chang-acurenew - spring green gradient */
+        .btn-9 { background: linear-gradient(135deg, #708090, #2F4F4F) !important; } /* ko-samui-skin-tight - slate gray gradient */
+        .btn-11 { background: linear-gradient(135deg, #FFB6C1, #FF69B4) !important; } /* koh-phi-phi-clear - light pink gradient */
+        .btn-mix { background: #FF9800; color: white; }
+        .btn-nav { background: #2196F3; color: white; }
+        .btn-action { background: #9C27B0; color: white; }
+        .recommendation { background: #fff3cd; border: 2px solid #ffc107; padding: 10px; border-radius: 5px; margin-bottom: 15px; text-align: center; }
+        .recommendation strong { color: #856404; }
+        .navigation { display: flex; justify-content: space-between; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Image Sorter - Limor Shaked</h1>
+            <p>מקלדת: 0-9 למוצרים | M למיקס | חצים לניווט | רווח לתמונה הבאה לא ממוינת</p>
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number" id="currentIndex">0</div>
+                <div class="stat-label">נוכחי</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" id="totalImages">0</div>
+                <div class="stat-label">סה"כ</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" id="sortedCount">0</div>
+                <div class="stat-label">ממוין</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" id="remainingCount">0</div>
+                <div class="stat-label">נותר</div>
+            </div>
+        </div>
+
+        <div class="filename" id="filename">Loading...</div>
+
+        <div class="recommendation" id="recommendation" style="display: none;">
+            <strong>🤖 המלצת AI:</strong> <span id="recommendationText"></span>
+            <br><button class="btn btn-action" onclick="acceptRecommendation()" style="margin-top: 5px;">קבל המלצה</button>
+        </div>
+
+        <div class="image-container">
+            <div class="controls-left">
+                <button class="btn btn-product btn-recommendation" onclick="assignToProduct(currentRecommendation)" style="background: #4CAF50; color: white; font-weight: bold; margin-bottom: 10px;">
+                    ✓ המלצת AI
+                </button>
+                <button class="btn btn-product btn-1" onclick="assignToProduct(1)">1 - בנגקוק</button>
+                <button class="btn btn-product btn-2" onclick="assignToProduct(2)">2 - פיי</button>
+                <button class="btn btn-product btn-3" onclick="assignToProduct(3)">3 - ציאנג מאי</button>
+                <button class="btn btn-product btn-4" onclick="assignToProduct(4)">4 - ציאנג ראי</button>
+                <button class="btn btn-product btn-5" onclick="assignToProduct(5)">5 - קראבי</button>
+                <button class="btn btn-product btn-6" onclick="assignToProduct(6)">6 - קאו סוק</button>
+            </div>
+            
+            <div class="image-display">
+                <img id="currentImage" src="" alt="Current image" style="display: none;">
+                <div id="loadingMessage">Loading images...</div>
+            </div>
+            
+            <div class="controls-right">
+                <button class="btn btn-product btn-7" onclick="assignToProduct(7)">7 - קו פאנגן</button>
+                <button class="btn btn-product btn-8" onclick="assignToProduct(8)">8 - קו צאנג</button>
+                <button class="btn btn-product btn-9" onclick="assignToProduct(9)">9 - קו סמוי</button>
+                <button class="btn btn-product btn-0" onclick="assignToProduct(0)">0 - תאי גלו</button>
+                <button class="btn btn-product btn-11" onclick="assignToProduct(11)">- - קו פי פי</button>
+                <button class="btn btn-mix" onclick="assignToProduct(12)">מיקס - מספר מוצרים</button>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="btn btn-nav" onclick="previousImage()">הקודם</button>
+            <button class="btn btn-nav" onclick="nextUnsorted()">הבא לא ממוין</button>
+            <button class="btn btn-nav" onclick="nextImage()">הבא</button>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="btn btn-action" onclick="downloadMapping()">הורד CSV</button>
+            <button class="btn btn-action" onclick="generateMoveScript()">צור PowerShell</button>
+            <button class="btn btn-action" onclick="clearMapping()" style="background: #dc3545;">נקה הכל</button>
+        </div>
+    </div>
+
+    <script>
+        // Load images dynamically from JSON
+        let images = [];
+        
+        // Load images from JSON file
+        fetch('images_list.json')
+            .then(response => response.json())
+            .then(data => {
+                images = data.images;
+                console.log('Loaded', images.length, 'images');
+                
+                // Load saved mapping from localStorage
+                const savedMapping = localStorage.getItem('imageMapping');
+                if (savedMapping) {
+                    mapping = JSON.parse(savedMapping);
+                    sortedCount = Object.keys(mapping).length;
+                    console.log('Loaded', sortedCount, 'saved classifications');
+                }
+                
+                // Load learning data from localStorage
+                const savedLearning = localStorage.getItem('learningData');
+                if (savedLearning) {
+                    learningData = JSON.parse(savedLearning);
+                    console.log('Loaded learning data:', learningData);
+                }
+                
+                // Load color learning data from localStorage
+                const savedColorLearning = localStorage.getItem('colorLearning');
+                if (savedColorLearning) {
+                    colorLearning = JSON.parse(savedColorLearning);
+                    console.log('Loaded color learning data:', colorLearning);
+                }
+                
+                updateDisplay();
+            })
+            .catch(error => {
+                console.error('Error loading images:', error);
+                // Fallback to empty array
+                images = [];
+                updateDisplay();
+            });
+        
+        let currentIndex = 0;
+        let mapping = {};
+        let sortedCount = 0;
+        let learningData = {}; // Store learning data for better recommendations
+        let colorLearning = {}; // Store color learning data
+
+        const productNames = {
+            0: 'תאי גלו', 1: 'בנגקוק', 2: 'פיי', 3: 'ציאנג מאי',
+            4: 'ציאנג ראי', 5: 'קראבי', 6: 'קאו סוק', 7: 'קו פאנגן',
+            8: 'קו צאנג', 9: 'קו סמוי', 11: 'קו פי פי', 12: 'מיקס'
+        };
+
+        // AI Recommendation patterns based on image analysis
+        const recommendationPatterns = {
+            // Color-based patterns (dominant colors in images)
+            'pink': [0, 11], // thai-glow-serum, koh-phi-phi-clear
+            'purple': [2, 3], // pai-neck, chang-mai-spf
+            'blue': [4, 9], // chang-rai-foam, ko-samui-skin-tight
+            'green': [1, 8], // bangkok-renew, ko-chang-acurenew
+            'orange': [5, 7], // krabi-fade, ko-pha-ngan-hydrate
+            'brown': [6], // khao-sok-relax
+            
+            // Text-based patterns (common words in product names)
+            'bangkok': [1],
+            'pai': [2],
+            'chang': [3, 4, 8],
+            'krabi': [5],
+            'khao': [6],
+            'ko': [7, 8, 9, 11],
+            'thai': [0],
+            'koh': [11],
+            
+            // Product type patterns
+            'spf': [3],
+            'foam': [4],
+            'fade': [5],
+            'relax': [6],
+            'hydrate': [7],
+            'renew': [1, 8],
+            'tight': [9],
+            'glow': [0],
+            'clear': [11]
+        };
+
+        let currentRecommendation = null;
+
+        function generateRecommendation(filename) {
+            const lowerFilename = filename.toLowerCase();
+            let recommendations = [];
+            
+            // Check for text patterns (most reliable)
+            for (const [pattern, products] of Object.entries(recommendationPatterns)) {
+                if (lowerFilename.includes(pattern)) {
+                    recommendations = recommendations.concat(products);
+                }
+            }
+            
+            // Check learning data for similar filenames (but with lower weight)
+            for (const [learnedFilename, learnedProduct] of Object.entries(learningData)) {
+                if (filename.includes(learnedFilename) || learnedFilename.includes(filename)) {
+                    // Add with lower weight to avoid bias from recent choices
+                    recommendations.push(learnedProduct);
+                    recommendations.push(learnedProduct); // Double weight for exact matches
+                }
+            }
+            
+            // Analyze image colors for recommendation (NEW!)
+            const colorRecommendation = analyzeImageColorsForRecommendation();
+            if (colorRecommendation !== null) {
+                recommendations.push(colorRecommendation);
+                recommendations.push(colorRecommendation); // Higher weight for color analysis
+            }
+            
+            // If no patterns found, provide recommendation based on image number
+            if (recommendations.length === 0) {
+                const imageNumber = parseInt(filename.match(/\d+/)?.[0] || '0');
+                const productIds = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11];
+                recommendations = [productIds[imageNumber % productIds.length]];
+            }
+            
+            // Remove duplicates and return most common
+            const counts = {};
+            recommendations.forEach(id => counts[id] = (counts[id] || 0) + 1);
+            
+            const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+            const result = sorted.length > 0 ? parseInt(sorted[0][0]) : null;
+            
+            // Debug logging
+            console.log('Filename:', filename, 'Recommendation:', result, 'Patterns found:', recommendations, 'Color analysis:', colorRecommendation);
+            
+            return result;
+        }
+
+        function analyzeImageColorsForRecommendation() {
+            const img = document.getElementById('currentImage');
+            if (!img.complete || img.naturalWidth === 0) return null;
+            
+            // Quick color analysis for recommendation
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 100;
+            canvas.height = 100;
+            
+            ctx.drawImage(img, 0, 0, 100, 100);
+            const imageData = ctx.getImageData(0, 0, 100, 100);
+            const data = imageData.data;
+            
+            const colorCounts = {};
+            
+            // Sample colors from center area
+            for (let i = 0; i < data.length; i += 16) { // Sample every 4th pixel
+                const r = Math.floor(data[i] / 32) * 32;
+                const g = Math.floor(data[i + 1] / 32) * 32;
+                const b = Math.floor(data[i + 2] / 32) * 32;
+                const a = data[i + 3];
+                
+                // Skip transparent or very light pixels
+                if (a < 100 || (r > 240 && g > 240 && b > 240)) continue;
+                
+                const colorKey = `${r},${g},${b}`;
+                colorCounts[colorKey] = (colorCounts[colorKey] || 0) + 1;
+            }
+            
+            // Find dominant color
+            let maxCount = 0;
+            let dominantColor = null;
+            for (const [color, count] of Object.entries(colorCounts)) {
+                if (count > maxCount) {
+                    maxCount = count;
+                    dominantColor = color;
+                }
+            }
+            
+            if (!dominantColor) return null;
+            
+            // Match color to product based on learned colors
+            const [r, g, b] = dominantColor.split(',').map(Number);
+            const hsl = rgbToHsl(r, g, b);
+            
+            // Find best matching product based on color similarity
+            let bestMatch = null;
+            let bestScore = 0;
+            
+            for (const [productId, colors] of Object.entries(colorLearning)) {
+                for (const [learnedColor, count] of Object.entries(colors)) {
+                    const [lr, lg, lb] = learnedColor.split(',').map(Number);
+                    const lhsl = rgbToHsl(lr, lg, lb);
+                    
+                    // Calculate color similarity score
+                    const hDiff = Math.abs(hsl.h - lhsl.h);
+                    const sDiff = Math.abs(hsl.s - lhsl.s);
+                    const lDiff = Math.abs(hsl.l - lhsl.l);
+                    
+                    const score = (100 - hDiff) + (100 - sDiff) + (100 - lDiff) + count;
+                    
+                    if (score > bestScore) {
+                        bestScore = score;
+                        bestMatch = parseInt(productId);
+                    }
+                }
+            }
+            
+            return bestMatch;
+        }
+
+        function updateDisplay() {
+            if (images.length === 0) return;
+            
+            const img = document.getElementById('currentImage');
+            const filename = document.getElementById('filename');
+            const currentImage = images[currentIndex];
+            
+            // Load image
+            img.src = 'images/MIX/' + currentImage;
+            img.style.display = 'block';
+            document.getElementById('loadingMessage').style.display = 'none';
+            
+            // Update stats
+            document.getElementById('currentIndex').textContent = currentIndex + 1;
+            document.getElementById('totalImages').textContent = images.length;
+            document.getElementById('remainingCount').textContent = images.length - sortedCount;
+            document.getElementById('sortedCount').textContent = sortedCount;
+            
+            // Update progress
+            const progress = ((currentIndex + 1) / images.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            // Update filename and recommendation
+            if (mapping[currentImage]) {
+                filename.style.background = '#d4edda';
+                filename.textContent = currentImage + ' -> ' + productNames[mapping[currentImage]];
+                // Keep recommendation visible even for sorted images
+                document.getElementById('recommendation').style.display = 'block';
+                document.getElementById('recommendationText').textContent = 
+                    `ממוין ל: ${productNames[mapping[currentImage]]} (${mapping[currentImage]})`;
+            } else {
+                filename.style.background = '#f0f0f0';
+                filename.textContent = currentImage;
+                
+                // Generate AI recommendation for unsorted images - ALWAYS refresh
+                currentRecommendation = generateRecommendation(currentImage);
+                console.log('Generating recommendation for:', currentImage, 'Result:', currentRecommendation);
+                
+                if (currentRecommendation !== null) {
+                    document.getElementById('recommendationText').textContent = 
+                        `נראה כמו ${productNames[currentRecommendation]} (${currentRecommendation})`;
+                    document.getElementById('recommendation').style.display = 'block';
+                } else {
+                    document.getElementById('recommendationText').textContent = 'אין המלצה זמינה';
+                    document.getElementById('recommendation').style.display = 'block';
+                }
+            }
+            
+            // Always update recommendation button
+            const recButton = document.querySelector('.btn-recommendation');
+            if (recButton) {
+                if (mapping[currentImage]) {
+                    // For sorted images, show the assigned product
+                    recButton.textContent = `✓ ${productNames[mapping[currentImage]]}`;
+                    recButton.onclick = () => clearAssignment();
+                } else if (currentRecommendation !== null) {
+                    // For unsorted images, show the recommendation
+                    recButton.textContent = `✓ ${productNames[currentRecommendation]}`;
+                    recButton.onclick = () => assignToProduct(currentRecommendation);
+                } else {
+                    // No recommendation available
+                    recButton.textContent = '✓ המלצת AI';
+                    recButton.onclick = () => {};
+                }
+            }
+        }
+
+        function acceptRecommendation() {
+            if (currentRecommendation !== null) {
+                assignToProduct(currentRecommendation);
+            }
+        }
+
+        function assignToProduct(productId) {
+            const currentImage = images[currentIndex];
+            if (!mapping[currentImage]) {
+                sortedCount++;
+            }
+            mapping[currentImage] = productId;
+            
+            // Learn from this classification
+            learnFromClassification(currentImage, productId);
+            
+            // Save to localStorage
+            localStorage.setItem('imageMapping', JSON.stringify(mapping));
+            localStorage.setItem('learningData', JSON.stringify(learningData));
+            localStorage.setItem('colorLearning', JSON.stringify(colorLearning));
+            
+            document.getElementById('sortedCount').textContent = sortedCount;
+            nextImage();
+        }
+
+        function learnFromClassification(filename, productId) {
+            // Extract key parts of filename for learning
+            const parts = filename.split(' ');
+            const datePart = parts[0]; // e.g., "2025-08-09"
+            const timePart = parts[1]; // e.g., "18.33.39"
+            
+            // Learn from time patterns
+            if (timePart) {
+                const hour = parseInt(timePart.split('.')[0]);
+                const minute = parseInt(timePart.split('.')[1]);
+                
+                // Group by time ranges
+                const timeKey = `${Math.floor(hour/2)*2}-${Math.floor(hour/2)*2+1}`;
+                if (!learningData[timeKey]) {
+                    learningData[timeKey] = {};
+                }
+                learningData[timeKey][productId] = (learningData[timeKey][productId] || 0) + 1;
+            }
+            
+            // Learn from filename patterns
+            const baseFilename = filename.replace(/\d{4}-\d{2}-\d{2} \d{2}\.\d{2}\.\d{2}/, '');
+            if (baseFilename) {
+                learningData[baseFilename] = productId;
+            }
+            
+            // Learn colors from image analysis
+            learnColorsFromImage(filename, productId);
+            
+            console.log('Learning updated:', learningData);
+            console.log('Color learning updated:', colorLearning);
+        }
+
+        function learnColorsFromImage(filename, productId) {
+            // Analyze image colors focusing on product packaging only
+            const img = document.getElementById('currentImage');
+            if (img.complete && img.naturalWidth > 0) {
+                // Create a canvas to analyze colors
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = 400;
+                canvas.height = 400;
+                
+                ctx.drawImage(img, 0, 0, 400, 400);
+                const imageData = ctx.getImageData(0, 0, 400, 400);
+                const data = imageData.data;
+                
+                // Focus on center area where products are usually positioned
+                const centerX = 200;
+                const centerY = 200;
+                const focusRadius = 150; // Focus on center area
+                
+                const colorCounts = {};
+                const productColors = [];
+                
+                // Analyze center area with higher resolution
+                for (let y = centerY - focusRadius; y < centerY + focusRadius; y++) {
+                    for (let x = centerX - focusRadius; x < centerX + focusRadius; x++) {
+                        if (x >= 0 && x < 400 && y >= 0 && y < 400) {
+                            const i = (y * 400 + x) * 4;
+                            const r = data[i];
+                            const g = data[i + 1];
+                            const b = data[i + 2];
+                            const a = data[i + 3];
+                            
+                            // Skip transparent pixels
+                            if (a < 80) continue;
+                            
+                            // Skip very light pixels (likely white background)
+                            if (r > 245 && g > 245 && b > 245) continue;
+                            
+                            // Skip very dark pixels (likely shadows or text)
+                            if (r < 25 && g < 25 && b < 25) continue;
+                            
+                            // Skip grayish pixels (likely not product colors)
+                            const grayness = Math.abs(r - g) + Math.abs(g - b) + Math.abs(r - b);
+                            if (grayness < 40) continue;
+                            
+                            // More precise color quantization
+                            const qr = Math.floor(r / 15) * 15;
+                            const qg = Math.floor(g / 15) * 15;
+                            const qb = Math.floor(b / 15) * 15;
+                            
+                            const colorKey = `${qr},${qg},${qb}`;
+                            colorCounts[colorKey] = (colorCounts[colorKey] || 0) + 1;
+                            
+                            // Store RGB values for analysis
+                            productColors.push({r: qr, g: qg, b: qb});
+                        }
+                    }
+                }
+                
+                // Find the most vibrant/saturated colors (likely product packaging colors)
+                let bestColor = null;
+                let maxScore = 0;
+                
+                for (const [colorKey, count] of Object.entries(colorCounts)) {
+                    if (count > 8) { // Only consider colors that appear frequently
+                        const [r, g, b] = colorKey.split(',').map(Number);
+                        const hsl = rgbToHsl(r, g, b);
+                        
+                        // Calculate score based on saturation, lightness, and frequency
+                        const saturationScore = hsl.s * 1.5; // Higher weight for saturation
+                        const lightnessScore = (hsl.l > 25 && hsl.l < 75) ? 100 : Math.max(0, 100 - Math.abs(hsl.l - 50) * 2);
+                        const frequencyScore = Math.min(count * 1.5, 100);
+                        
+                        // Bonus for warm colors (often used in cosmetics)
+                        const warmBonus = (hsl.h >= 0 && hsl.h <= 60) || (hsl.h >= 300 && hsl.h <= 360) ? 20 : 0;
+                        
+                        const totalScore = saturationScore + lightnessScore + frequencyScore + warmBonus;
+                        
+                        // Prefer colors with good saturation and appropriate lightness
+                        if (hsl.s > 30 && hsl.l > 20 && hsl.l < 80 && totalScore > maxScore) {
+                            maxScore = totalScore;
+                            bestColor = colorKey;
+                        }
+                    }
+                }
+                
+                // If no good color found, use the most frequent non-background color
+                if (!bestColor) {
+                    let maxCount = 0;
+                    for (const [colorKey, count] of Object.entries(colorCounts)) {
+                        if (count > maxCount) {
+                            maxCount = count;
+                            bestColor = colorKey;
+                        }
+                    }
+                }
+                
+                // Store color learning
+                if (bestColor) {
+                    if (!colorLearning[productId]) {
+                        colorLearning[productId] = {};
+                    }
+                    colorLearning[productId][bestColor] = (colorLearning[productId][bestColor] || 0) + 1;
+                    
+                    const [r, g, b] = bestColor.split(',').map(Number);
+                    const hsl = rgbToHsl(r, g, b);
+                    
+                    console.log(`Learned packaging color for product ${productId}: ${bestColor} (saturation: ${hsl.s}, lightness: ${hsl.l}, score: ${maxScore})`);
+                    
+                    // Update button color based on learned colors
+                    updateButtonColor(productId, bestColor);
+                }
+            }
+        }
+
+        function updateButtonColor(productId, dominantColor) {
+            const [r, g, b] = dominantColor.split(',').map(Number);
+            
+            // Convert to HSL for better color manipulation
+            const hsl = rgbToHsl(r, g, b);
+            
+            // Enhance the color to make it more vibrant and suitable for buttons
+            let enhancedH = hsl.h;
+            let enhancedS = Math.min(hsl.s + 20, 100); // Increase saturation
+            let enhancedL = Math.max(Math.min(hsl.l, 70), 30); // Keep lightness in good range
+            
+            // Create gradient based on enhanced color
+            const color1 = `hsl(${enhancedH}, ${Math.min(enhancedS + 10, 100)}%, ${Math.min(enhancedL + 15, 85)}%)`;
+            const color2 = `hsl(${enhancedH}, ${Math.max(enhancedS - 10, 20)}%, ${Math.max(enhancedL - 15, 25)}%)`;
+            
+            // Update button style with enhanced colors
+            const button = document.querySelector(`.btn-${productId}`);
+            if (button) {
+                button.style.background = `linear-gradient(135deg, ${color1}, ${color2})`;
+                button.style.border = `2px solid rgba(${r}, ${g}, ${b}, 0.3)`;
+                
+                console.log(`Updated button ${productId} with colors: ${color1} -> ${color2}`);
+            }
+        }
+
+        function rgbToHsl(r, g, b) {
+            r /= 255;
+            g /= 255;
+            b /= 255;
+            
+            const max = Math.max(r, g, b);
+            const min = Math.min(r, g, b);
+            let h, s, l = (max + min) / 2;
+            
+            if (max === min) {
+                h = s = 0;
+            } else {
+                const d = max - min;
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                
+                switch (max) {
+                    case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                    case g: h = (b - r) / d + 2; break;
+                    case b: h = (r - g) / d + 4; break;
+                }
+                h /= 6;
+            }
+            
+            return {
+                h: Math.round(h * 360),
+                s: Math.round(s * 100),
+                l: Math.round(l * 100)
+            };
+        }
+
+        function nextImage() {
+            if (currentIndex < images.length - 1) {
+                currentIndex++;
+                updateDisplay();
+            }
+        }
+
+        function previousImage() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateDisplay();
+            }
+        }
+
+        function nextUnsorted() {
+            // Find next unsorted image
+            for (let i = currentIndex + 1; i < images.length; i++) {
+                if (!mapping[images[i]]) {
+                    currentIndex = i;
+                    updateDisplay();
+                    return;
+                }
+            }
+            // If no unsorted found after current, search from beginning
+            for (let i = 0; i < currentIndex; i++) {
+                if (!mapping[images[i]]) {
+                    currentIndex = i;
+                    updateDisplay();
+                    return;
+                }
+            }
+            alert('כל התמונות ממוינות!');
+        }
+
+        function downloadMapping() {
+            const mappingText = Object.entries(mapping)
+                .map(([filename, productId]) => filename + ',' + productId + ',' + productNames[productId])
+                .join('\n');
+            
+            const blob = new Blob(['filename,product_id,product_name\n' + mappingText], {type: 'text/csv'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'image_mapping.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function generateMoveScript() {
+            let script = '# PowerShell script to move images\nWrite-Host "Moving images..." -ForegroundColor Cyan\n\n';
+            Object.entries(mapping).forEach(([filename, productId]) => {
+                script += 'Move-Item "images\\MIX\\' + filename + '" "images\\' + productNames[productId] + '\\" -Force\n';
+            });
+            script += '\nWrite-Host "Done!" -ForegroundColor Green\n';
+            
+            const blob = new Blob([script], {type: 'text/plain'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'move_images.ps1';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function clearMapping() {
+            if (confirm('האם אתה בטוח שברצונך לנקות את כל המיון?')) {
+                mapping = {};
+                sortedCount = 0;
+                learningData = {};
+                colorLearning = {};
+                localStorage.removeItem('imageMapping');
+                localStorage.removeItem('learningData');
+                localStorage.removeItem('colorLearning');
+                document.getElementById('sortedCount').textContent = sortedCount;
+                updateDisplay();
+                alert('כל המיון, נתוני הלמידה ונתוני הצבעים נוקו!');
+            }
+        }
+
+        function clearAssignment() {
+            if (mapping[images[currentIndex]]) {
+                delete mapping[images[currentIndex]];
+                sortedCount--;
+                localStorage.setItem('imageMapping', JSON.stringify(mapping));
+                updateDisplay();
+            }
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key >= '0' && e.key <= '9') {
+                assignToProduct(parseInt(e.key));
+            } else if (e.key.toLowerCase() === 'm') {
+                assignToProduct(12); // MIX
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                nextImage();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                previousImage();
+            } else if (e.key === ' ') {
+                e.preventDefault();
+                nextUnsorted();
+            }
+        });
+
+        // Initialize
+        updateDisplay();
+    </script>
+</body>
+</html>

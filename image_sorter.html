@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מיון תמונות מהיר</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f0f0f0;
+            direction: rtl;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .image-display {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .image-display img {
+            max-width: 100%;
+            max-height: 500px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        .btn-product {
+            background: #4CAF50;
+            color: white;
+        }
+        .btn-mix {
+            background: #FF9800;
+            color: white;
+        }
+        .btn-skip {
+            background: #9E9E9E;
+            color: white;
+        }
+        .progress {
+            margin-bottom: 20px;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #4CAF50;
+            transition: width 0.3s;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .filename {
+            font-family: monospace;
+            background: #f5f5f5;
+            padding: 5px 10px;
+            border-radius: 3px;
+            margin-bottom: 10px;
+        }
+        .keyboard-hint {
+            background: #e3f2fd;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🖼️ מיון תמונות מהיר</h1>
+            <div class="keyboard-hint">
+                💡 טיפ: השתמש במקלדת! 0-9 למוצרים, M למיקס, S לדלג, חץ ימין/שמאל לניווט
+            </div>
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="stats">
+            <span>תמונה: <span id="currentIndex">0</span> / <span id="totalImages">0</span></span>
+            <span>ממוינות: <span id="sortedCount">0</span></span>
+            <span>נותרו: <span id="remainingCount">0</span></span>
+        </div>
+
+        <div class="filename" id="filename">טוען תמונות...</div>
+
+        <div class="image-display">
+            <img id="currentImage" src="" alt="תמונה נוכחית" style="display: none;">
+            <div id="loadingMessage">טוען תמונות מ-MIX...</div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-product" onclick="assignToProduct(1)">1 - bangkok-renew</button>
+            <button class="btn btn-product" onclick="assignToProduct(2)">2 - pai-neck</button>
+            <button class="btn btn-product" onclick="assignToProduct(3)">3 - chang-mai-spf</button>
+            <button class="btn btn-product" onclick="assignToProduct(4)">4 - chang-rai-foam</button>
+            <button class="btn btn-product" onclick="assignToProduct(5)">5 - krabi-fade</button>
+            <button class="btn btn-product" onclick="assignToProduct(6)">6 - khao-sok-relax</button>
+            <button class="btn btn-product" onclick="assignToProduct(7)">7 - ko-pha-ngan-hydrate</button>
+            <button class="btn btn-product" onclick="assignToProduct(8)">8 - ko-chang-acurenew</button>
+            <button class="btn btn-product" onclick="assignToProduct(9)">9 - ko-samui-skin-tight</button>
+            <button class="btn btn-product" onclick="assignToProduct(10)">0 - thai-glow-serum</button>
+            <button class="btn btn-product" onclick="assignToProduct(11)">- - koh-phi-phi-clear</button>
+            <button class="btn btn-mix" onclick="assignToProduct(0)">MIX - מספר מוצרים</button>
+            <button class="btn btn-skip" onclick="skipImage()">S - דלג</button>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="btn" onclick="previousImage()" style="background: #2196F3; color: white;">◀ הקודמת</button>
+            <button class="btn" onclick="nextImage()" style="background: #2196F3; color: white;">הבאה ▶</button>
+            <button class="btn" onclick="downloadMapping()" style="background: #9C27B0; color: white;">💾 הורד מיפוי</button>
+        </div>
+    </div>
+
+    <script>
+        let images = [];
+        let currentIndex = 0;
+        let mapping = {};
+        let sortedCount = 0;
+
+        const productNames = {
+            0: 'MIX',
+            1: 'bangkok-renew',
+            2: 'pai-neck',
+            3: 'chang-mai-spf',
+            4: 'chang-rai-foam',
+            5: 'krabi-fade',
+            6: 'khao-sok-relax',
+            7: 'ko-pha-ngan-hydrate',
+            8: 'ko-chang-acurenew',
+            9: 'ko-samui-skin-tight',
+            10: 'thai-glow-serum',
+            11: 'koh-phi-phi-clear',
+            12: 'SKIP'
+        };
+
+        // Load images from MIX folder
+        async function loadImages() {
+            try {
+                // This will be populated by PowerShell script
+                images = window.imageList || [];
+                
+                if (images.length === 0) {
+                    document.getElementById('loadingMessage').textContent = 'לא נמצאו תמונות ב-MIX';
+                    return;
+                }
+
+                document.getElementById('totalImages').textContent = images.length;
+                updateDisplay();
+            } catch (error) {
+                console.error('Error loading images:', error);
+                document.getElementById('loadingMessage').textContent = 'שגיאה בטעינת תמונות';
+            }
+        }
+
+        function updateDisplay() {
+            if (images.length === 0) return;
+
+            const img = document.getElementById('currentImage');
+            const filename = document.getElementById('filename');
+            const currentIndexEl = document.getElementById('currentIndex');
+            const remainingCount = document.getElementById('remainingCount');
+            const progressFill = document.getElementById('progressFill');
+
+            const currentImage = images[currentIndex];
+            img.src = `images/MIX/${currentImage}`;
+            img.style.display = 'block';
+            document.getElementById('loadingMessage').style.display = 'none';
+
+            filename.textContent = currentImage;
+            currentIndexEl.textContent = currentIndex + 1;
+            remainingCount.textContent = images.length - sortedCount;
+
+            const progress = ((currentIndex + 1) / images.length) * 100;
+            progressFill.style.width = progress + '%';
+
+            // Show if already mapped
+            if (mapping[currentImage]) {
+                filename.style.background = '#c8e6c9';
+                filename.textContent = `${currentImage} ➡ ${productNames[mapping[currentImage]]}`;
+            } else {
+                filename.style.background = '#f5f5f5';
+            }
+        }
+
+        function assignToProduct(productId) {
+            const currentImage = images[currentIndex];
+            
+            if (!mapping[currentImage]) {
+                sortedCount++;
+            }
+            
+            mapping[currentImage] = productId;
+            document.getElementById('sortedCount').textContent = sortedCount;
+            
+            // Auto advance
+            nextImage();
+        }
+
+        function skipImage() {
+            nextImage();
+        }
+
+        function nextImage() {
+            if (currentIndex < images.length - 1) {
+                currentIndex++;
+                updateDisplay();
+            }
+        }
+
+        function previousImage() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateDisplay();
+            }
+        }
+
+        function downloadMapping() {
+            const mappingText = Object.entries(mapping)
+                .map(([filename, productId]) => `${filename},${productId},${productNames[productId]}`)
+                .join('\n');
+            
+            const blob = new Blob(['filename,product_id,product_name\n' + mappingText], 
+                                { type: 'text/csv;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'image_mapping.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key >= '0' && e.key <= '9') {
+                assignToProduct(parseInt(e.key));
+            } else if (e.key.toLowerCase() === 'm') {
+                assignToProduct(0); // MIX
+            } else if (e.key.toLowerCase() === 's') {
+                skipImage();
+            } else if (e.key === 'ArrowRight') {
+                nextImage();
+            } else if (e.key === 'ArrowLeft') {
+                previousImage();
+            }
+        });
+
+        // Initialize
+        loadImages();
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,446 @@
+[
+  {
+    "id": "bangkok-renew",
+    "en": {
+      "name": "Bangkok Renew",
+      "subtitle": "Texture Refining Night Cream",
+      "tagline": "Controlled overnight renewal for a radiant morning glow.",
+      "marketing_long": "An advanced night formula for a precise, comfortable renewal feel. A calm Thai-inspired experience with a confident clinical tone.",
+      "benefits": [
+        "Improves the look of texture",
+        "Encourages a fresh morning feel",
+        "Helps promote even, radiant look",
+        "Light, comfortable absorption",
+        "Supports a nightly renewal routine"
+      ],
+      "directions": "Apply a thin, even layer to clean, dry facial skin in the evening only. Start 2–3 times per week and increase gradually as tolerated. Avoid contact with eyes, lips, and irritated or wounded areas. The following morning, apply a high SPF and avoid direct sun exposure.",
+      "key_actives": [
+        "ויטמין",
+        "איכות ובטיחות",
+        "איזון בין מדע לטבע"
+      ],
+      "inci": "Aqua, Isodecyl Neopentanoate, Squalane, Aloe . . ., : Barbadensis Leaf Juice, Silica, Glycerin, Hydrogenated Olive Oil,  Unsaponifiables, Phenethyl Benzoate, Hydrogenated Ethylhexyl -, Olivate, PVP, Butylene Glycol, Polyglyceryl-3 Diisostearate,  .,  E Synthetic Fluorphlogopite, Tin Oxide, Butyrospermum Parkii, . (Shea Butter), Phenoxyethanol, Ethylhexylglycerin, Fragrance, - Retinol, Lactic Acid, Glycolic Acid, Tranexamic Acid, Dipotassium : Glycyrrhizate, Tocopherol, Sodium Hyaluronate, Hydrolyzed ., Collagen, Oryza Sativa (Rice) Extract, Oryza Sativa (Rice) Germ - . – . Extract, Glycine Soja (Soybean) Oil 3–2, . - E . : –, . . . . . . ., . – . SPF . –,  . –, . - \" \"",
+      "warnings": "Warnings: For external use only. Use only as directed. Do not ingest. Avoid contact with eyes. Keep out of reach of children. Do not use if sensitive to any ingredients.",
+      "volume": "50 ML / 1.69 FL.OZ",
+      "seo": {
+        "title": "Bangkok Renew – Night Cream",
+        "description": "Night cream for texture refinement with a calm, clinical feel.",
+        "keywords": [
+          "Limor Shaked",
+          "Bangkok",
+          "Night Cream"
+        ]
+      },
+      "images": {
+        "front": "images/bangkok-renew/bangkok-renew_2025-08-09 18.44.28.jpg",
+        "back": "images/bangkok-renew-back.jpg",
+        "alt": "Bangkok Renew — Texture Refining Night Cream"
+      }
+    }
+  },
+  {
+    "id": "pai-neck",
+    "en": {
+      "name": "Pai",
+      "subtitle": "Neck & Décolleté Cream",
+      "tagline": "Daily support for a well-groomed neck and décolleté.",
+      "marketing_long": "A dedicated cream for neck and décolleté with a gently cocooning feel. Clinical-friendly tone with a calm Thai touch for a reliable habit.",
+      "benefits": [
+        "Helps support firmer, softer look",
+        "Improves comfortable hydration feel",
+        "Promotes a neat, even appearance",
+        "Pleasant texture for daily use",
+        "Absorbs well without heaviness"
+      ],
+      "directions": "Apply to the neck and décolleté with gentle upward strokes, morning and evening, on clean, dry skin. Daily use as part of a firming routine. Avoid downward pulling motions.",
+      "key_actives": [
+        "תוצאות נראות לעין",
+        "טיפוח מותאם אישית",
+        "איכות ובטיחות"
+      ],
+      "inci": "Aqua, Aloe Barbadensis Leaf Juice, Butylene Glycol, Propanediol, Simmondsia Chinensis . . (Jojoba) Seed Oil, Glyceryl Stearate, Laureth-23, Oleic Acid, -",
+      "warnings": "Warnings: For external use only. Use only as directed. Do not ingest. Avoid contact with eyes. Keep out of reach of children. Do not use if sensitive to any ingredients.",
+      "volume": "50 ML / 1.69 FL.OZ",
+      "seo": {
+        "title": "Pai - Neck & Décolleté Cream",
+        "description": "Neck & décolleté care in a friendly clinical tone and calm experience.",
+        "keywords": [
+          "Limor Shaked",
+          "Pai",
+          "Neck Cream"
+        ]
+      },
+      "images": {
+        "front": "images/pai-neck/pai-neck_2025-08-09 18.55.11.jpg",
+        "back": "images/pai-neck-back.jpg",
+        "alt": "Pai — Neck & Décolleté Cream"
+      }
+    }
+  },
+  {
+    "id": "chang-mai-spf",
+    "en": {
+      "name": "Chang Mai",
+      "subtitle": "Tinted Shield SPF50+ Cream",
+      "tagline": "Comfortable daily protection with a naturally even look.",
+      "marketing_long": "A daily shield with a soft tint for natural-looking coverage and comfortable wear. Balanced clinical practicality with a light Thai-inspired feel.",
+      "benefits": [
+        "Helps provide daily protection",
+        "Contributes to an even, soft look",
+        "Lightweight, easy absorption",
+        "Complements an efficient morning routine",
+        "Suitable for everyday use"
+      ],
+      "directions": "Apply a uniform layer to clean, dry facial skin about 15 minutes before sun exposure. Reapply every two hours, especially after sweating, swimming, or towel drying. Daily use for optimal protection and an even, radiant look. Suitable as a makeup base.",
+      "key_actives": [
+        "טיפוח מותאם אישית"
+      ],
+      "inci": "Aqua, Triethoxycaprylylsilane, Zinc Oxide, Reactive Skin Titanium Dioxide, Alumina, Simethicone, Isodecyl",
+      "warnings": "Warnings: For external use only. Use only as directed. Do not ingest. Avoid contact with eyes. Keep out of reach of children. Do not use if sensitive to any ingredients.",
+      "volume": "50 ML / 1.69 FL.OZ",
+      "seo": {
+        "title": "Chang Mai – Tinted Shield SPF50+",
+        "description": "Daily protection with a soft tint and balanced finish.",
+        "keywords": [
+          "Limor Shaked",
+          "SPF",
+          "Tinted"
+        ]
+      },
+      "images": {
+        "front": "images/chang-mai-spf/chang-mai-spf_2025-08-09 18.42.06.jpg",
+        "back": "images/chang-mai-spf-back.jpg",
+        "alt": "Chang Mai — Tinted Shield SPF50+ Cream"
+      }
+    }
+  },
+  {
+    "id": "chang-rai-foam",
+    "en": {
+      "name": "Chang Rai",
+      "subtitle": "Balancing & Refreshing Foam Cleanser",
+      "tagline": "Refreshing cleanse that prepares the skin for routine.",
+      "marketing_long": "A refreshing foaming cleanser for a daily balance feel. Maintains comfort with a calm, high-standard clinical approach.",
+      "benefits": [
+        "Gently removes impurities",
+        "Supports a refreshed, balanced feel",
+        "Suitable for daily use",
+        "Rinses easily without dryness",
+        "Preps the skin for next steps"
+      ],
+      "directions": "Dispense a small amount onto hands and gently massage over wet facial skin, avoiding the eye area. Rinse thoroughly with lukewarm water and pat dry. Use morning and evening.",
+      "key_actives": [
+        "Green Tea",
+        "Allantoin",
+        "Lactic Acid",
+        "Panthenol (Vit B5)",
+        "Niacinamide",
+        "Glycerin"
+      ],
+      "inci": "Aqua (Water), Caprylic/Capric Triglyceride, Glycerin, Persea Gratissima (Avocado) Oil, Squalane, Cetearyl Alcohol, Chamomilla Recutita (Matricaria) Flower Extract, Tocopherol (Vitamin E), Ceramide NP, Ceramide AP, Ceramide EOP, Linoleic Acid, Plankton Extract (GP4G™), Sodium Hyaluronate, Carbomer, Phenoxyethanol, Ethylhexylglycerin, Fragrance. : . . . . . ' - \" \"",
+      "warnings": "Warnings: For external use only. Use only as directed. Do not ingest. Avoid contact with eyes. Keep out of reach of children. Do not use if sensitive to any ingredients.",
+      "volume": "200 ML / 6.76 FL.OZ",
+      "seo": {
+        "title": "Chang Rai – Foaming Cleanser",
+        "description": "Daily refreshing cleanse for a soft balanced feel.",
+        "keywords": [
+          "Limor Shaked",
+          "Cleanser",
+          "Foam"
+        ]
+      },
+      "images": {
+        "front": "images/chang-rai-foam/chang-rai-foam_2025-08-09 19.11.40.jpg",
+        "back": "images/chang-rai-foam-back.jpg",
+        "alt": "Chang Rai — Balancing & Refreshing Foam Cleanser"
+      }
+    }
+  },
+  {
+    "id": "krabi-fade",
+    "en": {
+      "name": "Krabi Fade",
+      "subtitle": "Melanofade Corrective Cream",
+      "tagline": "Gentle support for a more even-looking complexion.",
+      "marketing_long": "A supportive corrective cream with a balanced, clinical approach. Comfortable, precise experience for consistent use in a professional routine.",
+      "benefits": [
+        "Helps promote an even-looking tone",
+        "Encourages a fresh, brightened look",
+        "Comfortable texture for targeted use",
+        "Supports steady, consistent routine",
+        "Absorbs without heaviness"
+      ],
+      "directions": "Apply a thin, even layer to clean, dry skin once daily in the morning. Pair with a high-SPF sunscreen during the day and avoid direct sun exposure. Use daily as part of a brightening routine.",
+      "key_actives": [
+        "ביום",
+        "איכות ובטיחות",
+        "איזון בין מדע לטבע"
+      ],
+      "inci": "Aqua, Butylene Glycol, Glycerin, . Formula with Stabilized Vitamin C, Juice, Hydrogenated Ethylhexyl Olivate, Hydrogenated Olive Oil and Alpha-Arbutin Unsaponifiables, Caprylic/Capric Triglyceride, C14-22 Alcohols, . C12-20 Alkyl Glucoside, Glucose, Hydroxyethyl Acrylate/Sodium",
+      "warnings": "Warnings: For external use only. Use only as directed. Do not ingest. Avoid contact with eyes. Keep out of reach of children. Do not use if sensitive to any ingredients.",
+      "volume": "50 ML / 1.69 FL.OZ",
+      "seo": {
+        "title": "Krabi Fade – Corrective Cream",
+        "description": "Cream supporting an even-looking complexion with a gentle, clinical tone.",
+        "keywords": [
+          "Limor Shaked",
+          "Brightening",
+          "Corrective"
+        ]
+      },
+      "images": {
+        "front": "images/krabi-fade/krabi-fade_2025-08-09 18.40.32.jpg",
+        "back": "images/krabi-fade-back.jpg",
+        "alt": "Krabi Fade — Melanofade Corrective Cream"
+      }
+    }
+  },
+  {
+    "id": "khao-sok-relax",
+    "en": {
+      "name": "Khao Sok Relax",
+      "subtitle": "Day Cool Cream",
+      "tagline": "Daily comfort with a fresh, relaxed start.",
+      "marketing_long": "A refreshing day cream that supports a comfortable feel. Fits a clinical-everyday routine with a calm, balanced experience.",
+      "benefits": [
+        "Supports daily fresh sensation",
+        "Helps comfortable hydration",
+        "Light feel without greasiness",
+        "Works alone or under makeup",
+        "Provides a soft cooling feel"
+      ],
+      "directions": "Apply an even layer to clean, dry facial skin every morning. May be combined with a suitable cleanser and/or treatment serum for optimal results. For daily use on oily/combination skin to help balance excess sebum.",
+      "key_actives": [
+        "עודפי שומן.",
+        "חדשנות מדעית",
+        "תוצאות נראות לעין",
+        "טיפוח מותאם אישית",
+        "איכות ובטיחות"
+      ],
+      "inci": "Aqua (Water), Caprylic/Capric . )Triglyceride, Glycerin, Persea Gratissima (Avocado . Oil, Squalane, Cetearyl Alcohol, Chamomilla Recutita, : -, . Acnacidol™ BG (Matricaria) Flower Extract, Tocopherol (Vitamin E), . ., Ceramide NP, Ceramide AP, Ceramide EOP, Linoleic - -, Acid, Plankton Extract (GP4G™), Sodium Hyaluronate, . Carbomer, Phenoxyethanol, Ethylhexylglycerin,  - Fragrance. -",
+      "warnings": "Warnings: For external use only. Use only as directed. Do not ingest. Avoid contact with eyes. Keep out of reach of children. Do not use if sensitive to any ingredients.",
+      "volume": "50 ML / 1.69 FL.OZ",
+      "seo": {
+        "title": "Khao Sok Relax – Day Cool Cream",
+        "description": "Balanced day cream for a fresh, comfortable daily routine.",
+        "keywords": [
+          "Limor Shaked",
+          "Day Cream",
+          "Cooling"
+        ]
+      },
+      "images": {
+        "front": "images/khao-sok-relax/khao-sok-relax_2025-08-09 18.42.55.jpg",
+        "back": "images/khao-sok-relax-back.jpg",
+        "alt": "Khao Sok Relax — Day Cool Cream"
+      }
+    }
+  },
+  {
+    "id": "ko-pha-ngan-hydrate",
+    "en": {
+      "name": "Ko Pha Ngan Hydrate",
+      "subtitle": "Radiance Moisturizer Cream",
+      "tagline": "Daily hydration with a naturally radiant feel.",
+      "marketing_long": "A daily moisturizer that provides a fresh, naturally radiant feel. Professional approach with a pleasant, pampering user experience.",
+      "benefits": [
+        "Supports balanced hydration all day",
+        "Improves soft, comfortable feel",
+        "Promotes a naturally radiant look",
+        "Absorbs quickly without heaviness",
+        "Complements daily skincare routine"
+      ],
+      "directions": "Apply to clean, dry facial skin morning and/or evening. Massage in gentle circular motions until fully absorbed. For enhanced results, pair with a suitable treatment serum.",
+      "key_actives": [
+        "איזון בין מדע לטבע"
+      ],
+      "inci": "Aqua, Isononyl Isononanoate, Cetyl Alcohol, Repairing Renewal Cream Caprylic/Capric Triglyceride, Pentylene Glycol, Glyceryl Stearate - Ceramide Complex, SE, PEG-100 Stearate, Glyceryl Stearate, Behenyl Alcohol, .",
+      "warnings": "Warnings: For external use only. Use only as directed. Do not ingest. Avoid contact with eyes. Keep out of reach of children. Do not use if sensitive to any ingredients.",
+      "volume": "50 ML / 1.69 FL.OZ",
+      "seo": {
+        "title": "Ko Pha Ngan Hydrate – Moisturizer",
+        "description": "Daily moisturizer with a soft, radiant finish and clinical-friendly tone.",
+        "keywords": [
+          "Limor Shaked",
+          "Hydration",
+          "Moisturizer"
+        ]
+      },
+      "images": {
+        "front": "images/ko-pha-ngan-hydrate/ko-pha-ngan-hydrate_2025-08-09 18.43.46.jpg",
+        "back": "images/ko-pha-ngan-hydrate-back.jpg",
+        "alt": "Ko Pha Ngan Hydrate — Radiance Moisturizer Cream"
+      }
+    }
+  },
+  {
+    "id": "ko-chang-acurenew",
+    "en": {
+      "name": "Ko Chang",
+      "subtitle": "AcuRenew Acid Matrix Serum",
+      "tagline": "Focused renewal feel in a balanced routine.",
+      "marketing_long": "A dedicated serum for professional renewal routines with a fresh, comfortable feel. Subtle Thai inspiration with a precise clinical tone.",
+      "benefits": [
+        "Encourages a fresh renewal feel",
+        "Supports a smoother, more even look",
+        "Light absorption for easy use",
+        "Complements evening/night routine",
+        "Non-sticky, comfortable finish"
+      ],
+      "directions": "Apply a thin layer to clean, dry facial skin in the evening only. Start 2–3 times per week and increase gradually as tolerated. Avoid the eye area. The following morning, apply a broad-spectrum high SPF and avoid direct sun exposure.",
+      "key_actives": [
+        "Lactic Acid",
+        "Glycolic Acid",
+        "Mandelic Acid",
+        "Salicylic Acid",
+        "Azelaic Acid",
+        "Tranexamic Acid",
+        "Niacinamide"
+      ],
+      "inci": "Aqua, Glycerin, Propylene Glycol, Aloe renewal, sebum balance, and . Barbadensis Leaf Juice, Lactic Acid, Glycolic Acid, Mandelic Acid, smoother skin, Salicylic Acid, Azelaic Acid, Tranexamic Acid, Niacinamide, Glutathione, Sodium Hyaluronate, Camellia Sinensis Leaf Extract, - . ., .",
+      "warnings": "Warnings: For external use only. Use only as directed. Do not ingest. Avoid contact with eyes. Keep out of reach of children. Do not use if sensitive to any ingredients.",
+      "volume": "30 ML / 1.0 FL.OZ",
+      "seo": {
+        "title": "Ko Chang – AcuRenew Serum",
+        "description": "Serum for a focused renewal routine with a fresh comfortable feel.",
+        "keywords": [
+          "Limor Shaked",
+          "Serum",
+          "Renewal"
+        ]
+      },
+      "images": {
+        "front": "images/ko-chang-acurenew/ko-chang-acurenew_2025-08-09 18.45.15.jpg",
+        "back": "images/ko-chang-acurenew-back.jpg",
+        "alt": "Ko Chang — AcuRenew Acid Matrix Serum"
+      }
+    }
+  },
+  {
+    "id": "ko-samui-skin-tight",
+    "en": {
+      "name": "Ko Samui Skin Tight",
+      "subtitle": "Ultra Lift Serum",
+      "tagline": "Light firming feel for a confident daily routine.",
+      "marketing_long": "A light daily serum with a comfortable, confident wear. Clinical-friendly and suitable for consistent, aware routines.",
+      "benefits": [
+        "Helps a subtle firming feel",
+        "Improves soft, comfortable feel",
+        "Absorbs quickly without stickiness",
+        "Complements AM/PM routines",
+        "Supports a groomed appearance"
+      ],
+      "directions": "Apply a few drops to clean, dry facial skin morning and/or evening. Massage upward until fully absorbed. Follow with a moisturizer to enhance the lifting/firming effect.",
+      "key_actives": [
+        "Ethylhexylglycerin",
+        "ויטמין",
+        "טיפוח מותאם אישית",
+        "איכות ובטיחות"
+      ],
+      "inci": "Dimethicone, Dimethiconol, Cyclopentasiloxane, . Bis-PEG/PPG-14/14 Dimethicone, Squalane, Simmondsia",
+      "warnings": "Warnings: For external use only. Use only as directed. Do not ingest. Avoid contact with eyes. Keep out of reach of children. Do not use if sensitive to any ingredients.",
+      "volume": "30 ML / 1.0 FL.OZ",
+      "seo": {
+        "title": "Ko Samui Skin Tight – Firming Serum",
+        "description": "Light serum for daily care with a subtle firming feel.",
+        "keywords": [
+          "Limor Shaked",
+          "Firming",
+          "Serum"
+        ]
+      },
+      "images": {
+        "front": "images/ko-samui-skin-tight/ko-samui-skin-tight_2025-08-09 18.46.02.jpg",
+        "back": "images/ko-samui-skin-tight-back.jpg",
+        "alt": "Ko Samui Skin Tight — Ultra Lift Serum"
+      }
+    }
+  },
+  {
+    "id": "thai-glow-serum",
+    "en": {
+      "name": "Thai Glow",
+      "subtitle": "Revicode C Hydra Serum",
+      "tagline": "Radiance and hydration in a balanced light feel.",
+      "marketing_long": "A hydrating serum with a naturally radiant feel. Designed for professional-minded routines while keeping the experience pleasant and precise.",
+      "benefits": [
+        "Promotes a fresh, glowing look",
+        "Supports calm, lasting hydration",
+        "Light, pleasant texture",
+        "Easy use in daily routines",
+        "Complements at-home clinical care"
+      ],
+      "directions": "Apply 3–4 drops to clean, dry facial skin morning and/or evening. Massage in gentle circular motions until fully absorbed. Use before moisturizer or sunscreen as part of a routine for hydrated, radiant, uplifted look.",
+      "key_actives": [
+        "ויטמין",
+        "איכות ובטיחות"
+      ],
+      "inci": "Aqua (Water), Caprylic/Capric . )Triglyceride, Glycerin, Persea Gratissima (Avocado . Oil, Squalane, Cetearyl Alcohol, Chamomilla Recutita, : -, . Acnacidol™ BG (Matricaria) Flower Extract, Tocopherol (Vitamin E), . ., Ceramide NP, Ceramide AP, Ceramide EOP, Linoleic - -, Acid, Plankton Extract (GP4G™), Sodium Hyaluronate, . Carbomer, Phenoxyethanol, Ethylhexylglycerin,  - Fragrance. -",
+      "warnings": "Warnings: For external use only. Use only as directed. Do not ingest. Avoid contact with eyes. Keep out of reach of children. Do not use if sensitive to any ingredients.",
+      "volume": "30 ML / 1.0 FL.OZ",
+      "seo": {
+        "title": "Thai Glow – Revicode C Hydra Serum",
+        "description": "Light hydrating serum with a natural radiance and clinical-friendly tone.",
+        "keywords": [
+          "Limor Shaked",
+          "Vitamin C",
+          "Serum"
+        ]
+      },
+      "images": {
+        "front": "images/thai-glow-serum-front.jpg",
+        "back": "images/thai-glow-serum-back.jpg",
+        "alt": "Thai Glow — Revicode C Hydra Serum"
+      }
+    }
+  },
+  {
+    "id": "koh-phi-phi-clear",
+    "en": {
+      "name": "Koh Phi Phi Clear",
+      "subtitle": "Renewal Gel Cleanser",
+      "tagline": "Gentle daily cleanse with a fresh renewal feel.",
+      "marketing_long": "A gel cleanser for a fresh, comfortable clean. Lays a balanced foundation for a precise, clean routine.",
+      "benefits": [
+        "Helps gentle, comfortable cleansing",
+        "Improves an instant fresh sensation",
+        "Rinses easily without heaviness",
+        "Works AM and PM",
+        "Preps for next skincare steps"
+      ],
+      "directions": "Lather a small amount in wet hands and gently massage over wet facial skin, avoiding the eye area. Rinse well and pat dry. Use once to twice daily as needed and as tolerated.",
+      "key_actives": [
+        "Glycolic Acid",
+        "Lactic Acid",
+        "Salicylic Acid",
+        "Tranexamic Acid",
+        "Niacinamide",
+        "Chamomilla Recutita (Chamomile) Extract",
+        "Salix Alba (Willow) Bark Extract",
+        "Camellia Sinensis (Green Tea) Extract",
+        "Squalane",
+        "Panthenol",
+        "Tocopheryl Acetate (Vitamin E)",
+        "Sodium Hyaluronate",
+        "Aloe Barbadensis Leaf Juice"
+      ],
+      "inci": "Aqua (Water), Caprylic/Capric . )Triglyceride, Glycerin, Persea Gratissima (Avocado . Oil, Squalane, Cetearyl Alcohol, Chamomilla Recutita, : -, . Acnacidol™ BG (Matricaria) Flower Extract, Tocopherol (Vitamin E), . ., Ceramide NP, Ceramide AP, Ceramide EOP, Linoleic - -, Acid, Plankton Extract (GP4G™), Sodium Hyaluronate, . Carbomer, Phenoxyethanol, Ethylhexylglycerin,  - Fragrance. -,  . . : . . -, . . . : – . . . / – . .,  – . . –,  . –, - . \" \"",
+      "warnings": "Warnings: For external use only. Use only as directed. Do not ingest. Avoid contact with eyes. Keep out of reach of children. Do not use if sensitive to any ingredients.",
+      "volume": "120 ML / 4.01 FL.OZ",
+      "seo": {
+        "title": "Koh Phi Phi Clear – Gel Cleanser",
+        "description": "Daily gentle gel cleanse for a fresh renewal feel.",
+        "keywords": [
+          "Limor Shaked",
+          "Cleanser",
+          "Gel"
+        ]
+      },
+      "images": {
+        "front": "images/koh-phi-phi-clear/koh-phi-phi-clear_2025-08-09 18.47.37.jpg",
+        "back": "images/koh-phi-phi-clear-back.jpg",
+        "alt": "Koh Phi Phi Clear — Renewal Gel Cleanser"
+      }
+    }
+  }
+]

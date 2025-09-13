@@ -1,0 +1,22 @@
+{
+  "plan": {
+    "posts": [
+      {"week": 1, "theme": "Meet the line – calm clinical tone", "channels": ["Instagram","Facebook"], "notes": "Carousel: brand values + line structure"},
+      {"week": 2, "theme": "Bangkok Renew – controlled PM renewal", "channels": ["Instagram","Stories"], "notes": "Tips for gradual evening routine"},
+      {"week": 3, "theme": "Chang Mai SPF – daily tinted protection", "channels": ["Instagram","TikTok"], "notes": "How to reapply during the day"},
+      {"week": 4, "theme": "Chang Rai – gentle cleanse without dryness", "channels": ["Instagram","Facebook"], "notes": "AM/PM cleansing"}
+    ],
+    "stories": [
+      {"cadence": "3x/week", "ideas": ["Behind the scenes in the clinic","Q&A: correct usage","Before/after (with consent)"]}
+    ],
+    "emails": [
+      {"week": 1, "subject": "Welcome – Advanced Beauty Science", "goal": "Introduce brand + line"},
+      {"week": 3, "subject": "Smart SPF – why and when to reapply", "goal": "Routine education"},
+      {"week": 6, "subject": "Gradual PM routine – how to start", "goal": "Practical guidance"}
+    ],
+    "ugc": [
+      {"ask": "Share your AM/PM routine featuring the product", "incentive": "Feature on our clinic stories"}
+    ]
+  }
+}
+

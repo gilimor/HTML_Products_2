@@ -1,0 +1,79 @@
+{
+  "ko-pha-ngan-hydrate": {
+    "inci": "Aqua, Isononyl Isononanoate, Cetyl Alcohol, Caprylic/Capric Triglyceride, Pentylene Glycol, Glyceryl Stearate SE, PEG-100 Stearate, Glyceryl Stearate, Behenyl Alcohol, Palmitic Acid, Stearic Acid, Lauryl Alcohol, Myristyl Alcohol, Squalane, Persea Gratissima (Avocado) Oil, Linoleic Acid, Niacinamide, Tocopherol, Sodium Hyaluronate, Glutathione, Ascorbyl Tetraisopalmitate, Malus Domestica Fruit Cell Culture Extract, Ceramide NP, Artemia Extract, Lecithin, Aniba Rosaeodora (Rosewood) Wood Extract, Caprylyl Glycol, Butylene Glycol, Phenoxyethanol, Ubiquinone, Urea, Althaea Officinalis Leaf/Root Extract, Tranexamic Acid, Mandelic Acid, Lactobionic Acid, Carnosine, Nonapeptide-1, Parfum",
+    "volume": "50 ML / 1.69 FL.OZ",
+    "directions": "יש למרוח את הקרם על עור פנים נקי ויבש, בוקר ו/או ערב, לפי הצורך. לעסות בתנועות סיבוביות ועדינות עד לספיגה מלאה. מומלץ לשלב עם סרום טיפולי מתאים לשיפור התוצאות.",
+    "warnings": "יש להשתמש בתמרוק רק למטרה שלשמה הוא נועד ובהתאם להוראות השימוש. אין לבלוע. יש להימנע ממגע בעיניים. להרחיק מילדים. אין להשתמש במוצר אם ידועה רגישות לאחד מהמרכיבים.",
+    "key_actives": "Ceramide Complex, Vitamin E, Avocado Oil, Chamomile Extract, GP4G™ Marine Plankton Extract, Linoleic Acid, Plant-sourced Squalane, Hyaluronic Acid, Active Peptides, Plant Stem Cells, Exosomes"
+  },
+  "ko-samui-skin-tight": {
+    "inci": "Dimethicone, Dimethiconol, Cyclopentasiloxane, Bis-PEG/PPG-14/14 Dimethicone, Squalane, Simmondsia Chinensis Seed Oil, Rosa Canina Fruit Oil, Bakuchiol, Hydrolyzed Lupine Protein, Acetyl Hexapeptide-8, Soluble Collagen, Hydrolyzed Elastin, Menadione, Sodium Hyaluronate, Daucus Carota Sativa Callus Culture Extract, Phenoxyethanol, Ethylhexylglycerin",
+    "volume": "30 ML / 1.0 FL.OZ",
+    "directions": "יש למרוח מספר טיפות מהסרום על עור פנים נקי ויבש, בוקר ו/או ערב. לעסות בתנועות עדינות כלפי מעלה עד לספיגה מלאה. מומלץ לשלב לאחר מכן קרם לחות מתאים לשיפור אפקט ההרמה והמיצוק.",
+    "warnings": "NEEDS_MANUAL_EXTRACTION",
+    "key_actives": "Bakuchiol, Liftyl™, Argireline® Amplified Peptide, Marine Collagen, Elastin, Plant Stem Cells"
+  },
+  "bangkok-renew": {
+    "inci": "NEEDS_MANUAL_EXTRACTION",
+    "volume": "50 ML / 1.69 FL.OZ",
+    "directions": "NEEDS_MANUAL_EXTRACTION",
+    "warnings": "NEEDS_MANUAL_EXTRACTION",
+    "key_actives": "NEEDS_MANUAL_EXTRACTION"
+  },
+  "thai-glow-serum": {
+    "inci": "NEEDS_MANUAL_EXTRACTION",
+    "volume": "30 ML / 1.0 FL.OZ",
+    "directions": "NEEDS_MANUAL_EXTRACTION",
+    "warnings": "NEEDS_MANUAL_EXTRACTION",
+    "key_actives": "NEEDS_MANUAL_EXTRACTION"
+  },
+  "chang-mai-spf": {
+    "inci": "NEEDS_MANUAL_EXTRACTION",
+    "volume": "50 ML / 1.69 FL.OZ",
+    "directions": "NEEDS_MANUAL_EXTRACTION",
+    "warnings": "NEEDS_MANUAL_EXTRACTION",
+    "key_actives": "NEEDS_MANUAL_EXTRACTION"
+  },
+  "ko-chang-acurenew": {
+    "inci": "NEEDS_MANUAL_EXTRACTION",
+    "volume": "30 ML / 1.0 FL.OZ",
+    "directions": "NEEDS_MANUAL_EXTRACTION",
+    "warnings": "NEEDS_MANUAL_EXTRACTION",
+    "key_actives": "NEEDS_MANUAL_EXTRACTION"
+  },
+  "pai-neck": {
+    "inci": "NEEDS_MANUAL_EXTRACTION",
+    "volume": "50 ML / 1.69 FL.OZ",
+    "directions": "NEEDS_MANUAL_EXTRACTION",
+    "warnings": "NEEDS_MANUAL_EXTRACTION",
+    "key_actives": "NEEDS_MANUAL_EXTRACTION"
+  },
+  "krabi-fade": {
+    "inci": "NEEDS_MANUAL_EXTRACTION",
+    "volume": "50 ML / 1.69 FL.OZ",
+    "directions": "NEEDS_MANUAL_EXTRACTION",
+    "warnings": "NEEDS_MANUAL_EXTRACTION",
+    "key_actives": "NEEDS_MANUAL_EXTRACTION"
+  },
+  "khao-sok-relax": {
+    "inci": "NEEDS_MANUAL_EXTRACTION",
+    "volume": "50 ML / 1.69 FL.OZ",
+    "directions": "NEEDS_MANUAL_EXTRACTION",
+    "warnings": "NEEDS_MANUAL_EXTRACTION",
+    "key_actives": "NEEDS_MANUAL_EXTRACTION"
+  },
+  "chang-rai-foam": {
+    "inci": "NEEDS_MANUAL_EXTRACTION",
+    "volume": "200 ML / 6.76 FL.OZ",
+    "directions": "NEEDS_MANUAL_EXTRACTION",
+    "warnings": "NEEDS_MANUAL_EXTRACTION",
+    "key_actives": "NEEDS_MANUAL_EXTRACTION"
+  },
+  "koh-phi-phi-clear": {
+    "inci": "NEEDS_MANUAL_EXTRACTION",
+    "volume": "120 ML / 4.01 FL.OZ",
+    "directions": "NEEDS_MANUAL_EXTRACTION",
+    "warnings": "NEEDS_MANUAL_EXTRACTION",
+    "key_actives": "NEEDS_MANUAL_EXTRACTION"
+  }
+}

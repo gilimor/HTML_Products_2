@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>תוכנית 180 יום לטיקטוק - לימור שקד</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            border-radius: 15px;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .week-section {
+            margin-bottom: 40px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .week-header {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white;
+            padding: 20px;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        
+        .day-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .day-number {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+        
+        .format-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin-bottom: 10px;
+        }
+        
+        .hook {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .product {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        .hashtags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 10px;
+        }
+        
+        .hashtag {
+            background: #e9ecef;
+            color: #495057;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-size: 0.8em;
+        }
+        
+        .cta {
+            background: #28a745;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        .viral-elements {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .viral-elements h3 {
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+        
+        .elements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .element-card {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .element-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .element-desc {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎬 תוכנית 180 יום לטיקטוק</h1>
+            <p>לימור שקד - קליניקה לטיפולי עור מתקדמים</p>
+            <p>סרטונים יומיים ויראליים למוצרי טיפוח מתקדמים</p>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">180</div>
+                <div class="stat-label">סרטונים יומיים</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">26</div>
+                <div class="stat-label">שבועות</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">10</div>
+                <div class="stat-label">פורמטים ויראליים</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">15-30</div>
+                <div class="stat-label">שניות לסרטון</div>
+            </div>
+        </div>
+        
+        <div class="viral-elements">
+            <h3>🎯 אלמנטים ויראליים מרכזיים</h3>
+            <div class="elements-grid">
+                <div class="element-card">
+                    <div class="element-title">הוקים מגנטיים</div>
+                    <div class="element-desc">שאלות מעוררות סקרנות, עובדות מפתיעות, סודות מקצועיים</div>
+                </div>
+                <div class="element-card">
+                    <div class="element-title">תוכן חינוכי</div>
+                    <div class="element-desc">מדע העור, טיפים מקצועיים, הסברת תהליכים</div>
+                </div>
+                <div class="element-card">
+                    <div class="element-title">תוצאות דרמטיות</div>
+                    <div class="element-desc">לפני ואחרי, מהפכים, תוצאות מדהימות</div>
+                </div>
+                <div class="element-card">
+                    <div class="element-title">אינטראקציה</div>
+                    <div class="element-desc">שאלות לקהל, אתגרים, מעורבות קהילה</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="weeks-container">
+            <!-- השבועות יוצגו כאן -->
+        </div>
+    </div>
+
+    <script>
+        // נתוני השבועות
+        const weeklyThemes = {
+            1: "היכרות עם המוצרים והמותג",
+            2: "שגרות טיפוח יומיות", 
+            3: "תוצאות לפני ואחרי",
+            4: "טיפים מקצועיים",
+            5: "מיתוסים והפרכתם",
+            6: "מדע העור והטיפוח",
+            7: "אתגרי טיפוח",
+            8: "מאחורי הקלעים בקליניקה",
+            9: "ביקורות כנות על מוצרים",
+            10: "טעויות נפוצות בטיפוח",
+            11: "טרנדים עונתיים",
+            12: "שיתופי פעולה עם לקוחות",
+            13: "הדרכות מקצועיות",
+            14: "סיפורי הצלחה",
+            15: "טיפוח עור בעיות",
+            16: "אנטי אייגינג מתקדם",
+            17: "פיגמנטציה וכתמים",
+            18: "אקנה וטיפול",
+            19: "טיפוח צוואר ומחשוף",
+            20: "טיפוח עור רגיש",
+            21: "טיפוח עור שמן",
+            22: "טיפוח עור יבש",
+            23: "טיפוח עור בוגר",
+            24: "טיפוח עור צעיר",
+            25: "טיפוח עור מעורב",
+            26: "סיכום והמלצות"
+        };
+
+        const viralFormats = [
+            "לפני ואחרי",
+            "שגרת טיפוח",
+            "חשיפת סוד",
+            "ביקורת כנה",
+            "טעויות נפוצות",
+            "מדע העור",
+            "אתגר 30 יום",
+            "מאחורי הקלעים",
+            "טריקים מקצועיים",
+            "מיתוסים בטיפוח"
+        ];
+
+        const products = [
+            "פלזמה למיצוק עור",
+            "לייזר פרקשונל",
+            "תאי גלואו - ויטמין C",
+            "סרום קולגן",
+            "קרם אנטי אייגינג",
+            "מסיכת פנים",
+            "רדיו פריקוונסי",
+            "מזותרפיה"
+        ];
+
+        const hooks = [
+            "הסוד שהקוסמטיקאית שלי לא רצתה שאדע",
+            "למה המוצר הזה שינה לי את העור תוך 7 ימים",
+            "האמת על המוצר שאף אחד לא מספר לך",
+            "איך הפכתי לזוהרת עם המוצר הזה",
+            "5 סיבות שהמוצר הזה הוא הכי חשוב שלך",
+            "הטעות הגדולה שאת עושה עם המוצר",
+            "למה כל הקוסמטיקאיות משתמשות בזה",
+            "הסיפור האמיתי מאחורי המוצר"
+        ];
+
+        const hashtags = [
+            "#לימורשקד", "#limorshaked", "#ראשוןלציון",
+            "#skincare", "#beauty", "#skincareroutine",
+            "#beforeandafter", "#transformation", "#glowup",
+            "#skincareprofessional", "#beautyexpert", "#viral"
+        ];
+
+        // יצירת השבועות
+        function generateWeeks() {
+            const container = document.getElementById('weeks-container');
+            
+            for (let week = 1; week <= 26; week++) {
+                const weekDiv = document.createElement('div');
+                weekDiv.className = 'week-section';
+                
+                const weekHeader = document.createElement('div');
+                weekHeader.className = 'week-header';
+                weekHeader.innerHTML = `שבוע ${week}: ${weeklyThemes[week]}`;
+                
+                const daysGrid = document.createElement('div');
+                daysGrid.className = 'days-grid';
+                
+                for (let day = 1; day <= 7; day++) {
+                    const dayNumber = (week - 1) * 7 + day;
+                    if (dayNumber <= 180) {
+                        const dayCard = createDayCard(dayNumber, week, day);
+                        daysGrid.appendChild(dayCard);
+                    }
+                }
+                
+                weekDiv.appendChild(weekHeader);
+                weekDiv.appendChild(daysGrid);
+                container.appendChild(weekDiv);
+            }
+        }
+
+        function createDayCard(dayNumber, week, day) {
+            const card = document.createElement('div');
+            card.className = 'day-card';
+            
+            const format = viralFormats[Math.floor(Math.random() * viralFormats.length)];
+            const product = products[Math.floor(Math.random() * products.length)];
+            const hook = hooks[Math.floor(Math.random() * hooks.length)];
+            
+            card.innerHTML = `
+                <div class="day-number">יום ${dayNumber}</div>
+                <div class="format-badge">${format}</div>
+                <div class="hook">${hook}</div>
+                <div class="product">מוצר: ${product}</div>
+                <div class="hashtags">
+                    ${hashtags.slice(0, 5).map(tag => `<span class="hashtag">${tag}</span>`).join('')}
+                </div>
+                <div class="cta">לפרטים: 054-7707838</div>
+            `;
+            
+            return card;
+        }
+
+        // הפעלת יצירת השבועות
+        generateWeeks();
+    </script>
+</body>
+</html>
+
+

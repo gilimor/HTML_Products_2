@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .meta {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .meta span {
+            margin-left: 15px;
+            color: #6c757d;
+        }
+        .content {
+            padding: 30px;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+        .media {
+            margin: 20px 0;
+        }
+        .media img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .media img:hover {
+            transform: scale(1.02);
+        }
+        .media video {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .media-item h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #6c757d;
+            border-top: 1px solid #dee2e6;
+        }
+        .back-link {
+            display: inline-block;
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .back-link:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <!-- תפריט ניווט מקצועי -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="../../he/index.html">לימור שקד</a>
+            </div>
+            <div class="nav-menu">
+                <a href="../../he/index.html" class="nav-link">🏠 בית</a>
+                <a href="../index.html" class="nav-link">📝 בלוג</a>
+                <a href="../win_management.html" class="nav-link">⚙️ ניהול WIN</a>
+                <a href="../../he/products.html" class="nav-link">🛍️ מוצרים</a>
+                <a href="../../he/contact.html" class="nav-link">📞 צור קשר</a>
+            </div>
+            <div class="nav-search">
+                <input type="text" placeholder="חיפוש בפוסטים..." id="searchInput">
+                <button onclick="searchPosts()">🔍</button>
+            </div>
+        </div>
+    </nav>
+
+    <style>
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .nav-logo a {
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+        }
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .nav-link:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+        .nav-search {
+            display: flex;
+            gap: 10px;
+        }
+        .nav-search input {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 20px;
+            outline: none;
+            width: 200px;
+        }
+        .nav-search button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .nav-search button:hover {
+            background: #ee5a24;
+            transform: scale(1.05);
+        }
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-search input {
+                width: 150px;
+            }
+        }
+    </style>
+
+    <script>
+        function searchPosts() {
+            const searchTerm = document.getElementById('searchInput').value;
+            if (searchTerm.trim()) {
+                window.location.href = `../index.html?search=${encodeURIComponent(searchTerm)}`;
+            }
+        }
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchPosts();
+            }
+        });
+    </script>
+    <div class="container">
+        <div class="header">
+            <h1>‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</h1>
+        </div>
+        
+        <div class="meta">
+            <span>📅 05/05/2014</span>
+            <span>🏷️ כללי</span>
+            <span>👤 לימור שקד</span>
+        </div>
+        
+        <div class="content">
+            חג עצמאות שמח
+            
+            <div class="media">
+    <div class="media-item">
+        <h3>📷 תמונה:</h3>
+        <img src="../dist/blog/media/fb_1399321195_8905778758105724647/464087065_9015540581824515_1717274146735709591_n_754354491276540.jpg" alt="טיפול קוסמטי" style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);" onclick="openImageModal(this.src)">
+    </div>
+</div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 לימור שקד - קוסמטיקה מתקדמת</p>
+            <a href="../index.html" class="back-link">← חזרה לבלוג</a>
+        </div>
+    </div>
+</body>
+</html>

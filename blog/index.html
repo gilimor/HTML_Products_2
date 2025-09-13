@@ -1,0 +1,3857 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>בלוג לימור שקד - קוסמטיקה מתקדמת</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        /* תפריט ניווט */
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .nav-logo a {
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+        }
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .nav-link:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+        .nav-search {
+            display: flex;
+            gap: 10px;
+        }
+        .nav-search input {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 20px;
+            outline: none;
+            width: 200px;
+        }
+        .nav-search button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .nav-search button:hover {
+            background: #ee5a24;
+            transform: scale(1.05);
+        }
+        
+        /* תוכן ראשי */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            color: white;
+        }
+        .header h1 {
+            font-size: 48px;
+            margin: 0 0 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header p {
+            font-size: 20px;
+            margin: 0;
+            opacity: 0.9;
+        }
+        
+        /* גריד פוסטים */
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .post-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .post-header {
+            padding: 25px;
+            border-bottom: 1px solid #eee;
+        }
+        .post-header h3 {
+            margin: 0 0 15px 0;
+            font-size: 20px;
+            line-height: 1.4;
+        }
+        .post-header h3 a {
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .post-header h3 a:hover {
+            color: #667eea;
+        }
+        
+        .post-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+        .post-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .post-content {
+            padding: 25px;
+        }
+        .post-content p {
+            margin: 0;
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        .post-footer {
+            padding: 20px 25px;
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+        }
+        .read-more {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        .read-more:hover {
+            color: #764ba2;
+        }
+        
+        /* סטטיסטיקות */
+        .stats {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .stats h2 {
+            margin: 0 0 20px 0;
+            color: #333;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .stat-item {
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 10px;
+        }
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .stat-label {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        /* רספונסיבי */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-search input {
+                width: 150px;
+            }
+            .header h1 {
+                font-size: 36px;
+            }
+            .posts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- תפריט ניווט -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="../he/index.html">לימור שקד</a>
+            </div>
+            <div class="nav-menu">
+                <a href="../he/index.html" class="nav-link">🏠 בית</a>
+                <a href="index.html" class="nav-link">📝 בלוג</a>
+                <a href="win_management.html" class="nav-link">⚙️ ניהול WIN</a>
+                <a href="../he/products.html" class="nav-link">🛍️ מוצרים</a>
+                <a href="../he/contact.html" class="nav-link">📞 צור קשר</a>
+            </div>
+            <div class="nav-search">
+                <input type="text" placeholder="חיפוש בפוסטים..." id="searchInput">
+                <button onclick="searchPosts()">🔍</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <h1>📝 בלוג לימור שקד</h1>
+            <p>קוסמטיקה מתקדמת - טיפים, המלצות ומידע מקצועי</p>
+        </div>
+        
+        <div class="stats">
+            <h2>📊 סטטיסטיקות הבלוג</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">200</div>
+                    <div class="stat-label">פוסטים עם מדיה</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">200</div>
+                    <div class="stat-label">פוסטים מוצגים</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">עם תפריט ניווט</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">✅</div>
+                    <div class="stat-label">עדכני ומעודכן</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="posts-grid">
+            
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1757432881_1090450955622830260.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 09/09/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>שיטות הטיפול שלי תמיד מגיעות לתוצאה, גם במקרים המאתגרים ביותר. בתמונה תוצאה של תהליך מאוד מדוייק בשיטת הטיפול שלי, שכלל טיפולים טכנולוגיים מתקדמים מאו...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1757432881_1090450955622830260.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1757343347_-4962760677572811534.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 08/09/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>דוגמאות לערכות המושלמות שלי לחג למארחת, לאמא, לדודה, לחמה:
+1. ערכת פילינג ביתי – לחידוש עוצמתי של העור, הנעת תהליכי התחדשות טבעיים, ניקוי אינטנסיבי, ח...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1757343347_-4962760677572811534.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1756919844_-394335886397013903.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 03/09/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>הטבת ראש השנה בקליניקה - טיפול אנטי אייג'ינג מלא בשווי 850₪ כולל טכנולוגיות **במתנה**
+בכל רכישת מארז תכשירים כמתנה לחג. 
+*את השובר לטיפול אני מוסיפה ל...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1756919844_-394335886397013903.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1756827809_5389833285417533342.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 02/09/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>שנה חדשה, מהפכים חדשים. תודה על הזכות לשנות חיים של מטופלות. גאה בשיטות הטיפול שלי, הן תמיד מגיעות לתוצאות, גם אם ניסיתן הכל.
+לפרטים ולתיאום טיפול
+שלח...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1756827809_5389833285417533342.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1756310998_3728577919380706284.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 27/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>צוואר ומחשוף יכולים לעבור בכל גיל ובכל מצב טיפולים למיצוק, הידוק, מתיחה, חידוש של מרקם העור, טשטוש קמטים, העלמת קמטוטים, טיפול ברפיון, הסרת נגעים, השב...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1756310998_3728577919380706284.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1756310998_-2534021451143226852.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 27/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>צוואר ומחשוף יכולים לעבור בכל גיל ובכל מצב טיפולים למיצוק, הידוק, מתיחה, חידוש של מרקם העור, טשטוש קמטים, העלמת קמטוטים, טיפול ברפיון, הסרת נגעים, השב...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1756310998_-2534021451143226852.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1756310998_3553216986814949034.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 27/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>צוואר ומחשוף יכולים לעבור בכל גיל ובכל מצב טיפולים למיצוק, הידוק, מתיחה, חידוש של מרקם העור, טשטוש קמטים, העלמת קמטוטים, טיפול ברפיון, הסרת נגעים, השב...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1756310998_3553216986814949034.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1756310998_4916584128416535927.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 27/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>צוואר ומחשוף יכולים לעבור בכל גיל ובכל מצב טיפולים למיצוק, הידוק, מתיחה, חידוש של מרקם העור, טשטוש קמטים, העלמת קמטוטים, טיפול ברפיון, הסרת נגעים, השב...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1756310998_4916584128416535927.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1756310998_529568036086755397.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 27/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>צוואר ומחשוף יכולים לעבור בכל גיל ובכל מצב טיפולים למיצוק, הידוק, מתיחה, חידוש של מרקם העור, טשטוש קמטים, העלמת קמטוטים, טיפול ברפיון, הסרת נגעים, השב...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1756310998_529568036086755397.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1756223691_5825387931677394752.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 26/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>לפני הרבה מאוד שנים, כשהגעתי למהפך הראשון עם המטופלת הראשונה, איחלתי לעצמי להמשיך להתרגש בדיוק אותו הדבר מכל תהליך גם אחרי שנים. גם היום אחרי אינספור ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1756223691_5825387931677394752.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1756223691_1013021703891286397.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 26/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>לפני הרבה מאוד שנים, כשהגעתי למהפך הראשון עם המטופלת הראשונה, איחלתי לעצמי להמשיך להתרגש בדיוק אותו הדבר מכל תהליך גם אחרי שנים. גם היום אחרי אינספור ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1756223691_1013021703891286397.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1756223691_1043187469026064839.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 26/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>לפני הרבה מאוד שנים, כשהגעתי למהפך הראשון עם המטופלת הראשונה, איחלתי לעצמי להמשיך להתרגש בדיוק אותו הדבר מכל תהליך גם אחרי שנים. גם היום אחרי אינספור ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1756223691_1043187469026064839.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1756223691_6948673472867349634.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 26/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>לפני הרבה מאוד שנים, כשהגעתי למהפך הראשון עם המטופלת הראשונה, איחלתי לעצמי להמשיך להתרגש בדיוק אותו הדבר מכל תהליך גם אחרי שנים. גם היום אחרי אינספור ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1756223691_6948673472867349634.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1756223691_-5939896444873622486.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 26/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>לפני הרבה מאוד שנים, כשהגעתי למהפך הראשון עם המטופלת הראשונה, איחלתי לעצמי להמשיך להתרגש בדיוק אותו הדבר מכל תהליך גם אחרי שנים. גם היום אחרי אינספור ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1756223691_-5939896444873622486.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755613890_5929184790205543186.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 19/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>גאה בשיטות הטיפול שלי. הן תמיד מגיעות לתוצאות. גם אם כבר ניסיתן הכל.
+לפרטים ולתיאום טיפול
+שלחו לי הודעה
+050-979-7651
+-
+שלכן❤
+לימור שקד
+קליניקה לטיפולי...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755613890_5929184790205543186.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755613890_-7625760709560214084.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 19/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>גאה בשיטות הטיפול שלי. הן תמיד מגיעות לתוצאות. גם אם כבר ניסיתן הכל.
+לפרטים ולתיאום טיפול
+שלחו לי הודעה
+050-979-7651
+-
+שלכן❤
+לימור שקד
+קליניקה לטיפולי...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755613890_-7625760709560214084.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755613890_6925196897731109156.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 19/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>גאה בשיטות הטיפול שלי. הן תמיד מגיעות לתוצאות. גם אם כבר ניסיתן הכל.
+לפרטים ולתיאום טיפול
+שלחו לי הודעה
+050-979-7651
+-
+שלכן❤
+לימור שקד
+קליניקה לטיפולי...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755613890_6925196897731109156.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755613890_-3916285858776430769.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 19/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>גאה בשיטות הטיפול שלי. הן תמיד מגיעות לתוצאות. גם אם כבר ניסיתן הכל.
+לפרטים ולתיאום טיפול
+שלחו לי הודעה
+050-979-7651
+-
+שלכן❤
+לימור שקד
+קליניקה לטיפולי...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755613890_-3916285858776430769.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755613890_1346752834834687382.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 19/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>גאה בשיטות הטיפול שלי. הן תמיד מגיעות לתוצאות. גם אם כבר ניסיתן הכל.
+לפרטים ולתיאום טיפול
+שלחו לי הודעה
+050-979-7651
+-
+שלכן❤
+לימור שקד
+קליניקה לטיפולי...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755613890_1346752834834687382.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755532295_-5535719230993907320.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 18/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>מי שמתחילה לטפל בשיטות הטיפול שלי בקו הלסת שלה, בצוואר ובסנטר התחתון כבר בתחילת שנות ה-30 שלה (ואפילו קודם) – תוכל להתגאות בקו לסת משורטט, מתוח, מהודק...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755532295_-5535719230993907320.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755532295_8765007824550870026.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 18/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>מי שמתחילה לטפל בשיטות הטיפול שלי בקו הלסת שלה, בצוואר ובסנטר התחתון כבר בתחילת שנות ה-30 שלה (ואפילו קודם) – תוכל להתגאות בקו לסת משורטט, מתוח, מהודק...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755532295_8765007824550870026.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755532295_675775944482107822.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 18/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>מי שמתחילה לטפל בשיטות הטיפול שלי בקו הלסת שלה, בצוואר ובסנטר התחתון כבר בתחילת שנות ה-30 שלה (ואפילו קודם) – תוכל להתגאות בקו לסת משורטט, מתוח, מהודק...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755532295_675775944482107822.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755532295_-2235141706582135572.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 18/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>מי שמתחילה לטפל בשיטות הטיפול שלי בקו הלסת שלה, בצוואר ובסנטר התחתון כבר בתחילת שנות ה-30 שלה (ואפילו קודם) – תוכל להתגאות בקו לסת משורטט, מתוח, מהודק...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755532295_-2235141706582135572.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755532295_5339953943870783396.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 18/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>מי שמתחילה לטפל בשיטות הטיפול שלי בקו הלסת שלה, בצוואר ובסנטר התחתון כבר בתחילת שנות ה-30 שלה (ואפילו קודם) – תוכל להתגאות בקו לסת משורטט, מתוח, מהודק...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755532295_5339953943870783396.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755451518_1959377669021068210.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 17/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>זה הוכח מחקרית: כשחם לך את מזדקנת מהר יותר! זו לא בדיחה וגם לא מדובר על גלי החום של גיל המעבר, אלא על ממצאים שעולים במחקרים העדכניים ביותר שמתייחסים ל...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755451518_1959377669021068210.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755451518_8437527625620998862.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 17/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>זה הוכח מחקרית: כשחם לך את מזדקנת מהר יותר! זו לא בדיחה וגם לא מדובר על גלי החום של גיל המעבר, אלא על ממצאים שעולים במחקרים העדכניים ביותר שמתייחסים ל...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755451518_8437527625620998862.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755451518_-4404099991593882873.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 17/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>זה הוכח מחקרית: כשחם לך את מזדקנת מהר יותר! זו לא בדיחה וגם לא מדובר על גלי החום של גיל המעבר, אלא על ממצאים שעולים במחקרים העדכניים ביותר שמתייחסים ל...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755451518_-4404099991593882873.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755451518_-6024840595819745996.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 17/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>זה הוכח מחקרית: כשחם לך את מזדקנת מהר יותר! זו לא בדיחה וגם לא מדובר על גלי החום של גיל המעבר, אלא על ממצאים שעולים במחקרים העדכניים ביותר שמתייחסים ל...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755451518_-6024840595819745996.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755451518_4811480020968588189.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 17/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>זה הוכח מחקרית: כשחם לך את מזדקנת מהר יותר! זו לא בדיחה וגם לא מדובר על גלי החום של גיל המעבר, אלא על ממצאים שעולים במחקרים העדכניים ביותר שמתייחסים ל...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755451518_4811480020968588189.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755103621_-1187278190851663111.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 13/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>טיפול הדגל שלי לאנטי אייג'ינג ב- 425 ש"ח במקום 850. מיועד למיצוק, מתיחה, טיפול ברפיון, מרקם עור אחיד וחלק, טיפול בקמטוטים וקמטים, עיכוב תהליכי הזדקנות...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755103621_-1187278190851663111.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755103621_-7323382213068945232.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 13/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>טיפול הדגל שלי לאנטי אייג'ינג ב- 425 ש"ח במקום 850. מיועד למיצוק, מתיחה, טיפול ברפיון, מרקם עור אחיד וחלק, טיפול בקמטוטים וקמטים, עיכוב תהליכי הזדקנות...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755103621_-7323382213068945232.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755103621_6022662410311103165.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 13/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>טיפול הדגל שלי לאנטי אייג'ינג ב- 425 ש"ח במקום 850. מיועד למיצוק, מתיחה, טיפול ברפיון, מרקם עור אחיד וחלק, טיפול בקמטוטים וקמטים, עיכוב תהליכי הזדקנות...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755103621_6022662410311103165.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755103621_-175274972308374020.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 13/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>טיפול הדגל שלי לאנטי אייג'ינג ב- 425 ש"ח במקום 850. מיועד למיצוק, מתיחה, טיפול ברפיון, מרקם עור אחיד וחלק, טיפול בקמטוטים וקמטים, עיכוב תהליכי הזדקנות...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755103621_-175274972308374020.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755103621_-4458309278869816680.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 13/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>טיפול הדגל שלי לאנטי אייג'ינג ב- 425 ש"ח במקום 850. מיועד למיצוק, מתיחה, טיפול ברפיון, מרקם עור אחיד וחלק, טיפול בקמטוטים וקמטים, עיכוב תהליכי הזדקנות...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755103621_-4458309278869816680.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755103589_-1187278190851663111.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 13/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>טיפול הדגל שלי לאנטי אייג'ינג ב- 425 ש"ח במקום 850. מיועד למיצוק, מתיחה, טיפול ברפיון, מרקם עור אחיד וחלק, טיפול בקמטוטים וקמטים, עיכוב תהליכי הזדקנות...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755103589_-1187278190851663111.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755103589_-7323382213068945232.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 13/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>טיפול הדגל שלי לאנטי אייג'ינג ב- 425 ש"ח במקום 850. מיועד למיצוק, מתיחה, טיפול ברפיון, מרקם עור אחיד וחלק, טיפול בקמטוטים וקמטים, עיכוב תהליכי הזדקנות...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755103589_-7323382213068945232.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755103589_6022662410311103165.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 13/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>טיפול הדגל שלי לאנטי אייג'ינג ב- 425 ש"ח במקום 850. מיועד למיצוק, מתיחה, טיפול ברפיון, מרקם עור אחיד וחלק, טיפול בקמטוטים וקמטים, עיכוב תהליכי הזדקנות...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755103589_6022662410311103165.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755103589_-175274972308374020.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 13/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>טיפול הדגל שלי לאנטי אייג'ינג ב- 425 ש"ח במקום 850. מיועד למיצוק, מתיחה, טיפול ברפיון, מרקם עור אחיד וחלק, טיפול בקמטוטים וקמטים, עיכוב תהליכי הזדקנות...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755103589_-175274972308374020.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755103589_-4458309278869816680.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 13/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>טיפול הדגל שלי לאנטי אייג'ינג ב- 425 ש"ח במקום 850. מיועד למיצוק, מתיחה, טיפול ברפיון, מרקם עור אחיד וחלק, טיפול בקמטוטים וקמטים, עיכוב תהליכי הזדקנות...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755103589_-4458309278869816680.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755007866_-984100238770143989.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 12/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>בתמונה מטופלת שלי לאחר סדרת טיפולים בשיטות הטיפול שלי, בשילוב עם טיפול ביתי תומך בתהליך, שבוצע בעקביות על ידה בוקר וערב. התוצאה במקרה הזה הושגה בתוך 5...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755007866_-984100238770143989.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755007866_7278040166351803661.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 12/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>בתמונה מטופלת שלי לאחר סדרת טיפולים בשיטות הטיפול שלי, בשילוב עם טיפול ביתי תומך בתהליך, שבוצע בעקביות על ידה בוקר וערב. התוצאה במקרה הזה הושגה בתוך 5...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755007866_7278040166351803661.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755007866_-2413130562526219587.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 12/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>בתמונה מטופלת שלי לאחר סדרת טיפולים בשיטות הטיפול שלי, בשילוב עם טיפול ביתי תומך בתהליך, שבוצע בעקביות על ידה בוקר וערב. התוצאה במקרה הזה הושגה בתוך 5...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755007866_-2413130562526219587.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755007866_4341028097684034913.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 12/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>בתמונה מטופלת שלי לאחר סדרת טיפולים בשיטות הטיפול שלי, בשילוב עם טיפול ביתי תומך בתהליך, שבוצע בעקביות על ידה בוקר וערב. התוצאה במקרה הזה הושגה בתוך 5...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755007866_4341028097684034913.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1755007866_1548142056845977717.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 12/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>בתמונה מטופלת שלי לאחר סדרת טיפולים בשיטות הטיפול שלי, בשילוב עם טיפול ביתי תומך בתהליך, שבוצע בעקביות על ידה בוקר וערב. התוצאה במקרה הזה הושגה בתוך 5...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1755007866_1548142056845977717.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1754930485_-3991073818421290191.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 11/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>✈ טסות עם עור אקנתי? בואי נעבור את זה בלי התפרצויות..
+איך להכין עור אקנתי לפני, במהלך ואחרי טיסה:
+
+ערב לפני הטיסה – תני לעור שלך את כל הטיפול הביתי המ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1754930485_-3991073818421290191.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1754930485_-745556782152231856.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 11/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>✈ טסות עם עור אקנתי? בואי נעבור את זה בלי התפרצויות..
+איך להכין עור אקנתי לפני, במהלך ואחרי טיסה:
+
+ערב לפני הטיסה – תני לעור שלך את כל הטיפול הביתי המ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1754930485_-745556782152231856.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1754930485_-667410791097062852.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 11/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>✈ טסות עם עור אקנתי? בואי נעבור את זה בלי התפרצויות..
+איך להכין עור אקנתי לפני, במהלך ואחרי טיסה:
+
+ערב לפני הטיסה – תני לעור שלך את כל הטיפול הביתי המ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1754930485_-667410791097062852.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1754930485_-6883377018879730692.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 11/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>✈ טסות עם עור אקנתי? בואי נעבור את זה בלי התפרצויות..
+איך להכין עור אקנתי לפני, במהלך ואחרי טיסה:
+
+ערב לפני הטיסה – תני לעור שלך את כל הטיפול הביתי המ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1754930485_-6883377018879730692.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1754930485_488171034588417672.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 11/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>✈ טסות עם עור אקנתי? בואי נעבור את זה בלי התפרצויות..
+איך להכין עור אקנתי לפני, במהלך ואחרי טיסה:
+
+ערב לפני הטיסה – תני לעור שלך את כל הטיפול הביתי המ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1754930485_488171034588417672.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1754926068_-5884856163387447337.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 11/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>הטבה לעשרים הפונות הראשונות בלבד – טיפול בטכנולוגיות חדשניות לאנטי אייג'ינג ב- 425 ש"ח במקום 850 ש"ח. (ההטבה בתוקף למטופלות חדשות בלבד).
+
+טיפול הדגל ה...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1754926068_-5884856163387447337.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1754926068_-7401393124208734615.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 11/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>הטבה לעשרים הפונות הראשונות בלבד – טיפול בטכנולוגיות חדשניות לאנטי אייג'ינג ב- 425 ש"ח במקום 850 ש"ח. (ההטבה בתוקף למטופלות חדשות בלבד).
+
+טיפול הדגל ה...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1754926068_-7401393124208734615.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1754926068_-4444792062116122464.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 11/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>הטבה לעשרים הפונות הראשונות בלבד – טיפול בטכנולוגיות חדשניות לאנטי אייג'ינג ב- 425 ש"ח במקום 850 ש"ח. (ההטבה בתוקף למטופלות חדשות בלבד).
+
+טיפול הדגל ה...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1754926068_-4444792062116122464.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1754926068_6077910784254371662.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 11/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>הטבה לעשרים הפונות הראשונות בלבד – טיפול בטכנולוגיות חדשניות לאנטי אייג'ינג ב- 425 ש"ח במקום 850 ש"ח. (ההטבה בתוקף למטופלות חדשות בלבד).
+
+טיפול הדגל ה...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1754926068_6077910784254371662.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1754926068_8693205340896267390.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 11/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>הטבה לעשרים הפונות הראשונות בלבד – טיפול בטכנולוגיות חדשניות לאנטי אייג'ינג ב- 425 ש"ח במקום 850 ש"ח. (ההטבה בתוקף למטופלות חדשות בלבד).
+
+טיפול הדגל ה...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1754926068_8693205340896267390.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1754626702_8315321394503505158.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 08/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>בט"ו באב – חג האהבה אנחנו בוחרים לזכור שכל אהבה היא מתנה, ושחיבוק אמיתי הוא לא מובן מאליו.
+מי ייתן וכל בני הערובה והחטופים ישובו במהרה לזרועות האוהבים...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1754626702_8315321394503505158.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1754626702_-2552827702284336649.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 08/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>בט"ו באב – חג האהבה אנחנו בוחרים לזכור שכל אהבה היא מתנה, ושחיבוק אמיתי הוא לא מובן מאליו.
+מי ייתן וכל בני הערובה והחטופים ישובו במהרה לזרועות האוהבים...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1754626702_-2552827702284336649.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1754626702_2010654865380983995.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 08/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>בט"ו באב – חג האהבה אנחנו בוחרים לזכור שכל אהבה היא מתנה, ושחיבוק אמיתי הוא לא מובן מאליו.
+מי ייתן וכל בני הערובה והחטופים ישובו במהרה לזרועות האוהבים...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1754626702_2010654865380983995.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1754626702_-4623307412188240715.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 08/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>בט"ו באב – חג האהבה אנחנו בוחרים לזכור שכל אהבה היא מתנה, ושחיבוק אמיתי הוא לא מובן מאליו.
+מי ייתן וכל בני הערובה והחטופים ישובו במהרה לזרועות האוהבים...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1754626702_-4623307412188240715.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1754626702_794698184073425593.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 08/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>בט"ו באב – חג האהבה אנחנו בוחרים לזכור שכל אהבה היא מתנה, ושחיבוק אמיתי הוא לא מובן מאליו.
+מי ייתן וכל בני הערובה והחטופים ישובו במהרה לזרועות האוהבים...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1754626702_794698184073425593.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1754409554_-3396205068872344798.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 05/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>תוצאות מרגשות בשיטות הטיפול שלי – גאה במטופלות שלי.
+*התוצאות וזמן ההגעה אליהן משתנות בין מטופלת למטופלת.
+-
+לפרטים ולתיאום טיפול
+שלחו לי הודעה
+050-979-...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1754409554_-3396205068872344798.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1754409554_-4525255566109084021.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 05/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>תוצאות מרגשות בשיטות הטיפול שלי – גאה במטופלות שלי.
+*התוצאות וזמן ההגעה אליהן משתנות בין מטופלת למטופלת.
+-
+לפרטים ולתיאום טיפול
+שלחו לי הודעה
+050-979-...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1754409554_-4525255566109084021.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1754409554_-6465078115525578613.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 05/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>תוצאות מרגשות בשיטות הטיפול שלי – גאה במטופלות שלי.
+*התוצאות וזמן ההגעה אליהן משתנות בין מטופלת למטופלת.
+-
+לפרטים ולתיאום טיפול
+שלחו לי הודעה
+050-979-...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1754409554_-6465078115525578613.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1754409554_2004933418149837705.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 05/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>תוצאות מרגשות בשיטות הטיפול שלי – גאה במטופלות שלי.
+*התוצאות וזמן ההגעה אליהן משתנות בין מטופלת למטופלת.
+-
+לפרטים ולתיאום טיפול
+שלחו לי הודעה
+050-979-...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1754409554_2004933418149837705.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1754409554_-4735301437695849694.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 05/08/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>תוצאות מרגשות בשיטות הטיפול שלי – גאה במטופלות שלי.
+*התוצאות וזמן ההגעה אליהן משתנות בין מטופלת למטופלת.
+-
+לפרטים ולתיאום טיפול
+שלחו לי הודעה
+050-979-...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1754409554_-4735301437695849694.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1753801295_7631822103633719531.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 29/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>לפעמים גם אני נדהמת כשאני מסתכלת על תמונת הלפני בצמוד לתמונה האחרי. עוד תוצאות בשיטות הטיפול שלי – גאה במטופלות שלי.
+*התוצאות וזמן ההגעה אליהן משתנות ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1753801295_7631822103633719531.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1753801295_-4022477275218589614.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 29/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>לפעמים גם אני נדהמת כשאני מסתכלת על תמונת הלפני בצמוד לתמונה האחרי. עוד תוצאות בשיטות הטיפול שלי – גאה במטופלות שלי.
+*התוצאות וזמן ההגעה אליהן משתנות ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1753801295_-4022477275218589614.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1753801295_-5198640014174833619.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 29/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>לפעמים גם אני נדהמת כשאני מסתכלת על תמונת הלפני בצמוד לתמונה האחרי. עוד תוצאות בשיטות הטיפול שלי – גאה במטופלות שלי.
+*התוצאות וזמן ההגעה אליהן משתנות ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1753801295_-5198640014174833619.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1753801295_-8277704026981294107.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 29/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>לפעמים גם אני נדהמת כשאני מסתכלת על תמונת הלפני בצמוד לתמונה האחרי. עוד תוצאות בשיטות הטיפול שלי – גאה במטופלות שלי.
+*התוצאות וזמן ההגעה אליהן משתנות ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1753801295_-8277704026981294107.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1753801295_8194768881061209521.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 29/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>לפעמים גם אני נדהמת כשאני מסתכלת על תמונת הלפני בצמוד לתמונה האחרי. עוד תוצאות בשיטות הטיפול שלי – גאה במטופלות שלי.
+*התוצאות וזמן ההגעה אליהן משתנות ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1753801295_8194768881061209521.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1753630525_-151269958070875792.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 27/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>האם בקיץ באמת צריך להימנע משימוש ברטינול ורטינואידים? מיתוס כל כך נפוץ, אבל עדיין מיתוס. מחקרים מדברים על כך שלא רק שמותר להשתמש ברטינואידים בקיץ – זה...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1753630525_-151269958070875792.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1753630525_795401365062203261.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 27/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>האם בקיץ באמת צריך להימנע משימוש ברטינול ורטינואידים? מיתוס כל כך נפוץ, אבל עדיין מיתוס. מחקרים מדברים על כך שלא רק שמותר להשתמש ברטינואידים בקיץ – זה...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1753630525_795401365062203261.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1753630525_-5417571116994688092.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 27/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>האם בקיץ באמת צריך להימנע משימוש ברטינול ורטינואידים? מיתוס כל כך נפוץ, אבל עדיין מיתוס. מחקרים מדברים על כך שלא רק שמותר להשתמש ברטינואידים בקיץ – זה...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1753630525_-5417571116994688092.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1753630525_5681682395416788757.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 27/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>האם בקיץ באמת צריך להימנע משימוש ברטינול ורטינואידים? מיתוס כל כך נפוץ, אבל עדיין מיתוס. מחקרים מדברים על כך שלא רק שמותר להשתמש ברטינואידים בקיץ – זה...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1753630525_5681682395416788757.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1753630525_897528531100794266.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 27/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>האם בקיץ באמת צריך להימנע משימוש ברטינול ורטינואידים? מיתוס כל כך נפוץ, אבל עדיין מיתוס. מחקרים מדברים על כך שלא רק שמותר להשתמש ברטינואידים בקיץ – זה...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1753630525_897528531100794266.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1753198204_-3109926191087260804.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 22/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>נכון שהדרך חשובה, אבל כמה מדהים להגיע בסופה אל היעד? אין מרגש מזה! שיטות הטיפול שלי תמיד מגיעות לתוצאות. גם אם ניסיתן הכל. בעמוד שלי מופיעות תמונות רב...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1753198204_-3109926191087260804.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1753198204_3359699207250934177.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 22/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>נכון שהדרך חשובה, אבל כמה מדהים להגיע בסופה אל היעד? אין מרגש מזה! שיטות הטיפול שלי תמיד מגיעות לתוצאות. גם אם ניסיתן הכל. בעמוד שלי מופיעות תמונות רב...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1753198204_3359699207250934177.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1753198204_-1293449008207304163.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 22/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>נכון שהדרך חשובה, אבל כמה מדהים להגיע בסופה אל היעד? אין מרגש מזה! שיטות הטיפול שלי תמיד מגיעות לתוצאות. גם אם ניסיתן הכל. בעמוד שלי מופיעות תמונות רב...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1753198204_-1293449008207304163.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1753198204_-6797845011625684979.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 22/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>נכון שהדרך חשובה, אבל כמה מדהים להגיע בסופה אל היעד? אין מרגש מזה! שיטות הטיפול שלי תמיד מגיעות לתוצאות. גם אם ניסיתן הכל. בעמוד שלי מופיעות תמונות רב...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1753198204_-6797845011625684979.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1753198204_-773611119542261280.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 22/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>נכון שהדרך חשובה, אבל כמה מדהים להגיע בסופה אל היעד? אין מרגש מזה! שיטות הטיפול שלי תמיד מגיעות לתוצאות. גם אם ניסיתן הכל. בעמוד שלי מופיעות תמונות רב...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1753198204_-773611119542261280.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1752770532_4835164660959290497.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 17/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>שלמות היא אשליה שמעכבת התקדמות. זה למעשה סוד כמוס ומדהים שקשור בהגעה לתוצאות בטיפול בעור הפנים – אין מקום לפרפקציוניזם. אין הכל או כלום. עושים את המקס...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1752770532_4835164660959290497.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1752770532_-8194448086039526183.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 17/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>שלמות היא אשליה שמעכבת התקדמות. זה למעשה סוד כמוס ומדהים שקשור בהגעה לתוצאות בטיפול בעור הפנים – אין מקום לפרפקציוניזם. אין הכל או כלום. עושים את המקס...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1752770532_-8194448086039526183.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1752770532_1669702091491349143.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 17/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>שלמות היא אשליה שמעכבת התקדמות. זה למעשה סוד כמוס ומדהים שקשור בהגעה לתוצאות בטיפול בעור הפנים – אין מקום לפרפקציוניזם. אין הכל או כלום. עושים את המקס...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1752770532_1669702091491349143.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1752770532_3458127027223466548.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 17/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>שלמות היא אשליה שמעכבת התקדמות. זה למעשה סוד כמוס ומדהים שקשור בהגעה לתוצאות בטיפול בעור הפנים – אין מקום לפרפקציוניזם. אין הכל או כלום. עושים את המקס...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1752770532_3458127027223466548.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1752770532_-7970517554547751154.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 17/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>שלמות היא אשליה שמעכבת התקדמות. זה למעשה סוד כמוס ומדהים שקשור בהגעה לתוצאות בטיפול בעור הפנים – אין מקום לפרפקציוניזם. אין הכל או כלום. עושים את המקס...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1752770532_-7970517554547751154.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1752591284_4954051726991482055.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 15/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>גם בקיץ, במיוחד בקיץ – מגיעים לתוצאות בכל סוג של טיפול, בכל בעיה או אתגר עורי. בתמונה: עוד תוצאות בשיטות הטיפולי שלי. גאה במטופלות שלי, גאה בשיטות הטי...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1752591284_4954051726991482055.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1752591284_8105747587707983119.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 15/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>גם בקיץ, במיוחד בקיץ – מגיעים לתוצאות בכל סוג של טיפול, בכל בעיה או אתגר עורי. בתמונה: עוד תוצאות בשיטות הטיפולי שלי. גאה במטופלות שלי, גאה בשיטות הטי...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1752591284_8105747587707983119.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1752591284_2789224091443927232.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 15/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>גם בקיץ, במיוחד בקיץ – מגיעים לתוצאות בכל סוג של טיפול, בכל בעיה או אתגר עורי. בתמונה: עוד תוצאות בשיטות הטיפולי שלי. גאה במטופלות שלי, גאה בשיטות הטי...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1752591284_2789224091443927232.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1752591284_-2376086709252730460.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 15/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>גם בקיץ, במיוחד בקיץ – מגיעים לתוצאות בכל סוג של טיפול, בכל בעיה או אתגר עורי. בתמונה: עוד תוצאות בשיטות הטיפולי שלי. גאה במטופלות שלי, גאה בשיטות הטי...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1752591284_-2376086709252730460.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1752591284_-9189986577767531521.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 15/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>גם בקיץ, במיוחד בקיץ – מגיעים לתוצאות בכל סוג של טיפול, בכל בעיה או אתגר עורי. בתמונה: עוד תוצאות בשיטות הטיפולי שלי. גאה במטופלות שלי, גאה בשיטות הטי...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1752591284_-9189986577767531521.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1752510346_-1380198715021390216.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 14/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>איך לטפל בעור של כל בני המשפחה כשיוצאים לחופשה?
+1. מריחה וחידוש ההגנה פעם בשעה אם נמצאים במים או בחשיפה ישירה לשמש, פעם בשעתיים בכל מצב אחר. גם לילדים...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1752510346_-1380198715021390216.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1752510346_4264837633912344213.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 14/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>איך לטפל בעור של כל בני המשפחה כשיוצאים לחופשה?
+1. מריחה וחידוש ההגנה פעם בשעה אם נמצאים במים או בחשיפה ישירה לשמש, פעם בשעתיים בכל מצב אחר. גם לילדים...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1752510346_4264837633912344213.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1752510346_1431416802239571784.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 14/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>איך לטפל בעור של כל בני המשפחה כשיוצאים לחופשה?
+1. מריחה וחידוש ההגנה פעם בשעה אם נמצאים במים או בחשיפה ישירה לשמש, פעם בשעתיים בכל מצב אחר. גם לילדים...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1752510346_1431416802239571784.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1752510346_8259262357426278355.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 14/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>איך לטפל בעור של כל בני המשפחה כשיוצאים לחופשה?
+1. מריחה וחידוש ההגנה פעם בשעה אם נמצאים במים או בחשיפה ישירה לשמש, פעם בשעתיים בכל מצב אחר. גם לילדים...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1752510346_8259262357426278355.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1752510346_-6809264837592118901.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 14/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>איך לטפל בעור של כל בני המשפחה כשיוצאים לחופשה?
+1. מריחה וחידוש ההגנה פעם בשעה אם נמצאים במים או בחשיפה ישירה לשמש, פעם בשעתיים בכל מצב אחר. גם לילדים...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1752510346_-6809264837592118901.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751989080_1265915634506343421.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 08/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>שיטות הטיפול שלי לא מבוססות על ניסוי וטעייה – אלא על ניסיון, ידע, טכנולוגיה ותכנון מדויק.
+גם אם ניסית כבר הכול – אל תוותרי.
+הרבה מהנשים שמגיעות אליי מ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751989080_1265915634506343421.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751989080_1743203988306357218.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 08/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>שיטות הטיפול שלי לא מבוססות על ניסוי וטעייה – אלא על ניסיון, ידע, טכנולוגיה ותכנון מדויק.
+גם אם ניסית כבר הכול – אל תוותרי.
+הרבה מהנשים שמגיעות אליי מ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751989080_1743203988306357218.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751989080_4991318385838947149.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 08/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>שיטות הטיפול שלי לא מבוססות על ניסוי וטעייה – אלא על ניסיון, ידע, טכנולוגיה ותכנון מדויק.
+גם אם ניסית כבר הכול – אל תוותרי.
+הרבה מהנשים שמגיעות אליי מ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751989080_4991318385838947149.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751989080_7248255216845218547.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 08/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>שיטות הטיפול שלי לא מבוססות על ניסוי וטעייה – אלא על ניסיון, ידע, טכנולוגיה ותכנון מדויק.
+גם אם ניסית כבר הכול – אל תוותרי.
+הרבה מהנשים שמגיעות אליי מ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751989080_7248255216845218547.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751989080_9138047202953399320.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 08/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>שיטות הטיפול שלי לא מבוססות על ניסוי וטעייה – אלא על ניסיון, ידע, טכנולוגיה ותכנון מדויק.
+גם אם ניסית כבר הכול – אל תוותרי.
+הרבה מהנשים שמגיעות אליי מ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751989080_9138047202953399320.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751905868_-7218390507185380149.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 07/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>התמדה היא הסוד - עור בריא וזוהר נבנה טיפה אחר טיפה, יום אחר יום. אבל החלק השני של הסוד לא פחות חשוב  - ההתמדה חייבת להיות בשיטת הטיפול הנכונה. 
+לא מספ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751905868_-7218390507185380149.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751905868_7420957497049013397.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 07/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>התמדה היא הסוד - עור בריא וזוהר נבנה טיפה אחר טיפה, יום אחר יום. אבל החלק השני של הסוד לא פחות חשוב  - ההתמדה חייבת להיות בשיטת הטיפול הנכונה. 
+לא מספ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751905868_7420957497049013397.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751905868_4510771606998902588.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 07/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>התמדה היא הסוד - עור בריא וזוהר נבנה טיפה אחר טיפה, יום אחר יום. אבל החלק השני של הסוד לא פחות חשוב  - ההתמדה חייבת להיות בשיטת הטיפול הנכונה. 
+לא מספ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751905868_4510771606998902588.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751905868_-8943031786720559208.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 07/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>התמדה היא הסוד - עור בריא וזוהר נבנה טיפה אחר טיפה, יום אחר יום. אבל החלק השני של הסוד לא פחות חשוב  - ההתמדה חייבת להיות בשיטת הטיפול הנכונה. 
+לא מספ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751905868_-8943031786720559208.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751905868_7411234282230299219.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 07/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>התמדה היא הסוד - עור בריא וזוהר נבנה טיפה אחר טיפה, יום אחר יום. אבל החלק השני של הסוד לא פחות חשוב  - ההתמדה חייבת להיות בשיטת הטיפול הנכונה. 
+לא מספ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751905868_7411234282230299219.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751558411_-4757716420173400296.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 03/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>יש קשר בין אלרגיה לפיגמנטציה, והוא קשר ישיר.
+
+מי שעקבה אחרי הפוסט שפרסמתי אתמול כבר יודעת: דלקת כרונית בעור – גם כזו שלא רואים – עלולה לעורר את תאי הפ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751558411_-4757716420173400296.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751558411_-4528624122280260221.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 03/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>יש קשר בין אלרגיה לפיגמנטציה, והוא קשר ישיר.
+
+מי שעקבה אחרי הפוסט שפרסמתי אתמול כבר יודעת: דלקת כרונית בעור – גם כזו שלא רואים – עלולה לעורר את תאי הפ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751558411_-4528624122280260221.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751558411_-2074452727711304928.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 03/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>יש קשר בין אלרגיה לפיגמנטציה, והוא קשר ישיר.
+
+מי שעקבה אחרי הפוסט שפרסמתי אתמול כבר יודעת: דלקת כרונית בעור – גם כזו שלא רואים – עלולה לעורר את תאי הפ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751558411_-2074452727711304928.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751558411_4090068418692950706.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 03/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>יש קשר בין אלרגיה לפיגמנטציה, והוא קשר ישיר.
+
+מי שעקבה אחרי הפוסט שפרסמתי אתמול כבר יודעת: דלקת כרונית בעור – גם כזו שלא רואים – עלולה לעורר את תאי הפ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751558411_4090068418692950706.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751558411_7739823548488204224.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 03/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>יש קשר בין אלרגיה לפיגמנטציה, והוא קשר ישיר.
+
+מי שעקבה אחרי הפוסט שפרסמתי אתמול כבר יודעת: דלקת כרונית בעור – גם כזו שלא רואים – עלולה לעורר את תאי הפ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751558411_7739823548488204224.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751384404_4651861357867204339.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 01/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>לא פילטר. לא אפליקציה.
+רק תהליך אמיתי – שמכבד את העור ואת הגיל.
+תהליך שמבוסס על מדע, טכנולוגיות מתקדמות, וחיבורים נכונים בין חומרים פעילים לעור שחי את...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751384404_4651861357867204339.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751384404_5644975571583131631.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 01/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>לא פילטר. לא אפליקציה.
+רק תהליך אמיתי – שמכבד את העור ואת הגיל.
+תהליך שמבוסס על מדע, טכנולוגיות מתקדמות, וחיבורים נכונים בין חומרים פעילים לעור שחי את...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751384404_5644975571583131631.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751384404_-3593637264957537763.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 01/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>לא פילטר. לא אפליקציה.
+רק תהליך אמיתי – שמכבד את העור ואת הגיל.
+תהליך שמבוסס על מדע, טכנולוגיות מתקדמות, וחיבורים נכונים בין חומרים פעילים לעור שחי את...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751384404_-3593637264957537763.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751384404_1067977826613303383.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 01/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>לא פילטר. לא אפליקציה.
+רק תהליך אמיתי – שמכבד את העור ואת הגיל.
+תהליך שמבוסס על מדע, טכנולוגיות מתקדמות, וחיבורים נכונים בין חומרים פעילים לעור שחי את...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751384404_1067977826613303383.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751384404_7451864167474342218.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 01/07/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>לא פילטר. לא אפליקציה.
+רק תהליך אמיתי – שמכבד את העור ואת הגיל.
+תהליך שמבוסס על מדע, טכנולוגיות מתקדמות, וחיבורים נכונים בין חומרים פעילים לעור שחי את...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751384404_7451864167474342218.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751297894_7206954497718610032.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 30/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>פוסט עם אזהרת טריגר קטנה: זה אולי לא יתאים לכל אחת – אבל כל מי שסובלת מרוזציאה, דלקות עפעפיים, גירויים בעור או קשקשת – פשוט חייבת להישאר ולקרוא.
+
+הפעם...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751297894_7206954497718610032.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751297894_-8880399380982764167.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 30/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>פוסט עם אזהרת טריגר קטנה: זה אולי לא יתאים לכל אחת – אבל כל מי שסובלת מרוזציאה, דלקות עפעפיים, גירויים בעור או קשקשת – פשוט חייבת להישאר ולקרוא.
+
+הפעם...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751297894_-8880399380982764167.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751297894_-6786841511382885832.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 30/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>פוסט עם אזהרת טריגר קטנה: זה אולי לא יתאים לכל אחת – אבל כל מי שסובלת מרוזציאה, דלקות עפעפיים, גירויים בעור או קשקשת – פשוט חייבת להישאר ולקרוא.
+
+הפעם...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751297894_-6786841511382885832.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751297894_-1210341430579230584.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 30/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>פוסט עם אזהרת טריגר קטנה: זה אולי לא יתאים לכל אחת – אבל כל מי שסובלת מרוזציאה, דלקות עפעפיים, גירויים בעור או קשקשת – פשוט חייבת להישאר ולקרוא.
+
+הפעם...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751297894_-1210341430579230584.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751297894_387312966198914978.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 30/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>פוסט עם אזהרת טריגר קטנה: זה אולי לא יתאים לכל אחת – אבל כל מי שסובלת מרוזציאה, דלקות עפעפיים, גירויים בעור או קשקשת – פשוט חייבת להישאר ולקרוא.
+
+הפעם...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751297894_387312966198914978.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751211862_1930057358136274461.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 29/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>הילדים שלנו מתחילים מחר את תקופת ה"שיעמום", והלוואי והיא תהיה משעממת מאוד, פשוטה, רגילה וטובה. אבל – עם השעמום מגיע גם אקנה.
+
+לא, שעמום לא יוצר אקנה.
+...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751211862_1930057358136274461.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751211862_582243489274180976.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 29/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>הילדים שלנו מתחילים מחר את תקופת ה"שיעמום", והלוואי והיא תהיה משעממת מאוד, פשוטה, רגילה וטובה. אבל – עם השעמום מגיע גם אקנה.
+
+לא, שעמום לא יוצר אקנה.
+...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751211862_582243489274180976.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751211862_4682454639936587119.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 29/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>הילדים שלנו מתחילים מחר את תקופת ה"שיעמום", והלוואי והיא תהיה משעממת מאוד, פשוטה, רגילה וטובה. אבל – עם השעמום מגיע גם אקנה.
+
+לא, שעמום לא יוצר אקנה.
+...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751211862_4682454639936587119.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751211862_6903829550392914186.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 29/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>הילדים שלנו מתחילים מחר את תקופת ה"שיעמום", והלוואי והיא תהיה משעממת מאוד, פשוטה, רגילה וטובה. אבל – עם השעמום מגיע גם אקנה.
+
+לא, שעמום לא יוצר אקנה.
+...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751211862_6903829550392914186.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1751211862_4408714505122384820.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 29/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>הילדים שלנו מתחילים מחר את תקופת ה"שיעמום", והלוואי והיא תהיה משעממת מאוד, פשוטה, רגילה וטובה. אבל – עם השעמום מגיע גם אקנה.
+
+לא, שעמום לא יוצר אקנה.
+...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1751211862_4408714505122384820.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750952926_3064855550028059995.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 26/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>✨ היום מציינים את יום הקוסמטיקאיות.
+וזו הזדמנות בשבילי לעצור לרגע, לנשום – ולזכור למה בכלל התחלתי.
+
+לא אני בחרתי במקצוע הזה – הוא מצא אותי.
+הוא פשוט ה...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750952926_3064855550028059995.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750952926_-4000825693276224759.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 26/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>✨ היום מציינים את יום הקוסמטיקאיות.
+וזו הזדמנות בשבילי לעצור לרגע, לנשום – ולזכור למה בכלל התחלתי.
+
+לא אני בחרתי במקצוע הזה – הוא מצא אותי.
+הוא פשוט ה...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750952926_-4000825693276224759.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750952926_-2165880132626652454.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 26/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>✨ היום מציינים את יום הקוסמטיקאיות.
+וזו הזדמנות בשבילי לעצור לרגע, לנשום – ולזכור למה בכלל התחלתי.
+
+לא אני בחרתי במקצוע הזה – הוא מצא אותי.
+הוא פשוט ה...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750952926_-2165880132626652454.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750952926_-8261590929567837252.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 26/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>✨ היום מציינים את יום הקוסמטיקאיות.
+וזו הזדמנות בשבילי לעצור לרגע, לנשום – ולזכור למה בכלל התחלתי.
+
+לא אני בחרתי במקצוע הזה – הוא מצא אותי.
+הוא פשוט ה...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750952926_-8261590929567837252.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750952926_-733164959529705191.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 26/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>✨ היום מציינים את יום הקוסמטיקאיות.
+וזו הזדמנות בשבילי לעצור לרגע, לנשום – ולזכור למה בכלל התחלתי.
+
+לא אני בחרתי במקצוע הזה – הוא מצא אותי.
+הוא פשוט ה...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750952926_-733164959529705191.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750952926_-7057581742452803326.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 26/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>✨ היום מציינים את יום הקוסמטיקאיות.
+וזו הזדמנות בשבילי לעצור לרגע, לנשום – ולזכור למה בכלל התחלתי.
+
+לא אני בחרתי במקצוע הזה – הוא מצא אותי.
+הוא פשוט ה...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750952926_-7057581742452803326.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750952926_6866249241910544467.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 26/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>✨ היום מציינים את יום הקוסמטיקאיות.
+וזו הזדמנות בשבילי לעצור לרגע, לנשום – ולזכור למה בכלל התחלתי.
+
+לא אני בחרתי במקצוע הזה – הוא מצא אותי.
+הוא פשוט ה...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750952926_6866249241910544467.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750952926_122578722269409018.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 26/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>✨ היום מציינים את יום הקוסמטיקאיות.
+וזו הזדמנות בשבילי לעצור לרגע, לנשום – ולזכור למה בכלל התחלתי.
+
+לא אני בחרתי במקצוע הזה – הוא מצא אותי.
+הוא פשוט ה...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750952926_122578722269409018.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750862700_-5171772505643836816.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 25/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>🔔 תזכורת מהעור שלכן – קרם ההגנה כבר נמרח היום?
+אנחנו חוזרות לשגרה – וזה הזמן לחזור גם להרגל הכי חשוב בקיץ הישראלי:
+🧴 מריחה של קרם הגנה בכל בוקר, אחרי ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750862700_-5171772505643836816.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750862700_6646455411454519786.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 25/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>🔔 תזכורת מהעור שלכן – קרם ההגנה כבר נמרח היום?
+אנחנו חוזרות לשגרה – וזה הזמן לחזור גם להרגל הכי חשוב בקיץ הישראלי:
+🧴 מריחה של קרם הגנה בכל בוקר, אחרי ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750862700_6646455411454519786.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750862700_-6937624066867384664.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 25/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>🔔 תזכורת מהעור שלכן – קרם ההגנה כבר נמרח היום?
+אנחנו חוזרות לשגרה – וזה הזמן לחזור גם להרגל הכי חשוב בקיץ הישראלי:
+🧴 מריחה של קרם הגנה בכל בוקר, אחרי ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750862700_-6937624066867384664.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750862700_-2517185904087805606.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 25/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>🔔 תזכורת מהעור שלכן – קרם ההגנה כבר נמרח היום?
+אנחנו חוזרות לשגרה – וזה הזמן לחזור גם להרגל הכי חשוב בקיץ הישראלי:
+🧴 מריחה של קרם הגנה בכל בוקר, אחרי ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750862700_-2517185904087805606.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750862700_-1176446004422295066.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 25/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>🔔 תזכורת מהעור שלכן – קרם ההגנה כבר נמרח היום?
+אנחנו חוזרות לשגרה – וזה הזמן לחזור גם להרגל הכי חשוב בקיץ הישראלי:
+🧴 מריחה של קרם הגנה בכל בוקר, אחרי ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750862700_-1176446004422295066.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750783159_-5543088134186154659.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 24/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>כל מה שצריך לעשות כדי להגיע לתוצאות כאלה, זה להתמיד בפרוטוקול הטיפול שלכן - בקליניקה ובבית. לכל השאר אני אדאג. 
+-
+לפרטים ולתיאום טיפול
+שלחו לי הודעה
+0...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750783159_-5543088134186154659.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750783159_-7421900357897655236.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 24/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>כל מה שצריך לעשות כדי להגיע לתוצאות כאלה, זה להתמיד בפרוטוקול הטיפול שלכן - בקליניקה ובבית. לכל השאר אני אדאג. 
+-
+לפרטים ולתיאום טיפול
+שלחו לי הודעה
+0...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750783159_-7421900357897655236.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750783159_6936017906579514368.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 24/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>כל מה שצריך לעשות כדי להגיע לתוצאות כאלה, זה להתמיד בפרוטוקול הטיפול שלכן - בקליניקה ובבית. לכל השאר אני אדאג. 
+-
+לפרטים ולתיאום טיפול
+שלחו לי הודעה
+0...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750783159_6936017906579514368.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750783159_-3610357029718593184.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 24/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>כל מה שצריך לעשות כדי להגיע לתוצאות כאלה, זה להתמיד בפרוטוקול הטיפול שלכן - בקליניקה ובבית. לכל השאר אני אדאג. 
+-
+לפרטים ולתיאום טיפול
+שלחו לי הודעה
+0...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750783159_-3610357029718593184.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750783159_3593764070113867554.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 24/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>כל מה שצריך לעשות כדי להגיע לתוצאות כאלה, זה להתמיד בפרוטוקול הטיפול שלכן - בקליניקה ובבית. לכל השאר אני אדאג. 
+-
+לפרטים ולתיאום טיפול
+שלחו לי הודעה
+0...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750783159_3593764070113867554.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750598698_-2895152731212331415.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 22/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>גם כשסביבנו סוער – אתן לא מוותרות על העור שלכן.
+
+בכל פעם שאני חושבת שראיתי הכול – אתן מצליחות לרגש אותי מחדש.
+
+גם בשבוע האחרון, שבו כולנו חיות באי-ודא...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750598698_-2895152731212331415.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750598698_-2847056808891500042.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 22/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>גם כשסביבנו סוער – אתן לא מוותרות על העור שלכן.
+
+בכל פעם שאני חושבת שראיתי הכול – אתן מצליחות לרגש אותי מחדש.
+
+גם בשבוע האחרון, שבו כולנו חיות באי-ודא...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750598698_-2847056808891500042.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750598698_560305750742283911.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 22/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>גם כשסביבנו סוער – אתן לא מוותרות על העור שלכן.
+
+בכל פעם שאני חושבת שראיתי הכול – אתן מצליחות לרגש אותי מחדש.
+
+גם בשבוע האחרון, שבו כולנו חיות באי-ודא...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750598698_560305750742283911.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750598698_7526983531483233392.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 22/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>גם כשסביבנו סוער – אתן לא מוותרות על העור שלכן.
+
+בכל פעם שאני חושבת שראיתי הכול – אתן מצליחות לרגש אותי מחדש.
+
+גם בשבוע האחרון, שבו כולנו חיות באי-ודא...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750598698_7526983531483233392.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750598698_-630278135445072318.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 22/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>גם כשסביבנו סוער – אתן לא מוותרות על העור שלכן.
+
+בכל פעם שאני חושבת שראיתי הכול – אתן מצליחות לרגש אותי מחדש.
+
+גם בשבוע האחרון, שבו כולנו חיות באי-ודא...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750598698_-630278135445072318.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750598698_8404129753802036519.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 22/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>גם כשסביבנו סוער – אתן לא מוותרות על העור שלכן.
+
+בכל פעם שאני חושבת שראיתי הכול – אתן מצליחות לרגש אותי מחדש.
+
+גם בשבוע האחרון, שבו כולנו חיות באי-ודא...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750598698_8404129753802036519.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750598698_7733398112088761199.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 22/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>גם כשסביבנו סוער – אתן לא מוותרות על העור שלכן.
+
+בכל פעם שאני חושבת שראיתי הכול – אתן מצליחות לרגש אותי מחדש.
+
+גם בשבוע האחרון, שבו כולנו חיות באי-ודא...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750598698_7733398112088761199.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750598698_-3549734331496003323.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 22/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>גם כשסביבנו סוער – אתן לא מוותרות על העור שלכן.
+
+בכל פעם שאני חושבת שראיתי הכול – אתן מצליחות לרגש אותי מחדש.
+
+גם בשבוע האחרון, שבו כולנו חיות באי-ודא...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750598698_-3549734331496003323.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750567972_-6389370574592597051.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 22/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>אהוב ליבי,
+היום אנחנו חוגגים 28 שנות נישואין (חתיכת יום היסטורי) כמעט שלושה עשורים של אהבה, שותפות, צחוק, אתגרים, גדילה, וחיים שלמים יחד.
+
+אני מסתכלת ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750567972_-6389370574592597051.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750567972_-5831924992002774149.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 22/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>אהוב ליבי,
+היום אנחנו חוגגים 28 שנות נישואין (חתיכת יום היסטורי) כמעט שלושה עשורים של אהבה, שותפות, צחוק, אתגרים, גדילה, וחיים שלמים יחד.
+
+אני מסתכלת ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750567972_-5831924992002774149.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750567972_-3346772746070897315.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 22/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>אהוב ליבי,
+היום אנחנו חוגגים 28 שנות נישואין (חתיכת יום היסטורי) כמעט שלושה עשורים של אהבה, שותפות, צחוק, אתגרים, גדילה, וחיים שלמים יחד.
+
+אני מסתכלת ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750567972_-3346772746070897315.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750567972_-5698040091033867504.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 22/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>אהוב ליבי,
+היום אנחנו חוגגים 28 שנות נישואין (חתיכת יום היסטורי) כמעט שלושה עשורים של אהבה, שותפות, צחוק, אתגרים, גדילה, וחיים שלמים יחד.
+
+אני מסתכלת ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750567972_-5698040091033867504.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750567972_-7927364810013613221.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 22/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>אהוב ליבי,
+היום אנחנו חוגגים 28 שנות נישואין (חתיכת יום היסטורי) כמעט שלושה עשורים של אהבה, שותפות, צחוק, אתגרים, גדילה, וחיים שלמים יחד.
+
+אני מסתכלת ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750567972_-7927364810013613221.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750567972_319551458745845110.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 22/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>אהוב ליבי,
+היום אנחנו חוגגים 28 שנות נישואין (חתיכת יום היסטורי) כמעט שלושה עשורים של אהבה, שותפות, צחוק, אתגרים, גדילה, וחיים שלמים יחד.
+
+אני מסתכלת ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750567972_319551458745845110.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750567972_1212480631762443305.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 22/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>אהוב ליבי,
+היום אנחנו חוגגים 28 שנות נישואין (חתיכת יום היסטורי) כמעט שלושה עשורים של אהבה, שותפות, צחוק, אתגרים, גדילה, וחיים שלמים יחד.
+
+אני מסתכלת ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750567972_1212480631762443305.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750567972_2824820665153858694.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 22/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>אהוב ליבי,
+היום אנחנו חוגגים 28 שנות נישואין (חתיכת יום היסטורי) כמעט שלושה עשורים של אהבה, שותפות, צחוק, אתגרים, גדילה, וחיים שלמים יחד.
+
+אני מסתכלת ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750567972_2824820665153858694.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750262205_1955398501591004757.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 18/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>🎥 אנטי־אייג’ינג מבוסס מדע | פרק 1: קולגן מבפנים
+זו לא הצהרה שיווקית, זו הבנה פיזיולוגית:
+החל מגיל 25, הגוף מתחיל להאט את ייצור הקולגן והאלסטין הטבעיים...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750262205_1955398501591004757.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750262205_5367969720399855663.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 18/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>🎥 אנטי־אייג’ינג מבוסס מדע | פרק 1: קולגן מבפנים
+זו לא הצהרה שיווקית, זו הבנה פיזיולוגית:
+החל מגיל 25, הגוף מתחיל להאט את ייצור הקולגן והאלסטין הטבעיים...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750262205_5367969720399855663.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750262205_-4883979995344184568.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 18/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>🎥 אנטי־אייג’ינג מבוסס מדע | פרק 1: קולגן מבפנים
+זו לא הצהרה שיווקית, זו הבנה פיזיולוגית:
+החל מגיל 25, הגוף מתחיל להאט את ייצור הקולגן והאלסטין הטבעיים...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750262205_-4883979995344184568.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750262205_-6541743319249974067.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 18/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>🎥 אנטי־אייג’ינג מבוסס מדע | פרק 1: קולגן מבפנים
+זו לא הצהרה שיווקית, זו הבנה פיזיולוגית:
+החל מגיל 25, הגוף מתחיל להאט את ייצור הקולגן והאלסטין הטבעיים...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750262205_-6541743319249974067.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750262205_-9081021079436996532.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 18/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>🎥 אנטי־אייג’ינג מבוסס מדע | פרק 1: קולגן מבפנים
+זו לא הצהרה שיווקית, זו הבנה פיזיולוגית:
+החל מגיל 25, הגוף מתחיל להאט את ייצור הקולגן והאלסטין הטבעיים...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750262205_-9081021079436996532.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750168814_1548593512130400160.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 17/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>בתמונה – מטופלת לאחר תהליך טיפול בריפיון עור וקמטים מסביב לפה.
+מאחורי כל תוצאה כזו יש תהליך אישי, שבו המטופלת הקפידה על ההנחיות שלי וביצעה אותן בדיוק ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750168814_1548593512130400160.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750168814_5700189753329492375.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 17/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>בתמונה – מטופלת לאחר תהליך טיפול בריפיון עור וקמטים מסביב לפה.
+מאחורי כל תוצאה כזו יש תהליך אישי, שבו המטופלת הקפידה על ההנחיות שלי וביצעה אותן בדיוק ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750168814_5700189753329492375.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750168814_-4082023929302035890.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 17/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>בתמונה – מטופלת לאחר תהליך טיפול בריפיון עור וקמטים מסביב לפה.
+מאחורי כל תוצאה כזו יש תהליך אישי, שבו המטופלת הקפידה על ההנחיות שלי וביצעה אותן בדיוק ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750168814_-4082023929302035890.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750168814_2702498987920695488.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 17/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>בתמונה – מטופלת לאחר תהליך טיפול בריפיון עור וקמטים מסביב לפה.
+מאחורי כל תוצאה כזו יש תהליך אישי, שבו המטופלת הקפידה על ההנחיות שלי וביצעה אותן בדיוק ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750168814_2702498987920695488.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750168814_-3740685608961904734.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 17/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>בתמונה – מטופלת לאחר תהליך טיפול בריפיון עור וקמטים מסביב לפה.
+מאחורי כל תוצאה כזו יש תהליך אישי, שבו המטופלת הקפידה על ההנחיות שלי וביצעה אותן בדיוק ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750168814_-3740685608961904734.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750088286_4458380570066009062.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 16/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>החלטת לתת לבן שלך תרופה לאקנה – רק כדי שירגיש בנוח לחזור לבית הספר בלי פצעים?
+אני מבינה אותך. באמת.
+כאמא, אני יודעת כמה הלב כואב כשאנחנו רואים את הילד...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750088286_4458380570066009062.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750088286_-661288059982187063.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 16/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>החלטת לתת לבן שלך תרופה לאקנה – רק כדי שירגיש בנוח לחזור לבית הספר בלי פצעים?
+אני מבינה אותך. באמת.
+כאמא, אני יודעת כמה הלב כואב כשאנחנו רואים את הילד...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750088286_-661288059982187063.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750088286_927309069056747936.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 16/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>החלטת לתת לבן שלך תרופה לאקנה – רק כדי שירגיש בנוח לחזור לבית הספר בלי פצעים?
+אני מבינה אותך. באמת.
+כאמא, אני יודעת כמה הלב כואב כשאנחנו רואים את הילד...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750088286_927309069056747936.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750088286_5277235630082896823.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 16/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>החלטת לתת לבן שלך תרופה לאקנה – רק כדי שירגיש בנוח לחזור לבית הספר בלי פצעים?
+אני מבינה אותך. באמת.
+כאמא, אני יודעת כמה הלב כואב כשאנחנו רואים את הילד...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750088286_5277235630082896823.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1750088286_-1473671592412531420.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 16/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>החלטת לתת לבן שלך תרופה לאקנה – רק כדי שירגיש בנוח לחזור לבית הספר בלי פצעים?
+אני מבינה אותך. באמת.
+כאמא, אני יודעת כמה הלב כואב כשאנחנו רואים את הילד...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1750088286_-1473671592412531420.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749995190_-3513358122906639363.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 15/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>יקרות שלי,
+בתקופה המאתגרת הזו, כשהלב לפעמים נחמץ והמחשבות רודפות, אני מרגישה שחשוב מתמיד לדבר על חמלה. ולא סתם חמלה – אלא קודם כל, חמלה כלפי עצמנו. זה...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749995190_-3513358122906639363.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749995190_-4254060725554393915.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 15/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>יקרות שלי,
+בתקופה המאתגרת הזו, כשהלב לפעמים נחמץ והמחשבות רודפות, אני מרגישה שחשוב מתמיד לדבר על חמלה. ולא סתם חמלה – אלא קודם כל, חמלה כלפי עצמנו. זה...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749995190_-4254060725554393915.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749995190_-3917409468936724850.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 15/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>יקרות שלי,
+בתקופה המאתגרת הזו, כשהלב לפעמים נחמץ והמחשבות רודפות, אני מרגישה שחשוב מתמיד לדבר על חמלה. ולא סתם חמלה – אלא קודם כל, חמלה כלפי עצמנו. זה...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749995190_-3917409468936724850.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749995190_8062800851942831168.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 15/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>יקרות שלי,
+בתקופה המאתגרת הזו, כשהלב לפעמים נחמץ והמחשבות רודפות, אני מרגישה שחשוב מתמיד לדבר על חמלה. ולא סתם חמלה – אלא קודם כל, חמלה כלפי עצמנו. זה...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749995190_8062800851942831168.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749995190_5459267027370229300.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 15/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>יקרות שלי,
+בתקופה המאתגרת הזו, כשהלב לפעמים נחמץ והמחשבות רודפות, אני מרגישה שחשוב מתמיד לדבר על חמלה. ולא סתם חמלה – אלא קודם כל, חמלה כלפי עצמנו. זה...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749995190_5459267027370229300.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749743555_8647878353781576198.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 12/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>כל קמט הוא סיפור, כל טיפול הוא פרק חדש. גם הטיפול, השינוי, השיפור – גם הם פרקים במסע שלנו, בסיפור שלנו. פרקים נפלאים, שיכולים להגשים לנו חלומות. 
+כולנ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749743555_8647878353781576198.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749743555_-7470818787995357091.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 12/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>כל קמט הוא סיפור, כל טיפול הוא פרק חדש. גם הטיפול, השינוי, השיפור – גם הם פרקים במסע שלנו, בסיפור שלנו. פרקים נפלאים, שיכולים להגשים לנו חלומות. 
+כולנ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749743555_-7470818787995357091.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749743555_7157760047533095033.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 12/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>כל קמט הוא סיפור, כל טיפול הוא פרק חדש. גם הטיפול, השינוי, השיפור – גם הם פרקים במסע שלנו, בסיפור שלנו. פרקים נפלאים, שיכולים להגשים לנו חלומות. 
+כולנ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749743555_7157760047533095033.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749743555_-4282760915757953289.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 12/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>כל קמט הוא סיפור, כל טיפול הוא פרק חדש. גם הטיפול, השינוי, השיפור – גם הם פרקים במסע שלנו, בסיפור שלנו. פרקים נפלאים, שיכולים להגשים לנו חלומות. 
+כולנ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749743555_-4282760915757953289.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749743555_8391788114483061899.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 12/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>כל קמט הוא סיפור, כל טיפול הוא פרק חדש. גם הטיפול, השינוי, השיפור – גם הם פרקים במסע שלנו, בסיפור שלנו. פרקים נפלאים, שיכולים להגשים לנו חלומות. 
+כולנ...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749743555_8391788114483061899.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749743488_-2065430624752641755.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 12/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>שששש... 🤫
+משהו מיוחד מאוד לעור הפנים שלכם... ממש עוד רגע!
+יש לכן ניחוש מה זה יכול להיות? 🤩
+
+שלכן🩷</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749743488_-2065430624752641755.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749743488_8221887262770299934.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 12/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>שששש... 🤫
+משהו מיוחד מאוד לעור הפנים שלכם... ממש עוד רגע!
+יש לכן ניחוש מה זה יכול להיות? 🤩
+
+שלכן🩷</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749743488_8221887262770299934.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749743488_-1774625230196697416.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 12/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>שששש... 🤫
+משהו מיוחד מאוד לעור הפנים שלכם... ממש עוד רגע!
+יש לכן ניחוש מה זה יכול להיות? 🤩
+
+שלכן🩷</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749743488_-1774625230196697416.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749743488_2335895912506888011.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 12/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>שששש... 🤫
+משהו מיוחד מאוד לעור הפנים שלכם... ממש עוד רגע!
+יש לכן ניחוש מה זה יכול להיות? 🤩
+
+שלכן🩷</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749743488_2335895912506888011.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749743488_-1963765566808052753.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 12/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>שששש... 🤫
+משהו מיוחד מאוד לעור הפנים שלכם... ממש עוד רגע!
+יש לכן ניחוש מה זה יכול להיות? 🤩
+
+שלכן🩷</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749743488_-1963765566808052753.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749569406_-220974459675304614.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 10/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>שיטות הטיפול שלי תמיד מגיעות לתוצאות – בין אם אתן כאן איתי בקליניקה, ובין אם אתן מטפלות בעצמכן מהבית בליווי שלי מרחוק ברחבי הארץ והעולם. זו עובדה שאני...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749569406_-220974459675304614.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749569406_1257673945734914574.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 10/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>שיטות הטיפול שלי תמיד מגיעות לתוצאות – בין אם אתן כאן איתי בקליניקה, ובין אם אתן מטפלות בעצמכן מהבית בליווי שלי מרחוק ברחבי הארץ והעולם. זו עובדה שאני...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749569406_1257673945734914574.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749569406_8139438143464861268.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 10/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>שיטות הטיפול שלי תמיד מגיעות לתוצאות – בין אם אתן כאן איתי בקליניקה, ובין אם אתן מטפלות בעצמכן מהבית בליווי שלי מרחוק ברחבי הארץ והעולם. זו עובדה שאני...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749569406_8139438143464861268.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749569406_-2141075694985058553.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 10/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>שיטות הטיפול שלי תמיד מגיעות לתוצאות – בין אם אתן כאן איתי בקליניקה, ובין אם אתן מטפלות בעצמכן מהבית בליווי שלי מרחוק ברחבי הארץ והעולם. זו עובדה שאני...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749569406_-2141075694985058553.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749569406_8310698283039595719.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏תמונה חדשה‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 10/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>שיטות הטיפול שלי תמיד מגיעות לתוצאות – בין אם אתן כאן איתי בקליניקה, ובין אם אתן מטפלות בעצמכן מהבית בליווי שלי מרחוק ברחבי הארץ והעולם. זו עובדה שאני...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749569406_8310698283039595719.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749482990_-6783954416131115778.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 09/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>אתמול דיברתי כאן על כך שיש שני תהליכים עיקריים, שאחראיים לאובדן נפחים בפנים. הראשון הוא אטרופיה (דילול רקמה) וחלוקה מחדש של שומן תת-עורי (על כך הסברתי...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749482990_-6783954416131115778.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749482990_5738694978288133140.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 09/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>אתמול דיברתי כאן על כך שיש שני תהליכים עיקריים, שאחראיים לאובדן נפחים בפנים. הראשון הוא אטרופיה (דילול רקמה) וחלוקה מחדש של שומן תת-עורי (על כך הסברתי...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749482990_5738694978288133140.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749482990_-2352812656380013404.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 09/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>אתמול דיברתי כאן על כך שיש שני תהליכים עיקריים, שאחראיים לאובדן נפחים בפנים. הראשון הוא אטרופיה (דילול רקמה) וחלוקה מחדש של שומן תת-עורי (על כך הסברתי...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749482990_-2352812656380013404.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749482990_-4269610444322455597.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 09/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>אתמול דיברתי כאן על כך שיש שני תהליכים עיקריים, שאחראיים לאובדן נפחים בפנים. הראשון הוא אטרופיה (דילול רקמה) וחלוקה מחדש של שומן תת-עורי (על כך הסברתי...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749482990_-4269610444322455597.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749482990_190888669842431517.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 09/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>אתמול דיברתי כאן על כך שיש שני תהליכים עיקריים, שאחראיים לאובדן נפחים בפנים. הראשון הוא אטרופיה (דילול רקמה) וחלוקה מחדש של שומן תת-עורי (על כך הסברתי...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749482990_190888669842431517.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749403152_8638286370911820992.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 08/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>אובדן נפחים בפנים הוא אחד מסימני הגיל המאתגרים ביותר לטיפול. הוא גם אחת הסיבות לכך שאנו רואים המון "תאונות הזרקות" שאחריהן הלחיים נפוחות בהגזמה, לעתים...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749403152_8638286370911820992.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        <div class="post-card">
+            <div class="post-header">
+                <h3><a href="posts/fb_fb_fb_1749403152_-3218887368610919803.html">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</a></h3>
+                <div class="post-meta">
+                    <span class="date">📅 08/06/2025</span>
+                    <span class="category">🏷️ כללי</span>
+                    <span class="media-type">📷</span>
+                </div>
+            </div>
+            <div class="post-content">
+                <p>אובדן נפחים בפנים הוא אחד מסימני הגיל המאתגרים ביותר לטיפול. הוא גם אחת הסיבות לכך שאנו רואים המון "תאונות הזרקות" שאחריהן הלחיים נפוחות בהגזמה, לעתים...</p>
+            </div>
+            <div class="post-footer">
+                <a href="posts/fb_fb_fb_1749403152_-3218887368610919803.html" class="read-more">קרא עוד →</a>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <script>
+        function searchPosts() {
+            const searchTerm = document.getElementById('searchInput').value;
+            if (searchTerm.trim()) {
+                // חיפוש פשוט - ניתן לשפר
+                const cards = document.querySelectorAll('.post-card');
+                cards.forEach(card => {
+                    const text = card.textContent.toLowerCase();
+                    const search = searchTerm.toLowerCase();
+                    if (text.includes(search)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            } else {
+                // הצגת כל הפוסטים
+                const cards = document.querySelectorAll('.post-card');
+                cards.forEach(card => {
+                    card.style.display = 'block';
+                });
+            }
+        }
+        
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchPosts();
+            }
+        });
+    </script>
+</body>
+</html>

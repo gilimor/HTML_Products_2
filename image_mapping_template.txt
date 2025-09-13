@@ -1,0 +1,159 @@
+﻿# Image Mapping Template
+# Format: filename.jpg | destination_folder
+# 
+# Available destinations:
+# - bangkok-renew (Night Cream)
+# - pai-neck (Neck & DÃ©colletÃ©)  
+# - chang-mai-spf (SPF50+ Cream)
+# - chang-rai-foam (Foam Cleanser)
+# - krabi-fade (Melanofade Cream)
+# - khao-sok-relax (Day Cool Cream)
+# - ko-pha-ngan-hydrate (Moisturizer)
+# - ko-chang-acurenew (AcuRenew Serum)
+# - ko-samui-skin-tight (Lift Serum)
+# - thai-glow-serum (Revicode C Serum)
+# - koh-phi-phi-clear (Gel Cleanser)
+# - MIX (Multiple products in one image)
+#
+# Instructions:
+# 1. Open each image file to see the product(s)
+# 2. Replace 'DESTINATION' with the correct folder name
+# 3. Save this file as 'image_mapping.txt'
+# 4. Run: .\batch_organize.ps1
+
+2025-08-09 18.33.39.jpg | DESTINATION  # Size: 0.93 MB, Time: 18:33
+2025-08-09 18.36.50.jpg | DESTINATION  # Size: 0.86 MB, Time: 18:36
+2025-08-09 18.37.03.jpg | DESTINATION  # Size: 0.88 MB, Time: 18:37
+2025-08-09 18.38.09.jpg | DESTINATION  # Size: 1.23 MB, Time: 18:38
+2025-08-09 18.39.14.jpg | DESTINATION  # Size: 8.9 MB, Time: 18:39
+2025-08-09 18.40.32.jpg | DESTINATION  # Size: 8.36 MB, Time: 18:40
+2025-08-09 18.40.45.jpg | DESTINATION  # Size: 8.96 MB, Time: 18:40
+2025-08-09 18.41.56.jpg | DESTINATION  # Size: 7.79 MB, Time: 18:41
+2025-08-09 18.42.06.jpg | DESTINATION  # Size: 7.99 MB, Time: 18:42
+2025-08-09 18.42.08.jpg | DESTINATION  # Size: 7.6 MB, Time: 18:42
+2025-08-09 18.42.55.jpg | DESTINATION  # Size: 7.71 MB, Time: 18:42
+2025-08-09 18.42.56.jpg | DESTINATION  # Size: 8.05 MB, Time: 18:42
+2025-08-09 18.43.46.jpg | DESTINATION  # Size: 7.87 MB, Time: 18:43
+2025-08-09 18.43.49.jpg | DESTINATION  # Size: 7.93 MB, Time: 18:43
+2025-08-09 18.43.50.jpg | DESTINATION  # Size: 7.82 MB, Time: 18:43
+2025-08-09 18.44.28.jpg | DESTINATION  # Size: 7.77 MB, Time: 18:44
+2025-08-09 18.44.31.jpg | DESTINATION  # Size: 7.92 MB, Time: 18:44
+2025-08-09 18.44.32.jpg | DESTINATION  # Size: 7.72 MB, Time: 18:44
+2025-08-09 18.44.33.jpg | DESTINATION  # Size: 7.66 MB, Time: 18:44
+2025-08-09 18.45.15.jpg | DESTINATION  # Size: 8.14 MB, Time: 18:45
+2025-08-09 18.45.17.jpg | DESTINATION  # Size: 8.19 MB, Time: 18:45
+2025-08-09 18.45.18.jpg | DESTINATION  # Size: 8.37 MB, Time: 18:45
+2025-08-09 18.45.31.jpg | DESTINATION  # Size: 5.9 MB, Time: 18:45
+2025-08-09 18.46.02.jpg | DESTINATION  # Size: 7.17 MB, Time: 18:46
+2025-08-09 18.46.11.jpg | DESTINATION  # Size: 5.72 MB, Time: 18:46
+2025-08-09 18.47.24.jpg | DESTINATION  # Size: 6.11 MB, Time: 18:47
+2025-08-09 18.47.29.jpg | DESTINATION  # Size: 6.66 MB, Time: 18:47
+2025-08-09 18.47.37.jpg | DESTINATION  # Size: 5.52 MB, Time: 18:47
+2025-08-09 18.47.42.jpg | DESTINATION  # Size: 5.95 MB, Time: 18:47
+2025-08-09 18.47.43.jpg | DESTINATION  # Size: 6.05 MB, Time: 18:47
+2025-08-09 18.48.09.jpg | DESTINATION  # Size: 7.42 MB, Time: 18:48
+2025-08-09 18.48.11.jpg | DESTINATION  # Size: 7.4 MB, Time: 18:48
+2025-08-09 18.48.27.jpg | DESTINATION  # Size: 7.57 MB, Time: 18:48
+2025-08-09 18.48.29.jpg | DESTINATION  # Size: 7.54 MB, Time: 18:48
+2025-08-09 18.48.40.jpg | DESTINATION  # Size: 7.59 MB, Time: 18:48
+2025-08-09 18.48.42.jpg | DESTINATION  # Size: 7.53 MB, Time: 18:48
+2025-08-09 18.48.52.jpg | DESTINATION  # Size: 7.31 MB, Time: 18:48
+2025-08-09 18.48.55.jpg | DESTINATION  # Size: 7.37 MB, Time: 18:48
+2025-08-09 18.49.03.jpg | DESTINATION  # Size: 6.84 MB, Time: 18:49
+2025-08-09 18.49.05.jpg | DESTINATION  # Size: 6.66 MB, Time: 18:49
+2025-08-09 18.50.51.jpg | DESTINATION  # Size: 8.07 MB, Time: 18:50
+2025-08-09 18.51.05.jpg | DESTINATION  # Size: 7.8 MB, Time: 18:51
+2025-08-09 18.51.34.jpg | DESTINATION  # Size: 8.8 MB, Time: 18:51
+2025-08-09 18.52.33.jpg | DESTINATION  # Size: 9.62 MB, Time: 18:52
+2025-08-09 18.52.41.jpg | DESTINATION  # Size: 8.73 MB, Time: 18:52
+2025-08-09 18.53.12.jpg | DESTINATION  # Size: 9.44 MB, Time: 18:53
+2025-08-09 18.53.17.jpg | DESTINATION  # Size: 9.4 MB, Time: 18:53
+2025-08-09 18.53.31.jpg | DESTINATION  # Size: 20.83 MB, Time: 18:53
+2025-08-09 18.53.35.jpg | DESTINATION  # Size: 9.46 MB, Time: 18:53
+2025-08-09 18.53.38.jpg | DESTINATION  # Size: 9.33 MB, Time: 18:53
+2025-08-09 18.53.49.jpg | DESTINATION  # Size: 12.78 MB, Time: 18:53
+2025-08-09 18.54.05.jpg | DESTINATION  # Size: 8.67 MB, Time: 18:54
+2025-08-09 18.54.15.jpg | DESTINATION  # Size: 8.92 MB, Time: 18:54
+2025-08-09 18.54.32.jpg | DESTINATION  # Size: 8.28 MB, Time: 18:54
+2025-08-09 18.54.39.jpg | DESTINATION  # Size: 13.77 MB, Time: 18:54
+2025-08-09 18.55.11.jpg | DESTINATION  # Size: 8.26 MB, Time: 18:55
+2025-08-09 18.55.19.jpg | DESTINATION  # Size: 9.75 MB, Time: 18:55
+2025-08-09 18.55.22.jpg | DESTINATION  # Size: 9.68 MB, Time: 18:55
+2025-08-09 18.56.38.jpg | DESTINATION  # Size: 7.76 MB, Time: 18:56
+2025-08-09 18.57.19.jpg | DESTINATION  # Size: 7.68 MB, Time: 18:57
+2025-08-09 18.57.35.jpg | DESTINATION  # Size: 7.19 MB, Time: 18:57
+2025-08-09 18.57.44.jpg | DESTINATION  # Size: 6.88 MB, Time: 18:57
+2025-08-09 18.57.55.jpg | DESTINATION  # Size: 7.27 MB, Time: 18:57
+2025-08-09 18.57.58.jpg | DESTINATION  # Size: 6.92 MB, Time: 18:57
+2025-08-09 18.58.15.jpg | DESTINATION  # Size: 7.14 MB, Time: 18:58
+2025-08-09 18.58.28.jpg | DESTINATION  # Size: 7.99 MB, Time: 18:58
+2025-08-09 18.58.52.jpg | DESTINATION  # Size: 6.85 MB, Time: 18:58
+2025-08-09 18.59.00.jpg | DESTINATION  # Size: 6.86 MB, Time: 18:59
+2025-08-09 18.59.01.jpg | DESTINATION  # Size: 6.86 MB, Time: 18:59
+2025-08-09 18.59.03.jpg | DESTINATION  # Size: 6.77 MB, Time: 18:59
+2025-08-09 18.59.05.jpg | DESTINATION  # Size: 6.86 MB, Time: 18:59
+2025-08-09 18.59.18.jpg | DESTINATION  # Size: 7.77 MB, Time: 18:59
+2025-08-09 18.59.29.jpg | DESTINATION  # Size: 7.87 MB, Time: 18:59
+2025-08-09 18.59.37.jpg | DESTINATION  # Size: 7.77 MB, Time: 18:59
+2025-08-09 18.59.51.jpg | DESTINATION  # Size: 7.81 MB, Time: 18:59
+2025-08-09 18.59.55.jpg | DESTINATION  # Size: 8.43 MB, Time: 18:59
+2025-08-09 19.00.06.jpg | DESTINATION  # Size: 7.56 MB, Time: 19:00
+2025-08-09 19.00.11.jpg | DESTINATION  # Size: 7.23 MB, Time: 19:00
+2025-08-09 19.00.25.jpg | DESTINATION  # Size: 7.72 MB, Time: 19:00
+2025-08-09 19.00.26.jpg | DESTINATION  # Size: 7.33 MB, Time: 19:00
+2025-08-09 19.00.31.jpg | DESTINATION  # Size: 8.57 MB, Time: 19:00
+2025-08-09 19.00.33.jpg | DESTINATION  # Size: 7.62 MB, Time: 19:00
+2025-08-09 19.00.49.jpg | DESTINATION  # Size: 8.08 MB, Time: 19:00
+2025-08-09 19.00.54.jpg | DESTINATION  # Size: 8.48 MB, Time: 19:00
+2025-08-09 19.01.05.jpg | DESTINATION  # Size: 7.83 MB, Time: 19:01
+2025-08-09 19.01.08.jpg | DESTINATION  # Size: 7.84 MB, Time: 19:01
+2025-08-09 19.01.10.jpg | DESTINATION  # Size: 7.77 MB, Time: 19:01
+2025-08-09 19.01.19.jpg | DESTINATION  # Size: 8.23 MB, Time: 19:01
+2025-08-09 19.01.22.jpg | DESTINATION  # Size: 7.63 MB, Time: 19:01
+2025-08-09 19.01.30.jpg | DESTINATION  # Size: 8.92 MB, Time: 19:01
+2025-08-09 19.01.32.jpg | DESTINATION  # Size: 8.35 MB, Time: 19:01
+2025-08-09 19.01.47.jpg | DESTINATION  # Size: 7.6 MB, Time: 19:01
+2025-08-09 19.01.49.jpg | DESTINATION  # Size: 7.58 MB, Time: 19:01
+2025-08-09 19.02.03.jpg | DESTINATION  # Size: 7.16 MB, Time: 19:02
+2025-08-09 19.02.04.jpg | DESTINATION  # Size: 7.13 MB, Time: 19:02
+2025-08-09 19.02.33.jpg | DESTINATION  # Size: 7.49 MB, Time: 19:02
+2025-08-09 19.02.34.jpg | DESTINATION  # Size: 7.42 MB, Time: 19:02
+2025-08-09 19.02.39.jpg | DESTINATION  # Size: 7.47 MB, Time: 19:02
+2025-08-09 19.02.39-1.jpg | DESTINATION  # Size: 7.49 MB, Time: 19:02
+2025-08-09 19.02.52.jpg | DESTINATION  # Size: 8.05 MB, Time: 19:02
+2025-08-09 19.02.56.jpg | DESTINATION  # Size: 7.39 MB, Time: 19:02
+2025-08-09 19.02.57.jpg | DESTINATION  # Size: 7.35 MB, Time: 19:02
+2025-08-09 19.03.08.jpg | DESTINATION  # Size: 7.39 MB, Time: 19:03
+2025-08-09 19.03.10.jpg | DESTINATION  # Size: 7.96 MB, Time: 19:03
+2025-08-09 19.03.31.jpg | DESTINATION  # Size: 7.22 MB, Time: 19:03
+2025-08-09 19.03.33.jpg | DESTINATION  # Size: 7.02 MB, Time: 19:03
+2025-08-09 19.03.36.jpg | DESTINATION  # Size: 7.18 MB, Time: 19:03
+2025-08-09 19.04.09.jpg | DESTINATION  # Size: 7.13 MB, Time: 19:04
+2025-08-09 19.04.12.jpg | DESTINATION  # Size: 6.97 MB, Time: 19:04
+2025-08-09 19.04.13.jpg | DESTINATION  # Size: 6.98 MB, Time: 19:04
+2025-08-09 19.04.14.jpg | DESTINATION  # Size: 6.67 MB, Time: 19:04
+2025-08-09 19.04.27.jpg | DESTINATION  # Size: 7.96 MB, Time: 19:04
+2025-08-09 19.04.37.jpg | DESTINATION  # Size: 7.86 MB, Time: 19:04
+2025-08-09 19.04.39.jpg | DESTINATION  # Size: 7.72 MB, Time: 19:04
+2025-08-09 19.04.46.jpg | DESTINATION  # Size: 8.05 MB, Time: 19:04
+2025-08-09 19.06.04.jpg | DESTINATION  # Size: 8.18 MB, Time: 19:06
+2025-08-09 19.08.02.jpg | DESTINATION  # Size: 6.88 MB, Time: 19:08
+2025-08-09 19.08.08.jpg | DESTINATION  # Size: 6.73 MB, Time: 19:08
+2025-08-09 19.08.32.jpg | DESTINATION  # Size: 6.81 MB, Time: 19:08
+2025-08-09 19.08.36.jpg | DESTINATION  # Size: 6.97 MB, Time: 19:08
+2025-08-09 19.08.56.jpg | DESTINATION  # Size: 6.89 MB, Time: 19:08
+2025-08-09 19.09.01.jpg | DESTINATION  # Size: 6.98 MB, Time: 19:09
+2025-08-09 19.09.17.jpg | DESTINATION  # Size: 6.86 MB, Time: 19:09
+2025-08-09 19.09.21.jpg | DESTINATION  # Size: 6.73 MB, Time: 19:09
+2025-08-09 19.09.43.jpg | DESTINATION  # Size: 6.77 MB, Time: 19:09
+2025-08-09 19.09.48.jpg | DESTINATION  # Size: 6.88 MB, Time: 19:09
+2025-08-09 19.10.06.jpg | DESTINATION  # Size: 6.75 MB, Time: 19:10
+2025-08-09 19.10.11.jpg | DESTINATION  # Size: 7.03 MB, Time: 19:10
+2025-08-09 19.10.30.jpg | DESTINATION  # Size: 6.64 MB, Time: 19:10
+2025-08-09 19.10.34.jpg | DESTINATION  # Size: 7.09 MB, Time: 19:10
+2025-08-09 19.10.52.jpg | DESTINATION  # Size: 6.91 MB, Time: 19:10
+2025-08-09 19.10.55.jpg | DESTINATION  # Size: 6.86 MB, Time: 19:10
+2025-08-09 19.11.11.jpg | DESTINATION  # Size: 6.85 MB, Time: 19:11
+2025-08-09 19.11.14.jpg | DESTINATION  # Size: 6.95 MB, Time: 19:11
+2025-08-09 19.11.19.jpg | DESTINATION  # Size: 7.03 MB, Time: 19:11
+2025-08-09 19.11.40.jpg | DESTINATION  # Size: 7.25 MB, Time: 19:11

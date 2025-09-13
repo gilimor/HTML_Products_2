@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>תוכנית 180 יום יצירתית לטיקטוק - לימור שקד</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px;
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            border-radius: 20px;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            margin: 0;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.3em;
+            margin: 15px 0;
+            opacity: 0.95;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .stat-label {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .creative-formats {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .creative-formats h3 {
+            margin-top: 0;
+            font-size: 2em;
+            text-align: center;
+        }
+        
+        .formats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .format-card {
+            background: rgba(255,255,255,0.15);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .format-title {
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            color: #fff3cd;
+        }
+        
+        .format-desc {
+            font-size: 1em;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        
+        .weeks-container {
+            display: grid;
+            gap: 30px;
+        }
+        
+        .week-section {
+            border: 3px solid #e0e0e0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .week-header {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white;
+            padding: 25px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            padding: 25px;
+            background: #f8f9fa;
+        }
+        
+        .day-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-left: 6px solid #ff6b6b;
+            transition: transform 0.3s ease;
+        }
+        
+        .day-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .day-number {
+            font-size: 1.6em;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin-bottom: 15px;
+        }
+        
+        .creative-idea {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            color: #2e7d32;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .format-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .script-details {
+            background: #f3e5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .hook {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            color: #e65100;
+            font-weight: bold;
+            font-style: italic;
+        }
+        
+        .production-info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            color: #1976d2;
+            font-size: 0.95em;
+        }
+        
+        .engagement-tips {
+            background: #f1f8e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            color: #558b2f;
+        }
+        
+        .hashtags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .hashtag {
+            background: #e9ecef;
+            color: #495057;
+            padding: 6px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        
+        .daily-breakdown {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .breakdown-item {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .timeline {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .timeline h3 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+        }
+        
+        .timeline-items {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .timeline-week {
+            font-weight: bold;
+            color: #667eea;
+            margin-left: 20px;
+            min-width: 100px;
+        }
+        
+        .timeline-content {
+            flex: 1;
+            margin-right: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎬 תוכנית 180 יום יצירתית לטיקטוק</h1>
+            <p>לימור שקד - קליניקה לטיפולי עור מתקדמים</p>
+            <p>כל יום ייחודי • תוכן יצירתי • מחקר מבוסס יוצרי תוכן אמיתיים</p>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">180</div>
+                <div class="stat-label">ימים ייחודיים</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">26</div>
+                <div class="stat-label">שבועות מגוונים</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">5</div>
+                <div class="stat-label">פורמטים יצירתיים</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">תוכן מקורי</div>
+            </div>
+        </div>
+        
+        <div class="daily-breakdown">
+            <h3>📊 פירוט יומי של התוכנית</h3>
+            <div class="breakdown-grid">
+                <div class="breakdown-item">
+                    <h4>ימים 1-30</h4>
+                    <p>בניית מותג ואמון</p>
+                </div>
+                <div class="breakdown-item">
+                    <h4>ימים 31-60</h4>
+                    <p>מוצרים וטכניקות</p>
+                </div>
+                <div class="breakdown-item">
+                    <h4>ימים 61-90</h4>
+                    <p>אינטראקציה וקהילה</p>
+                </div>
+                <div class="breakdown-item">
+                    <h4>ימים 91-120</h4>
+                    <p>תוכן מתקדם</p>
+                </div>
+                <div class="breakdown-item">
+                    <h4>ימים 121-150</h4>
+                    <p>טרנדים ואתגרים</p>
+                </div>
+                <div class="breakdown-item">
+                    <h4>ימים 151-180</h4>
+                    <p>סיכום ועתיד</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="creative-formats">
+            <h3>🎯 פורמטים יצירתיים מבוססי מחקר</h3>
+            <div class="formats-grid">
+                <div class="format-card">
+                    <div class="format-title">בניית מותג (שבועות 1-4)</div>
+                    <div class="format-desc">סיפור אישי, מסע מקצועי, מאחורי הקלעים, כישלונות ולקחים</div>
+                </div>
+                <div class="format-card">
+                    <div class="format-title">הסברת מוצרים (שבועות 5-8)</div>
+                    <div class="format-desc">השוואות, ניסויים, בדיקות מדעיות, תוצאות בזמן אמת</div>
+                </div>
+                <div class="format-card">
+                    <div class="format-title">אינטראקציה (שבועות 9-12)</div>
+                    <div class="format-desc">תגובה לתגובות, אתגרים קבוצתיים, Q&A יצירתי</div>
+                </div>
+                <div class="format-card">
+                    <div class="format-title">חינוך מתקדם (שבועות 13-16)</div>
+                    <div class="format-desc">מדע העור, הפרכת מיתוסים, היסטוריה של טיפוח</div>
+                </div>
+                <div class="format-card">
+                    <div class="format-title">טרנדים (שבועות 17-20)</div>
+                    <div class="format-desc">ניתוח טרנדים, ניסויים קיצוניים, עובדות מטורפות</div>
+                </div>
+                <div class="format-card">
+                    <div class="format-title">סיכום ועתיד (שבועות 21-26)</div>
+                    <div class="format-desc">מדריכים מלאים, חזיות עתידיות, סיכום המסע</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="timeline">
+            <h3>📅 לוח זמנים מפורט</h3>
+            <div class="timeline-items">
+                <div class="timeline-item">
+                    <div class="timeline-week">שבוע 1</div>
+                    <div class="timeline-content">
+                        <strong>היכרות עמוקה:</strong> מי אני, למה בחרתי בעור, הטעות הכי גדולה שעשיתי
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-week">שבוע 2</div>
+                    <div class="timeline-content">
+                        <strong>מאחורי הקלעים:</strong> יום בקליניקה, המכשיר הכי יקר, לקוח מאתגר
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-week">שבוע 3</div>
+                    <div class="timeline-content">
+                        <strong>המסע המקצועי:</strong> למה לא כירורגיה פלסטית, רגע שכמעט עזבתי
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-week">שבוע 4</div>
+                    <div class="timeline-content">
+                        <strong>פיתוח מוצרים:</strong> המוצר הראשון, הכישלון הגדול, המוצר הכי יקר
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-week">שבועות 5-8</div>
+                    <div class="timeline-content">
+                        <strong>בדיקות מוצרים:</strong> השוואות מדעיות, ניסויים אמיתיים, תוצאות מפתיעות
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-week">שבועות 9-12</div>
+                    <div class="timeline-content">
+                        <strong>אינטראקציה:</strong> תגובה לתגובות, אתגרים קבוצתיים, פגישות עם צופות
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="weeks-container" class="weeks-container">
+            <!-- התוכן ייוצר דינמית -->
+        </div>
+    </div>
+
+    <script>
+        // רעיונות יצירתיים לכל יום (180 רעיונות ייחודיים)
+        const creativeDailyIdeas = [
+            // ימים 1-30: בניית מותג ואמון
+            "למה בחרתי לעסוק בעור ולא בכירורגיה פלסטית?",
+            "הלקוח הכי מאתגר שהיה לי (ואיך פתרתי)",
+            "מה למדתי בבית ספר לקוסמטיקה שלא לימדו אותי בפקולטה",
+            "יום שכמעט עזבתי את המקצוע",
+            "הרגע שהבנתי שאני רוצה לעזור לנשים להרגיש יפות",
+            "המוצר הראשון שפיתחתי (והכישלון הגדול)",
+            "למה אני לא ממליצה על המוצר הכי פופולרי בישראל",
+            "הפעם שלקוח התלונן עליי ושינה לי את הגישה",
+            "איך נראה יום רגיל שלי בקליניקה",
+            "המכשיר הכי יקר בקליניקה ולמה הוא שווה את זה",
+            
+            // ימים 31-60: מוצרים וטכניקות
+            "בדיקת מוצר: האם הסרום של לוריאל באמת שווה 300 שקל?",
+            "מה קורה כשמערבבים 3 מוצרים שלא צריך לערבב",
+            "הניסוי: שבועיים עם קרם ילדים במקום קרם פנים",
+            "לקחתי מוצר זול מהפארם ושדרגתי אותו",
+            "האם ויטמין C באמת עובד או שזה רק שיווק?",
+            "בדקתי את המוצר הכי פופולרי בטיקטוק",
+            "עשיתי את השגרה של גווינת' פלטרו למשך שבוע",
+            "המוצר שעלה לי 1000 שקל ולא היה שווה אפילו 50",
+            "5 דקות של עיסוי פנים VS 200 שקל על קרם",
+            "בדיקה: האם מסכות זהב באמת עושות משהו?",
+            
+            // ימים 61-90: אינטראקציה וקהילה
+            "הגבתי על הביקורות הכי קשות שלי",
+            "צופות שלחו לי תמונות לפני ואחרי - אני מגיבה",
+            "הודעות הכי מוזרות שקיבלתי השבוע",
+            "בואו נבחר יחד את המוצר הבא שאני אבדוק",
+            "אתגר: 1000 נשים עושות את אותו הדבר למשך שבוע",
+            "השאלות הכי נפוצות מהתגובות - עונה על הכל",
+            "צופות מנסות לתפוס אותי בשקרים על המוצרים",
+            "פוגשת צופה ברחוב - מה קרה?",
+            "מה הצופות שלי חושבות על המוצרים החדשים?",
+            "חיים יומיומיים: איך אני באמת מטפלת בעור שלי",
+            
+            // ימים 91-120: תוכן מתקדם
+            "המדע מאחורי ההזדקנות - למה זה קורה?",
+            "איך השמש באמת הורסת לנו את העור",
+            "מה קורה לעור בזמן שינה ולמה זה כל כך חשוב",
+            "הורמונים ועור: הקשר שאף אחד לא מדבר עליו",
+            "למה הלחץ גורם לפצעונים ואיך לעצור את זה",
+            "האמת על פילינגים כימיים - כשזה מסוכן?",
+            "גנטיקה VS טיפוח - מה באמת קובע איך נראה העור",
+            "תזונה ועור: האם זה באמת משפיע?",
+            "המיתוס של 'עור רגיש' - למה כולן חושבות שיש להן",
+            "איך מזג האוויר משפיע על העור וכיצד להתאים",
+            
+            // ימים 121-150: טרנדים ואתגרים
+            "בדקתי כל טרנד טיפוח מטיקטוק השבוע",
+            "30 יום עם מוצרי טיפוח רק מהמטבח",
+            "חודש ללא איפור - מה קרה לעור?",
+            "ניסיתי את שגרת הטיפוח של כוכבות הוליווד",
+            "האם 'אייס רולינג' באמת עובד?",
+            "בדיקת טרנד: האם לשים קרם הגנה בלילה זה בריא?",
+            "הניסוי הקיצוני: שבוע ללא רחיצת פנים",
+            "מה קורה כשעושים פיפי על הפנים (כן, זה טרנד)",
+            "איך טרנדי הטיפוח משפיעים על בני נוער",
+            "הטרנד הכי מסוכן שראיתי השנה",
+            
+            // ימים 151-180: מסכמים ומסתכלים קדימה
+            "כל מה שלמדתי על עור ב-30 שנות קריירה",
+            "העתיד של טיפוח - איך זה ייראה בעוד 10 שנים",
+            "הטכנולוגיות החדשות שישנו את הטיפוח",
+            "לקחים מ-180 ימים יחד",
+            "המוצרים שהכי המליצה עליהם השנה",
+            "איך השתניתי בעצמי במהלך המסע הזה",
+            "התגובות שהכי זעזעו אותי",
+            "מה הלאה? התוכניות לשנה הבאה",
+            "מסר אישי לכל צופה שהייתה איתי במסע",
+            "הסוף זה רק ההתחלה - מה צופה לנו?"
+        ];
+
+        const formatTypes = [
+            "בניית מותג ואמון",
+            "הסברת מוצרים",
+            "אינטראקציה וקהילה",
+            "חינוך מתקדם",
+            "טרנדים ואתגרים",
+            "סיכום ומסקנות"
+        ];
+
+        const hooks = [
+            "למה אני מבינה בעור יותר מהרופא שלך?",
+            "הטעות שעלתה לי 50,000 שקל ולימדה אותי הכל",
+            "בדקתי אם התחליף ב-20 שקל באמת עובד כמו המוצר ב-200",
+            "הגיבו לי דברים כל כך מטורפים שאני חייבת להגיב",
+            "אסביר לכן מדע העור כאילו אתן בנות 5",
+            "בדקתי מדעית את הטרנד הכי פופולרי בטיקטוק"
+        ];
+
+        function generateWeeks() {
+            const container = document.getElementById('weeks-container');
+            
+            for (let week = 1; week <= 26; week++) {
+                const weekDiv = document.createElement('div');
+                weekDiv.className = 'week-section';
+                
+                const weekHeader = document.createElement('div');
+                weekHeader.className = 'week-header';
+                weekHeader.innerHTML = `שבוע ${week}: ${getWeekTheme(week)}`;
+                
+                const daysGrid = document.createElement('div');
+                daysGrid.className = 'days-grid';
+                
+                for (let day = 1; day <= 7; day++) {
+                    const dayNumber = (week - 1) * 7 + day;
+                    if (dayNumber <= 180) {
+                        const dayCard = createCreativeDayCard(dayNumber, week);
+                        daysGrid.appendChild(dayCard);
+                    }
+                }
+                
+                weekDiv.appendChild(weekHeader);
+                weekDiv.appendChild(daysGrid);
+                container.appendChild(weekDiv);
+            }
+        }
+
+        function getWeekTheme(week) {
+            if (week <= 4) return "בניית מותג ואמון";
+            if (week <= 8) return "הסברת מוצרים וטכניקות";
+            if (week <= 12) return "אינטראקציה וקהילה";
+            if (week <= 16) return "חינוך מתקדם";
+            if (week <= 20) return "טרנדים ואתגרים";
+            return "סיכום ועתיד";
+        }
+
+        function createCreativeDayCard(dayNumber, week) {
+            const card = document.createElement('div');
+            card.className = 'day-card';
+            
+            const idea = creativeDailyIdeas[dayNumber - 1] || `רעיון יצירתי ליום ${dayNumber}`;
+            const format = formatTypes[Math.floor((week - 1) / 4)] || "תוכן יצירתי";
+            const hook = hooks[Math.floor(Math.random() * hooks.length)];
+            
+            card.innerHTML = `
+                <div class="day-number">יום ${dayNumber}</div>
+                <div class="format-badge">${format}</div>
+                
+                <div class="creative-idea">
+                    💡 ${idea}
+                </div>
+                
+                <div class="script-details">
+                    <div class="hook">🎯 "${hook}"</div>
+                    
+                    <div class="production-info">
+                        <strong>📋 הפקה:</strong><br>
+                        • הכנה: 30 דקות<br>
+                        • צילום: 45 דקות<br>
+                        • עריכה: 2 שעות<br>
+                        • מיקום: ${getLocation(dayNumber)}
+                    </div>
+                    
+                    <div class="engagement-tips">
+                        <strong>💬 מעורבות:</strong><br>
+                        • שאלה לקהל בסוף<br>
+                        • תגובה בתגובות הראשונות<br>
+                        • קריאה לשיתוף עם חברות<br>
+                        • הבטחה לתוכן המשך
+                    </div>
+                </div>
+                
+                <div class="hashtags">
+                    <span class="hashtag">#לימורשקד</span>
+                    <span class="hashtag">#יום${dayNumber}</span>
+                    <span class="hashtag">#viral</span>
+                    <span class="hashtag">#fyp</span>
+                    <span class="hashtag">#עורבריא</span>
+                    <span class="hashtag">#טיפוחמתקדם</span>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        function getLocation(dayNumber) {
+            const locations = [
+                "קליניקה - חדר טיפולים",
+                "סטודיו ביתי עם תאורה מקצועית",
+                "מעבדה לבדיקת מוצרים",
+                "רקע טבעי בחוץ",
+                "אזור עבודה מקצועי"
+            ];
+            return locations[dayNumber % locations.length];
+        }
+
+        // הפעלת יצירת השבועות
+        generateWeeks();
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,111 @@
+{
+  "project_name": "Limor Shaked - HTML Products",
+  "analysis_date": "2025-09-13",
+  "project_type": "Multi-language website with integrated Facebook blog",
+  "languages": ["Hebrew", "English"],
+  "main_components": {
+    "website": {
+      "location": "dist/",
+      "structure": {
+        "he/": "Hebrew website pages",
+        "en/": "English website pages", 
+        "blog/": "Facebook blog integration",
+        "data/": "Product and content data",
+        "images/": "Product images",
+        "assets/": "CSS, JS, and static assets"
+      },
+      "entry_points": [
+        "dist/he/index.html",
+        "dist/en/index.html",
+        "dist/blog/index.html"
+      ]
+    },
+    "data_layer": {
+      "products": {
+        "he": "dist/data/products_he.json",
+        "en": "dist/data/products_en.json"
+      },
+      "blog_database": "dist/blog/posts.db",
+      "media_files": "dist/blog/media/",
+      "marketing_data": "dist/data/marketing_*.json"
+    },
+    "server": {
+      "main_script": "start_blog_server.py",
+      "port": 8000,
+      "serves_from": "dist/"
+    },
+    "content_management": {
+      "facebook_import": "facebook_blog_system.py",
+      "html_generation": "regenerate_all_html.py",
+      "duplicate_removal": "remove_duplicate_posts.py",
+      "media_management": "fix_media_*.py"
+    }
+  },
+  "data_flows": {
+    "facebook_to_blog": {
+      "source": "Facebook posts/",
+      "processor": "facebook_blog_system.py",
+      "output": "dist/blog/posts.db + dist/blog/posts/*.html"
+    },
+    "products_to_website": {
+      "source": "dist/data/products_*.json",
+      "renderer": "dist/assets/app.js",
+      "output": "Dynamic product pages"
+    },
+    "media_processing": {
+      "source": "Facebook posts/ + images/",
+      "processor": "Various fix_media_*.py scripts",
+      "output": "dist/blog/media/ + dist/images/"
+    }
+  },
+  "external_dependencies": {
+    "python_packages": [
+      "sqlite3",
+      "json",
+      "pathlib",
+      "http.server",
+      "socketserver"
+    ],
+    "file_formats": [
+      "HTML",
+      "CSS", 
+      "JavaScript",
+      "JSON",
+      "SQLite",
+      "JPG/PNG/MP4"
+    ]
+  },
+  "current_state": {
+    "total_posts": 1769,
+    "posts_with_media": 1353,
+    "media_files": 15634,
+    "products": 11,
+    "languages": 2,
+    "years_active": "2013-2025"
+  },
+  "technical_debt_indicators": {
+    "duplicate_scripts": [
+      "fix_media_*.py (multiple versions)",
+      "create_*_posts.py (multiple versions)",
+      "check_*.py (multiple versions)"
+    ],
+    "inconsistent_naming": [
+      "Mixed Hebrew/English in filenames",
+      "Inconsistent script naming patterns"
+    ],
+    "large_files": [
+      "dist/blog/index.html (16000+ lines)",
+      "Multiple large HTML files in he/"
+    ],
+    "scattered_media": [
+      "Media files in multiple locations",
+      "Inconsistent media organization"
+    ]
+  },
+  "critical_paths": {
+    "blog_rendering": "dist/blog/index.html -> posts/*.html",
+    "product_display": "dist/data/products_*.json -> dist/assets/app.js -> product pages",
+    "media_serving": "dist/blog/media/ -> post pages",
+    "server_startup": "start_blog_server.py -> dist/ -> http://localhost:8000"
+  }
+}

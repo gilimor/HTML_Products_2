@@ -1,0 +1,10 @@
+﻿*** Begin Patch
+*** Update File: he/index.html
+@@
+-    <meta name="viewport" content="width=device-width,initial-scale=1" />
++    <meta name="viewport" content="width=device-width,initial-scale=1" />
++    <meta name="theme-color" content="#ffffff" />
++    <link rel="manifest" href="../manifest.webmanifest" />
++    <link rel="icon" href="../assets/favicon/icon-192.png" sizes="192x192" />
++    <link rel="icon" href="../assets/favicon/icon-512.png" sizes="512x512" />
+*** End Patch

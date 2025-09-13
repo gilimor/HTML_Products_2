@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TODO: Replace https://example.com with your production domain -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.com/he/index.html</loc></url>
+  <url><loc>https://example.com/en/index.html</loc></url>
+  <url><loc>https://example.com/he/about.html</loc></url>
+  <url><loc>https://example.com/en/about.html</loc></url>
+  <url><loc>https://example.com/he/marketing.html</loc></url>
+  <url><loc>https://example.com/en/marketing.html</loc></url>
+  <url><loc>https://example.com/he/product.html?id=bangkok-renew</loc></url>
+  <url><loc>https://example.com/en/product.html?id=bangkok-renew</loc></url>
+  <url><loc>https://example.com/he/product.html?id=pai-neck</loc></url>
+  <url><loc>https://example.com/en/product.html?id=pai-neck</loc></url>
+  <url><loc>https://example.com/he/product.html?id=chang-mai-spf</loc></url>
+  <url><loc>https://example.com/en/product.html?id=chang-mai-spf</loc></url>
+  <url><loc>https://example.com/he/product.html?id=chang-rai-foam</loc></url>
+  <url><loc>https://example.com/en/product.html?id=chang-rai-foam</loc></url>
+  <url><loc>https://example.com/he/product.html?id=krabi-fade</loc></url>
+  <url><loc>https://example.com/en/product.html?id=krabi-fade</loc></url>
+  <url><loc>https://example.com/he/product.html?id=khao-sok-relax</loc></url>
+  <url><loc>https://example.com/en/product.html?id=khao-sok-relax</loc></url>
+  <url><loc>https://example.com/he/product.html?id=ko-pha-ngan-hydrate</loc></url>
+  <url><loc>https://example.com/en/product.html?id=ko-pha-ngan-hydrate</loc></url>
+  <url><loc>https://example.com/he/product.html?id=ko-chang-acurenew</loc></url>
+  <url><loc>https://example.com/en/product.html?id=ko-chang-acurenew</loc></url>
+  <url><loc>https://example.com/he/product.html?id=ko-samui-skin-tight</loc></url>
+  <url><loc>https://example.com/en/product.html?id=ko-samui-skin-tight</loc></url>
+  <url><loc>https://example.com/he/product.html?id=thai-glow-serum</loc></url>
+  <url><loc>https://example.com/en/product.html?id=thai-glow-serum</loc></url>
+  <url><loc>https://example.com/he/product.html?id=koh-phi-phi-clear</loc></url>
+  <url><loc>https://example.com/en/product.html?id=koh-phi-phi-clear</loc></url>
+</urlset>
