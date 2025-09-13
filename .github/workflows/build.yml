@@ -1,0 +1,60 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        # Install only standard library dependencies for now
+        # No external packages required for this project
+    
+    - name: Test server startup
+      run: |
+        python start_blog_server.py --test-mode &
+        sleep 5
+        # Test if server responds
+        curl -f http://localhost:8000/ || exit 1
+        pkill -f start_blog_server.py
+    
+    - name: Validate HTML structure
+      run: |
+        # Check if main HTML files exist and are valid
+        test -f dist/he/index.html
+        test -f dist/en/index.html
+        test -f dist/blog/index.html
+        # Basic HTML validation (check for required tags)
+        grep -q "<!doctype html>" dist/he/index.html
+        grep -q "<!doctype html>" dist/en/index.html
+        grep -q "<!doctype html>" dist/blog/index.html
+    
+    - name: Validate JSON data
+      run: |
+        # Check if JSON files are valid
+        python -c "import json; json.load(open('dist/data/products_he.json'))"
+        python -c "import json; json.load(open('dist/data/products_en.json'))"
+    
+    - name: Check file structure
+      run: |
+        # Ensure critical directories exist
+        test -d dist/
+        test -d dist/he/
+        test -d dist/en/
+        test -d dist/blog/
+        test -d dist/data/
+        test -d dist/assets/

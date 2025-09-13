@@ -105,6 +105,19 @@ def check_requirements():
 
 def main():
     """Main function"""
+    # Check for test mode
+    test_mode = '--test-mode' in sys.argv
+    
+    if test_mode:
+        print("🧪 Running in test mode...")
+        # In test mode, just check requirements and return
+        if check_requirements():
+            print("✅ Test mode: All requirements met")
+            return True
+        else:
+            print("❌ Test mode: Requirements check failed")
+            return False
+    
     print("🌟 אתר לימור שקד - הפעלת שרת")
     print("=" * 40)
     
@@ -116,7 +129,7 @@ def main():
     
     # Get port from command line or use default
     port = 8000
-    if len(sys.argv) > 1:
+    if len(sys.argv) > 1 and not test_mode:
         try:
             port = int(sys.argv[1])
         except ValueError:
