@@ -1,0 +1,135 @@
+עץ תקיות מלא - Facebook Posts
+=====================================
+
+תיקייה ראשית: C:\Limor Shaked Products\HTML_Products\facebook_posts
+
+📁 C:\Limor Shaked Products\HTML_Products\facebook_posts\
+│
+├── 📁 facebook-limorshakked-11_09_2025-C6esQekQ\
+│   │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-C6esQekQ
+│   │
+│   └── 📁 this_profile's_activity_across_facebook\
+│       │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-C6esQekQ\this_profile's_activity_across_facebook
+│       │
+│       └── 📁 posts\
+│           │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-C6esQekQ\this_profile's_activity_across_facebook\posts
+│           │
+│           └── 📁 media\
+│               │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-C6esQekQ\this_profile's_activity_across_facebook\posts\media
+│               │
+│               └── 📁 videos\
+│                   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-C6esQekQ\this_profile's_activity_across_facebook\posts\media\videos
+│
+├── 📁 facebook-limorshakked-11_09_2025-cCvAPXBp\
+│   │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-cCvAPXBp
+│   │
+│   └── 📁 this_profile's_activity_across_facebook\
+│       │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-cCvAPXBp\this_profile's_activity_across_facebook
+│       │
+│       └── 📁 posts\
+│           │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-cCvAPXBp\this_profile's_activity_across_facebook\posts
+│           │
+│           └── 📁 media\
+│               │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-cCvAPXBp\this_profile's_activity_across_facebook\posts\media
+│               │
+│               ├── 📁 hlwtmhnyyd_el6cGuiAKg\
+│               │   │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-cCvAPXBp\this_profile's_activity_across_facebook\posts\media\hlwtmhnyyd_el6cGuiAKg
+│               │   │   (מכיל 65 קבצי תמונה - JPG)
+│               │
+│               ├── 📁 hlwtmhnyyd_nRyDa_npvw\
+│               │   │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-cCvAPXBp\this_profile's_activity_across_facebook\posts\media\hlwtmhnyyd_nRyDa_npvw
+│               │   │   (מכיל 163 קבצי תמונה - JPG)
+│               │
+│               ├── 📁 InstagramPhotos_bcIfxgIOGw\
+│               │   │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-cCvAPXBp\this_profile's_activity_across_facebook\posts\media\InstagramPhotos_bcIfxgIOGw
+│               │   │   (מכיל תמונה אחת מאינסטגרם)
+│               │
+│               ├── 📁 lymwrsqdqlynyqhlqwsmtyqhmtqdmt_w8YszBShdw\
+│               │   │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-cCvAPXBp\this_profile's_activity_across_facebook\posts\media\lymwrsqdqlynyqhlqwsmtyqhmtqdmt_w8YszBShdw
+│               │   │   (מכיל 11 קבצי תמונה - JPG)
+│               │
+│               ├── 📁 mkwnydhnqwsmtyq_okggrzchjw\
+│               │   │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-cCvAPXBp\this_profile's_activity_across_facebook\posts\media\mkwnydhnqwsmtyq_okggrzchjw
+│               │   │   (מכיל 16 קבצי תמונה - JPG)
+│               │
+│               ├── 📁 tmwnwtbzyrzmn_2Df2-teNNw\
+│               │   │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-cCvAPXBp\this_profile's_activity_across_facebook\posts\media\tmwnwtbzyrzmn_2Df2-teNNw
+│               │   │   (מכיל 168 קבצי תמונה - JPG)
+│               │
+│               ├── 📁 tmwnwtbzyrzmn_ZRd8VbaP4g\
+│               │   │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-cCvAPXBp\this_profile's_activity_across_facebook\posts\media\tmwnwtbzyrzmn_ZRd8VbaP4g
+│               │   │   (מכיל 75 קבצי JPG ו-2 קבצי PNG)
+│               │
+│               ├── 📁 tmwnwtnws_KHJwstk_kg\
+│               │   │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-cCvAPXBp\this_profile's_activity_across_facebook\posts\media\tmwnwtnws_KHJwstk_kg
+│               │   │   (מכיל 3 קבצי תמונה - 2 JPG ו-1 PNG)
+│               │
+│               ├── 📁 tmwnwtprwpyl_anIJcAcNxA\
+│               │   │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-cCvAPXBp\this_profile's_activity_across_facebook\posts\media\tmwnwtprwpyl_anIJcAcNxA
+│               │   │   (מכיל 2 קבצי תמונה - JPG)
+│               │
+│               ├── 📁 videos\
+│               │   │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-cCvAPXBp\this_profile's_activity_across_facebook\posts\media\videos
+│               │   │   (תיקיית וידאו)
+│               │
+│               └── 📁 your_posts\
+│                   │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-cCvAPXBp\this_profile's_activity_across_facebook\posts\media\your_posts
+│                   │   (מכיל 152 קבצי JPG ו-1 קובץ PNG)
+│
+├── 📁 facebook-limorshakked-11_09_2025-FsCcC2EZ\
+│   │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-FsCcC2EZ
+│   │
+│   └── 📁 this_profile's_activity_across_facebook\
+│       │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-FsCcC2EZ\this_profile's_activity_across_facebook
+│       │
+│       └── 📁 posts\
+│           │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-FsCcC2EZ\this_profile's_activity_across_facebook\posts
+│           │
+│           └── 📁 media\
+│               │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-FsCcC2EZ\this_profile's_activity_across_facebook\posts\media
+│               │
+│               └── 📁 videos\
+│                   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-FsCcC2EZ\this_profile's_activity_across_facebook\posts\media\videos
+│
+└── 📁 facebook-limorshakked-11_09_2025-TgTG1qGz\
+    │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-TgTG1qGz
+    │
+    └── 📁 this_profile's_activity_across_facebook\
+        │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-TgTG1qGz\this_profile's_activity_across_facebook
+        │
+        └── 📁 posts\
+            │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-TgTG1qGz\this_profile's_activity_across_facebook\posts
+            │
+            ├── 📁 album\
+            │   │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-TgTG1qGz\this_profile's_activity_across_facebook\posts\album
+            │   │   (מכיל 7 קבצי JSON מ-0.json עד 6.json)
+            │
+            └── 📁 media\
+                │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-TgTG1qGz\this_profile's_activity_across_facebook\posts\media
+                │
+                ├── 📁 hlwtmhnyyd_el6cGuiAKg\
+                │   │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-TgTG1qGz\this_profile's_activity_across_facebook\posts\media\hlwtmhnyyd_el6cGuiAKg
+                │   │   (מכיל 280 קבצי תמונה - JPG)
+                │
+                ├── 📁 tmwnwtbzyrzmn_ZRd8VbaP4g\
+                │   │   נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-TgTG1qGz\this_profile's_activity_across_facebook\posts\media\tmwnwtbzyrzmn_ZRd8VbaP4g
+                │   │   (מכיל 7 קבצי תמונה - JPG)
+                │
+                └── 📁 videos\
+                    נתיב מלא: C:\Limor Shaked Products\HTML_Products\facebook_posts\facebook-limorshakked-11_09_2025-TgTG1qGz\this_profile's_activity_across_facebook\posts\media\videos
+
+קבצים נוספים ברמה של posts (בתיקייה TgTG1qGz):
+├── 📄 edits_you_made_to_posts.json
+├── 📄 facebook_editor.json  
+├── 📄 places_you_have_been_tagged_in.json
+├── 📄 profile_posts_1.json
+├── 📄 uncategorized_photos.json
+└── 📄 videos.json
+
+===========================================
+סיכום:
+- 4 תיקיות ראשיות של גיבויים מפייסבוק
+- כל תיקייה מכילה נתוני פעילות הפרופיל
+- סה"כ מאות קבצי תמונה וידאו
+- קבצי JSON עם מטאדאטה
+===========================================

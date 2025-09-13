@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏‏6‏ תמונות חדשות‏.</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .header {
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .title {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .date {
+            color: #666;
+            font-size: 1.1em;
+        }
+        .content {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            white-space: pre-wrap;
+        }
+        .media-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+        .back-link:hover {
+            background: #5a67d8;
+        }
+    </style>
+<script>
+    const basePaths = ["../media/", "../../facebook_posts/facebook-limorshakked-11_09_2025-C6esQekQ/this_profile%27s_activity_across_facebook/posts/media/videos/", "../../facebook_posts/facebook-limorshakked-11_09_2025-cCvAPXBp/this_profile%27s_activity_across_facebook/posts/media/videos/", "../../facebook_posts/facebook-limorshakked-11_09_2025-cCvAPXBp/this_profile%27s_activity_across_facebook/posts/media/hlwtmhnyyd_el6cGuiAKg/", "../../facebook_posts/facebook-limorshakked-11_09_2025-cCvAPXBp/this_profile%27s_activity_across_facebook/posts/media/hlwtmhnyyd_nRyDa_npvw/", "../../facebook_posts/facebook-limorshakked-11_09_2025-cCvAPXBp/this_profile%27s_activity_across_facebook/posts/media/InstagramPhotos_bcIfxgIOGw/", "../../facebook_posts/facebook-limorshakked-11_09_2025-cCvAPXBp/this_profile%27s_activity_across_facebook/posts/media/lymwrsqdqlynyqhlqwsmtyqhmtqdmt_w8YszBShdw/", "../../facebook_posts/facebook-limorshakked-11_09_2025-cCvAPXBp/this_profile%27s_activity_across_facebook/posts/media/mkwnydhnqwsmtyq_okggrzchjw/", "../../facebook_posts/facebook-limorshakked-11_09_2025-cCvAPXBp/this_profile%27s_activity_across_facebook/posts/media/tmwnwtbzyrzmn_2Df2-teNNw/", "../../facebook_posts/facebook-limorshakked-11_09_2025-cCvAPXBp/this_profile%27s_activity_across_facebook/posts/media/tmwnwtbzyrzmn_ZRd8VbaP4g/", "../../facebook_posts/facebook-limorshakked-11_09_2025-cCvAPXBp/this_profile%27s_activity_across_facebook/posts/media/tmwnwtnws_KHJwstk_kg/", "../../facebook_posts/facebook-limorshakked-11_09_2025-cCvAPXBp/this_profile%27s_activity_across_facebook/posts/media/tmwnwtprwpyl_anIJcAcNxA/", "../../facebook_posts/facebook-limorshakked-11_09_2025-cCvAPXBp/this_profile%27s_activity_across_facebook/posts/media/your_posts/", "../../facebook_posts/facebook-limorshakked-11_09_2025-FsCcC2EZ/this_profile%27s_activity_across_facebook/posts/media/videos/", "../../facebook_posts/facebook-limorshakked-11_09_2025-TgTG1qGz/this_profile%27s_activity_across_facebook/posts/media/videos/", "../../facebook_posts/facebook-limorshakked-11_09_2025-TgTG1qGz/this_profile%27s_activity_across_facebook/posts/media/hlwtmhnyyd_el6cGuiAKg/", "../../facebook_posts/facebook-limorshakked-11_09_2025-TgTG1qGz/this_profile%27s_activity_across_facebook/posts/media/tmwnwtbzyrzmn_ZRd8VbaP4g/"];
+    
+    function findAndLoadMedia(mediaName, containerId, mediaType) {
+        const container = document.getElementById(containerId);
+        let currentPathIndex = 0;
+        let found = false;
+        
+        // הצגת מעמיס
+        container.innerHTML = `
+            <div style="text-align: center; padding: 20px;">
+                <div class="loader"></div>
+                <p style="margin-top: 10px; color: #666;">מחפש מדיה...</p>
+            </div>
+        `;
+        
+        function tryNextPath() {
+            if (found) return;
+            
+            if (currentPathIndex >= basePaths.length) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 20px; color: #666;">
+                        <p>❌ המדיה ${mediaName} לא נמצאה</p>
+                        <p style="font-size: 0.9em;">נבדקו ${basePaths.length} נתיבים אפשריים</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const currentPath = basePaths[currentPathIndex] + mediaName;
+            const isVideo = mediaName.toLowerCase().endsWith('.mp4');
+            
+            // בדיקת קיום הקובץ
+            fetch(currentPath, { method: 'HEAD' })
+                .then(response => {
+                    if (response.ok) {
+                        // הקובץ נמצא!
+                        found = true;
+                        if (isVideo || mediaType === 'video') {
+                            container.innerHTML = `
+                                <div class="media-container">
+                                    <video controls style="max-width: 100%; height: auto; border-radius: 10px; margin: 10px 0; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                                        <source src="${currentPath}" type="video/mp4">
+                                        <p>הדפדפן שלך אינו תומך בתג הווידאו.</p>
+                                    </video>
+                                    <p style="font-size: 0.8em; color: #666; text-align: center;">נמצא ב: ${basePaths[currentPathIndex]}</p>
+                                </div>
+                            `;
+                        } else {
+                            container.innerHTML = `
+                                <div class="media-container">
+                                    <img src="${currentPath}" alt="תמונה" style="max-width: 100%; height: auto; border-radius: 10px; margin: 10px 0; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                                    <p style="font-size: 0.8em; color: #666; text-align: center;">נמצא ב: ${basePaths[currentPathIndex]}</p>
+                                </div>
+                            `;
+                        }
+                    } else {
+                        // הקובץ לא נמצא בנתיב הזה, נסה את הבא
+                        currentPathIndex++;
+                        tryNextPath();
+                    }
+                })
+                .catch(() => {
+                    // שגיאה בבדיקה, נסה את הנתיב הבא
+                    currentPathIndex++;
+                    tryNextPath();
+                });
+        }
+        
+        tryNextPath();
+    }
+    
+    // CSS למעמיס
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 2s linear infinite;
+            margin: 0 auto;
+        }
+    `;
+    document.head.appendChild(style);
+    </script></head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏‏6‏ תמונות חדשות‏.</h1>
+            <div class="date">📅 2022-02-08</div>
+    <!-- תפריט ניווט מקצועי -->
+    <nav class="navigation-menu" style="
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 15px 20px;
+        margin: -30px -30px 20px -30px;
+        border-radius: 15px 15px 0 0;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    ">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+            <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+                <a href="../../he/index.html" style="
+                    color: white !important;
+                    text-decoration: none;
+                    font-weight: bold;
+                    font-size: 1.1em;
+                    padding: 8px 15px;
+                    border-radius: 20px;
+                    background: rgba(255,255,255,0.2);
+                    transition: all 0.3s ease;
+                " onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.2)'">
+                    🏠 דף הבית
+                </a>
+                <a href="../index.html" style="
+                    color: white !important;
+                    text-decoration: none;
+                    font-weight: bold;
+                    padding: 8px 15px;
+                    border-radius: 20px;
+                    background: rgba(255,255,255,0.2);
+                    transition: all 0.3s ease;
+                " onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.2)'">
+                    📰 בלוג
+                </a>
+                <a href="../win_management.html" style="
+                    color: white !important;
+                    text-decoration: none;
+                    font-weight: bold;
+                    padding: 8px 15px;
+                    border-radius: 20px;
+                    background: rgba(255,255,255,0.2);
+                    transition: all 0.3s ease;
+                " onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.2)'">
+                    ⚙️ ניהול WIN
+                </a>
+            </div>
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <input type="text" placeholder="חיפוש בפוסטים..." style="
+                    padding: 8px 15px;
+                    border: none;
+                    border-radius: 20px;
+                    background: rgba(255,255,255,0.9);
+                    color: #333;
+                    width: 200px;
+                    font-size: 0.9em;
+                " onkeyup="if(event.key==='Enter') alert('פונקציית חיפוש בפיתוח')">
+                <button onclick="alert('פונקציית חיפוש בפיתוח')" style="
+                    background: rgba(255,255,255,0.2);
+                    border: none;
+                    color: white !important;
+                    padding: 8px 12px;
+                    border-radius: 50%;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                " onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.2)'">
+                    🔍
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+        </div>
+        <div class="content">
+            <p>מתנה מושלמת לחג האהבה ❤️ ערכות הטיפול העצמי מאפשרות לטפל בעור שלכן לבד בבית, בליווי מלא שלי מרחוק, ולהגיע לתוצאות משמעותיות מהבית והשפעה על העור כאילו הייתן בסדרה של טיפולים בקליניקה. 
+
+השליחים שלי מגיעים לכל הארץ במהירות שיא, עד אליכן לפתח הדלת. השליחות היא ללא תשלום. 
+
+❤️ ערכת פילינג ביתי – לחידוש עוצמתי של העור, הנעת תהליכי התחדשות טבעיים, ניקוי אינטנסיבי, חידוש מרקם העור, מיצוק, טשטוש קמטוטים, הבהרה, צמצום מראה נקבוביות פעורות, מתקבל עור בעל טקסטורה חלקה מאוד, בריא וזוהר. 
+
+❤️ ערכת מאסט – 3 תכשירים בלבד מתכשירי הדגל של השיטה שלי. מיועדת להתחדשות טבעית, תהליכי בנייה פנימיים, מיצוק העור, טיפול בקמטים ובריפיון, הזנה, גמישות, מרקם חלק וזוהר. 
+
+❤️ ערכת בייבי גלואו – טיפול עצמי בבית בהיריון. איזון העור והרגעה, איזון השפעות הורמונליות על העור, הזנה, גמישות, מרקם חלק וזוהר, מניעת הופעת כתמי היריון. 
+
+❤️ ערכת אקנה גלואו – טיפול עצמי באקנה. חיטוי, הפחתת דלקת והשמדת חיידק האקנה, איזון הפרשת סבום (שומן עורי), העלמת פצעים ומניעת פצעים חדשים, שיקום העור והשבת גמישות ולחות, עור זוהר ובריא. 
+
+❤️ ערכת ספיד גלואו לגברים - שלושה תכשירים – שלוש דקות טיפול ביום. עור בריא, מטופל, רך וחלק למגע ועם גלואו טבעי וגברי, המאפיין את כל המטופלים שלי.
+
+❤️ ערכה לטיפול בפיגמנטציה –טשטוש, הבהרה והעלמה של כתמים קיימים, מניעה של הופעת כתמים חדשים, גוון אחיד ובהיר יותר של העור, מרקם חלק וגמיש, עור בריא, מטופל וזוהר. 
+
+❤️ ערכות לטיפול עצמי ברגישויות מיוחדות בעור – גם כאן, כמו בכל הערכות, אבצע התאמה אישית ומדוייקת שתאפשר לטפל בעור וברגישויות שלו, לאזן אותו, להבריא אותו ולטפל גם בבעיות נוספות (למשל – עור שסובל מסבוריאה עם אקנה, מצבי רוזיציאה עם פיגמנטציה ועוד).
+
+לפרטים והזמנת משלוח לערכה לטיפול עצמי בשיטה שלי שלחו לי הודעה
+0509797651
+
+שלכן❤️
+לימור שקד
+קליניקה לטיפולי עור מתקדמים בראשון לציון</p>
+        </div>
+        
+                <div class="media-container">
+                    <div id="image-481303907_9857140517664513_5398715376363223398_n_5242931315752146_jpg"></div>
+                <script>
+                    findAndLoadMedia('481303907_9857140517664513_5398715376363223398_n_5242931315752146.jpg', 'image-481303907_9857140517664513_5398715376363223398_n_5242931315752146_jpg', 'image');
+                </script> alt="‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏‏6‏ תמונות חדשות‏." style="max-width: 100%; height: auto; border-radius: 10px; margin: 10px 0; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                </div>
+                <div class="media-container">
+                    <div id="image-484174613_9857140737664491_4883115255297504360_n_5242931452418799_jpg"></div>
+                <script>
+                    findAndLoadMedia('484174613_9857140737664491_4883115255297504360_n_5242931452418799.jpg', 'image-484174613_9857140737664491_4883115255297504360_n_5242931452418799_jpg', 'image');
+                </script> alt="‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏‏6‏ תמונות חדשות‏." style="max-width: 100%; height: auto; border-radius: 10px; margin: 10px 0; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                </div>
+                <div class="media-container">
+                    <div id="image-484105109_9857140624331169_8190989195718153773_n_5242931572418787_jpg"></div>
+                <script>
+                    findAndLoadMedia('484105109_9857140624331169_8190989195718153773_n_5242931572418787.jpg', 'image-484105109_9857140624331169_8190989195718153773_n_5242931572418787_jpg', 'image');
+                </script> alt="‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏‏6‏ תמונות חדשות‏." style="max-width: 100%; height: auto; border-radius: 10px; margin: 10px 0; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                </div>
+                <div class="media-container">
+                    <div id="image-484647216_9857140747664490_2584086112794544711_n_5242931725752105_jpg"></div>
+                <script>
+                    findAndLoadMedia('484647216_9857140747664490_2584086112794544711_n_5242931725752105.jpg', 'image-484647216_9857140747664490_2584086112794544711_n_5242931725752105_jpg', 'image');
+                </script> alt="‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏‏6‏ תמונות חדשות‏." style="max-width: 100%; height: auto; border-radius: 10px; margin: 10px 0; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                </div>
+                <div class="media-container">
+                    <div id="image-483651899_9857140770997821_4024145865574491577_n_5242931842418760_jpg"></div>
+                <script>
+                    findAndLoadMedia('483651899_9857140770997821_4024145865574491577_n_5242931842418760.jpg', 'image-483651899_9857140770997821_4024145865574491577_n_5242931842418760_jpg', 'image');
+                </script> alt="‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏‏6‏ תמונות חדשות‏." style="max-width: 100%; height: auto; border-radius: 10px; margin: 10px 0; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                </div>
+        
+    </div>
+</body>
+</html>

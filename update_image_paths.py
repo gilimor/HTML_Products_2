@@ -66,3 +66,4 @@ for i, product in enumerate(he_data[:3]):  # רק 3 הראשונים
 
 
 
+

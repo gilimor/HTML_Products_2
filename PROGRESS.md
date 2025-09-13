@@ -19,12 +19,13 @@ Primary spec: `MASTER_PROMPT.md`
 - Replace `assets/app.js` (grid/product rendering, SEO, JSON‑LD, `id` preserved on lang switch); fix Hebrew strings and breadcrumbs
 - Create `data/products_he_raw.json` backup; sanitize `data/products_he.json` with explicit TODO markers where needed
 - Apply existing texts to `data/products_he.json` via `data/field_tracker.csv` (Directions, Warnings, Volume; partial Key Actives)
-- Normalize EN diacritics for “Décolleté” in `data/products_en.json` (Pai)
+- Normalize EN diacritics for "Décolleté" in `data/products_en.json` (Pai)
 - Improve accessibility: set `images.alt` (HE/EN) to a meaningful "name — subtitle" when placeholder/empty
 - Fill HE key_actives from EN where clearly printed as Latin on back labels (applied: chang-rai-foam, ko-chang-acurenew, koh-phi-phi-clear)
 - Implement marketing page rendering from `data/marketing_{he,en}.json` into `he/marketing.html` and `en/marketing.html`
 - Improve search: index/subtitle/tagline plus marketing copy and benefits are searchable on the catalog page
  - SEO: add canonical/hreflang/OG/Twitter and JSON‑LD (WebSite/Organization) for index; SEO meta for marketing pages; support `?q=` initializing search
+- **Fix Post Pages Navigation (Req 33)**: Moved navigation menu from bottom to top with proper styling - 19,151 post pages fixed (17,384 + 1,767 structure fixes)
 
 ## In Progress
 - Optional: refine marketing copy (HE/EN) into `data/marketing_{he,en}.json`

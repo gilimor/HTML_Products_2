@@ -44,6 +44,16 @@ src/
 - **Advanced Logging**: Structured logging with multiple levels
 - **Error Handling**: Comprehensive error management
 
+### Advanced Performance Systems (Phase 5)
+- **Advanced Caching**: Multi-backend caching system (Memory, Disk, Hybrid)
+- **Real-time Monitoring**: Comprehensive system and application monitoring
+- **Performance Optimization**: Advanced optimization tools and analysis
+- **Code Quality Analysis**: Automated code quality and security scanning
+- **Memory Management**: Advanced memory optimization and monitoring
+- **Performance Benchmarking**: Comprehensive performance testing suite
+- **Security Scanning**: Automated security vulnerability detection
+- **Alert System**: Real-time alerting with customizable rules
+
 ### Blog Features
 - **Facebook Integration**: Import posts from Facebook data
 - **Post Management**: Full CRUD operations
@@ -67,11 +77,15 @@ src/
 - **Format Support**: Multiple image and video formats
 
 ### Performance Features
-- **Caching System**: In-memory caching with TTL
+- **Advanced Caching System**: Multi-backend caching (Memory, Disk, Hybrid) with LRU/LFU eviction
+- **Real-time Monitoring**: Comprehensive system and application monitoring with alerting
+- **Performance Optimization**: Advanced optimization tools and analysis
 - **Connection Pooling**: Database connection optimization
 - **Batch Processing**: Efficient bulk operations
 - **Rate Limiting**: API call throttling
 - **Performance Monitoring**: Real-time performance metrics
+- **Code Quality Analysis**: Automated code quality and security scanning
+- **Memory Management**: Advanced memory optimization and monitoring
 
 ## Installation
 
@@ -270,9 +284,78 @@ meta_tags = optimizer.generate_meta_tags({
 })
 ```
 
-## Performance Monitoring
+## Advanced Performance Systems
 
-### Enable Performance Monitoring
+### Advanced Caching System
+```python
+from src.utils.advanced_cache import get_cache, CacheConfig, CacheBackend, EvictionPolicy
+
+# Configure advanced cache
+config = CacheConfig(
+    backend=CacheBackend.HYBRID,
+    max_size=10000,
+    max_memory_mb=500,
+    ttl_seconds=3600,
+    eviction_policy=EvictionPolicy.LRU
+)
+
+cache = get_cache(config)
+
+# Use cache
+cache.set("key", "value", ttl=1800)
+value = cache.get("key")
+
+# Get metrics
+metrics = cache.get_metrics()
+print(f"Hit rate: {metrics['hit_rate']:.2%}")
+```
+
+### Real-time Monitoring
+```python
+from src.utils.monitoring import start_monitoring, get_monitoring, record_metric
+
+# Start monitoring
+start_monitoring()
+
+# Record custom metrics
+record_metric("custom.metric", 42.0, tags={"component": "api"})
+
+# Get monitoring components
+monitoring = get_monitoring()
+collector = monitoring['collector']
+alert_manager = monitoring['alert_manager']
+
+# Add alert rule
+from src.utils.monitoring import AlertRule
+rule = AlertRule(
+    name="high_cpu",
+    metric_name="system.cpu.percent",
+    condition=">",
+    threshold=80.0,
+    message="High CPU usage detected"
+)
+alert_manager.add_rule(rule)
+```
+
+### Performance Optimization
+```python
+# Run comprehensive optimization
+python scripts/advanced_optimization.py --config config/optimization.json
+
+# Run performance benchmark
+python scripts/advanced_benchmark.py --iterations 10000
+
+# Monitor performance in real-time
+python scripts/performance_monitor.py --verbose
+
+# Analyze code quality
+python scripts/advanced_code_quality.py --output quality_report.md
+
+# Security scan
+python scripts/advanced_security_scan.py --output security_report.md
+```
+
+### Performance Monitoring
 ```python
 from src.utils.performance import performance_monitor
 
@@ -330,10 +413,34 @@ ErrorHandler.log_error(exception, logger, "context")
 
 ### Run All Tests
 ```bash
+# Basic module tests
 python scripts/test_new_structure.py
 python scripts/test_blog_module.py
 python scripts/test_website_module.py
 python scripts/test_media_module.py
+
+# Advanced systems tests
+python scripts/test_advanced_systems.py --test all --verbose
+```
+
+### Advanced Testing
+```bash
+# Test specific systems
+python scripts/test_advanced_systems.py --test cache
+python scripts/test_advanced_systems.py --test monitoring
+python scripts/test_advanced_systems.py --test performance
+
+# Run benchmarks
+python scripts/advanced_benchmark.py --iterations 10000
+
+# Performance analysis
+python scripts/advanced_performance_analysis.py --output performance_report.md
+
+# Code quality analysis
+python scripts/advanced_code_quality.py --output quality_report.md
+
+# Security scan
+python scripts/advanced_security_scan.py --output security_report.md
 ```
 
 ### Test Individual Modules
@@ -346,6 +453,9 @@ python -m src.website.seo_optimizer
 
 # Test media module
 python -m src.media.image_processor
+
+# Test advanced systems
+python scripts/test_advanced_systems.py --test cache --verbose
 ```
 
 ## Development

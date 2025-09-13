@@ -47,3 +47,4 @@ Write-Host "או הפעל שרת מקומי: python -m http.server 8000" -Foregr
 
 
 
+

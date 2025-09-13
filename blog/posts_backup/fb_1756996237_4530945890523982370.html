@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .header {
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .title {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .date {
+            color: #666;
+            font-size: 1em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .content {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            white-space: pre-wrap;
+        }
+        .no-media-message {
+            background: #f8f9fa;
+            color: #6c757d;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-style: italic;
+            margin-top: 20px;
+            border: 2px dashed #dee2e6;
+        }
+        .back-link {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            transition: background 0.3s ease;
+        }
+        .back-link:hover {
+            background: #5a6fd8;
+        }
+    
+        .media-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .post-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .post-image:hover {
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+    <!-- תפריט ניווט מקצועי -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="../../he/index.html">לימור שקד</a>
+            </div>
+            <div class="nav-menu">
+                <a href="../../he/index.html" class="nav-link">🏠 בית</a>
+                <a href="../index.html" class="nav-link">📝 בלוג</a>
+                <a href="../win_management.html" class="nav-link">⚙️ ניהול WIN</a>
+                <a href="../../he/products.html" class="nav-link">🛍️ מוצרים</a>
+                <a href="../../he/contact.html" class="nav-link">📞 צור קשר</a>
+            </div>
+            <div class="nav-search">
+                <input type="text" placeholder="חיפוש בפוסטים..." id="searchInput">
+                <button onclick="searchPosts()">🔍</button>
+            </div>
+        </div>
+    </nav>
+
+    <style>
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .nav-logo a {
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+        }
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .nav-link:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+        .nav-search {
+            display: flex;
+            gap: 10px;
+        }
+        .nav-search input {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 20px;
+            outline: none;
+            width: 200px;
+        }
+        .nav-search button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .nav-search button:hover {
+            background: #ee5a24;
+            transform: scale(1.05);
+        }
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-search input {
+                width: 150px;
+            }
+        }
+    
+        .media-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .post-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .post-image:hover {
+            transform: scale(1.02);
+        }
+    </style>
+
+    <script>
+        function searchPosts() {
+            const searchTerm = document.getElementById('searchInput').value;
+            if (searchTerm.trim()) {
+                window.location.href = `../index.html?search=${encodeURIComponent(searchTerm)}`;
+            }
+        }
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchPosts();
+            }
+        });
+    </script>
+    <div class="container">
+        <a href="../index.html" class="back-link">← חזרה לרשימת הפוסטים</a>
+        
+        <div class="header">
+            <h1 class="title">‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏.</h1>
+            <div class="date">
+                📅 04/09/2025 | ⏰ 17:30
+            </div>
+        </div>
+        
+        <div class="content">מה הקשר בין קמטים לסרטן העור? כרגיל אני סומכת עליכן שלא תילחצו מהמידע, אלא שתפיקו ממנו ערך אמיתי של הבנת המסלולים המולקולריים של תאי העור והבנת הערך המניעתי העצום שטמון בטיפולים שלכן בקליניקה. 
+אנא קראו עד הסוף, זה כל כך חשוב.
+אנחנו רגילות לשמוע על כך שכתמים יכולים להיות חס וחלילה קשורים לסרטן העור, וכמו כתמים, גם קמטים וגם סרטן עור הם ביטויים קליניים שונים שנובעים מאותם מסלולים מולקולריים בסיסיים של התא: 
+נזקי DNA, פירוק המטריצה החוץ-תאית ודלקת. 
+קרינת השמש גורמת נזק לדי.אנ.איי. קיים סיכון שהנזק הזה יוביל למוטציות שיכולות לאפשר לתאים פגומים לשרוד (בניגוד למנגנון התקין והבריא של התא) וזה למעשה עלול להיות צעד לקראת סרטן העור. קיים גם סיכון שאותו נזק לדי.אנ.איי יוביל "רק" להזדקנות מואצת של התא.
+במקביל הקרינה מובילה לפירוק קולגן (מה שאנחנו רואות חיצונית כקמטים). הפירוק הזה של המטריצה החוץ-תאית משנה את המיקרו-סביבה התאית, מה שעלול להקל על פלישת גידולים. 
+הנזק השלישי שנגרם מהקרינה הוא דלקת (אותה לרוב נראה כאדמומיות או כפיגמנטציה), ואותה דלקת עלולה לקדם את צמיחתם של תאים מוטנטיים. 
+כך שבפועל קמט הוא סימן קליני לאותו סוג של נזק מפרק-קולגן אשר בהקשר אחר עלול להקל על התקדמות סרטן. כתם שמש הוא סימן לאותו איתות דלקתי שיכול לקדם גידול. 
+מדובר בתפיסה קלינית חדשה מאוד (כמובן מבוססת מחקרים רבים), שממסגרת מחדש את ההזדקנות המואצת לא רק כבעיה קוסמטית, אלא כאינדיקטור נראה לעין של נזק מולקולרי מצטבר הקשור לסרטן. 
+ולמה אני מספרת לכן את כל זה? 
+כי בהתאם לתפיסה החדשה הזו של נזק, אסטרטגיה קלינית שמונעת ביעילות קמטים, כתמים ומפחיתה דלקת - היא מעצם הגדרתה גם אסטרטגיה המפחיתה את הסיכון לסרטן!
+וכמה מדהים שזו בדיוק האסטרטגיה הטיפולית שלי במשך כל כך הרבה שנות קליניקה. 
+ואם חיפשתן עוד הצדקה לטיפולים מונעים נגד הזדקנות מואצת – אלו אותם טיפולים שמסתכלים עליהם כעת גם כחלק מתחום הדרמטולוגיה המונעת.
+הבטחתי שיהיה מרתק, נכון?
+לפרטים ולתיאום טיפול 
+ולהזמנות ערכות לטיפול עצמי בבית בשיטות הטיפול שלי
+שלחו לי הודעה
+050-979-7651
+שליחות מהירה לכל הארץ עד פתח הבית 
+לימור שקד
+קליניקה לטיפולי עור מתקדמים בראשון לציון
+
+#גלירדיו #מזוטרפיה #rf #פלזמה #פיברובלסט #אולטרסאונד #טיפוליפניםראשוןלציון #קוסמטיקאיתמומלצתראשוןלציון #ראשוןלציון #קוסמטיקאיתמראשוןלציון #מזותרפיה #דרמלוסופי #פיגמנתציה #פיברובלסט
+#like4like #likeforlike #like4likes #follow4follow</div>
+        
+        
+        <div class="media-container">
+            <img src="../../Facebook posts/facebook-limorshakked-11_09_2025-cCvAPXBp/this_profile's_activity_across_facebook/posts/media/your_posts/495577857_1255511089909194_5985418973103063475_n_1184315670362070.jpg" alt="‏לימור שקד - קוסמטיקה מתקדמת‏ הוסיף/הוסיפה ‏סרטון חדש‏." class="post-image">
+        </div>
+    </div>
+</body>
+</html>

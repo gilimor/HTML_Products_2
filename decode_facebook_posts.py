@@ -1,128 +1,116 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""
+Facebook Posts Decoder and Analyzer
+Decodes Hebrew text from Facebook posts JSON export
+"""
 
 import json
-import html
-import os
+import urllib.parse
+from datetime import datetime
 import re
 
-def decode_unicode_string(text):
-    """המרת הקידוד מ-unicode escape sequences"""
-    if not text:
-        return ""
-    
-    # המרת unicode escape sequences
+def decode_hebrew_text(encoded_text):
+    """Decode URL-encoded Hebrew text"""
     try:
-        decoded = text.encode().decode('unicode_escape')
-        # המרת HTML entities
-        decoded = html.unescape(decoded)
+        # First try URL decoding
+        decoded = urllib.parse.unquote(encoded_text)
+        # Then try to handle any remaining encoding issues
         return decoded
-    except:
-        return text
+    except Exception as e:
+        print(f"Error decoding text: {e}")
+        return encoded_text
 
-def extract_posts_from_json(file_path):
-    """חילוץ פוסטים מקובץ JSON"""
-    posts = []
+def analyze_facebook_posts(json_file_path):
+    """Analyze Facebook posts from JSON file"""
+    print(f"Analyzing Facebook posts from: {json_file_path}")
+    print("=" * 60)
     
     try:
-        with open(file_path, 'r', encoding='utf-8') as f:
-            data = json.load(f)
+        with open(json_file_path, 'r', encoding='utf-8') as f:
+            posts = json.load(f)
+        
+        print(f"Total posts found: {len(posts)}")
+        print()
+        
+        # Analyze first 10 posts in detail
+        for i, post in enumerate(posts[:10]):
+            print(f"--- Post {i+1} ---")
             
-        for item in data:
-            if isinstance(item, dict) and 'post' in item:
-                post_text = item['post']
-                if post_text and len(post_text) > 20:  # רק פוסטים עם תוכן
-                    decoded_post = decode_unicode_string(post_text)
-                    if decoded_post and len(decoded_post) > 20:
-                        posts.append({
-                            'timestamp': item.get('timestamp', 0),
-                            'text': decoded_post,
-                            'length': len(decoded_post)
-                        })
-                        
+            # Decode timestamp
+            timestamp = post.get('timestamp', 0)
+            if timestamp:
+                date_str = datetime.fromtimestamp(timestamp).strftime('%Y-%m-%d %H:%M:%S')
+                print(f"Date: {date_str}")
+            
+            # Decode title
+            title = post.get('title', '')
+            if title:
+                decoded_title = decode_hebrew_text(title)
+                print(f"Title: {decoded_title}")
+            
+            # Check attachments
+            attachments = post.get('attachments', [])
+            if attachments:
+                print("Attachments:")
+                for att in attachments:
+                    data = att.get('data', [])
+                    for item in data:
+                        external_context = item.get('external_context', {})
+                        url = external_context.get('url', '')
+                        if url:
+                            print(f"  URL: {url}")
+            
+            print()
+        
+        # Count posts by year
+        year_counts = {}
+        for post in posts:
+            timestamp = post.get('timestamp', 0)
+            if timestamp:
+                year = datetime.fromtimestamp(timestamp).year
+                year_counts[year] = year_counts.get(year, 0) + 1
+        
+        print("Posts by year:")
+        for year in sorted(year_counts.keys()):
+            print(f"  {year}: {year_counts[year]} posts")
+        
+        # Look for posts with actual content (not just external links)
+        content_posts = []
+        for post in posts:
+            data = post.get('data', [])
+            for item in data:
+                if isinstance(item, dict) and any(key for key in item.keys() if key not in ['update_timestamp']):
+                    content_posts.append(post)
+                    break
+        
+        print(f"\nPosts with actual content: {len(content_posts)}")
+        
+        # Show some content posts
+        print("\nSample content posts:")
+        for i, post in enumerate(content_posts[:5]):
+            print(f"--- Content Post {i+1} ---")
+            timestamp = post.get('timestamp', 0)
+            if timestamp:
+                date_str = datetime.fromtimestamp(timestamp).strftime('%Y-%m-%d %H:%M:%S')
+                print(f"Date: {date_str}")
+            
+            title = post.get('title', '')
+            if title:
+                decoded_title = decode_hebrew_text(title)
+                print(f"Title: {decoded_title}")
+            
+            data = post.get('data', [])
+            for item in data:
+                if isinstance(item, dict):
+                    for key, value in item.items():
+                        if key != 'update_timestamp' and value:
+                            print(f"{key}: {value}")
+            print()
+        
     except Exception as e:
-        print(f"שגיאה בקובץ {file_path}: {e}")
-    
-    return posts
-
-def analyze_facebook_posts():
-    """ניתוח הפוסטים מהפייסבוק של לימור"""
-    
-    base_path = "Facebook posts"
-    all_posts = []
-    
-    # חיפוש קבצי JSON עם פוסטים
-    for root, dirs, files in os.walk(base_path):
-        for file in files:
-            if file.endswith('.json') and 'posts' in file:
-                file_path = os.path.join(root, file)
-                print(f"מעבד קובץ: {file_path}")
-                posts = extract_posts_from_json(file_path)
-                all_posts.extend(posts)
-    
-    # מיון לפי זמן
-    all_posts.sort(key=lambda x: x['timestamp'], reverse=True)
-    
-    print(f"\n🎉 נמצאו {len(all_posts)} פוסטים!")
-    
-    # הצגת דוגמאות
-    print("\n📝 דוגמאות פוסטים ויראליים:")
-    print("=" * 80)
-    
-    for i, post in enumerate(all_posts[:20]):  # 20 הפוסטים הראשונים
-        print(f"\n--- פוסט {i+1} ---")
-        print(f"תאריך: {post['timestamp']}")
-        print(f"אורך: {post['length']} תווים")
-        print("תוכן:")
-        print(post['text'][:300] + "..." if len(post['text']) > 300 else post['text'])
-        print("-" * 50)
-    
-    return all_posts
-
-def identify_viral_patterns(posts):
-    """זיהוי דפוסים ויראליים בפוסטים"""
-    
-    viral_patterns = {
-        'hooks': [],
-        'questions': [],
-        'emotions': [],
-        'professional_tips': [],
-        'before_after': [],
-        'price_mentions': [],
-        'scientific_facts': []
-    }
-    
-    for post in posts:
-        text = post['text']
-        
-        # זיהוי שאלות
-        if '?' in text or 'איך' in text or 'מה' in text or 'למה' in text:
-            viral_patterns['questions'].append(text[:100])
-        
-        # זיהוי רגשות חזקים
-        emotional_words = ['מטורף', 'נדהם', 'מדהים', 'לא תאמינו', 'הלם', 'מפתיע']
-        if any(word in text for word in emotional_words):
-            viral_patterns['emotions'].append(text[:100])
-        
-        # זיהוי מחירים
-        if '₪' in text or 'שקל' in text or 'מחיר' in text:
-            viral_patterns['price_mentions'].append(text[:100])
-        
-        # זיהוי טיפים מקצועיים
-        if 'טיפ' in text or 'סוד' in text or 'טכניקה' in text:
-            viral_patterns['professional_tips'].append(text[:100])
-    
-    return viral_patterns
+        print(f"Error analyzing posts: {e}")
 
 if __name__ == "__main__":
-    posts = analyze_facebook_posts()
-    patterns = identify_viral_patterns(posts)
-    
-    print("\n🎯 דפוסים ויראליים שנמצאו:")
-    for pattern_type, examples in patterns.items():
-        if examples:
-            print(f"\n{pattern_type}: {len(examples)} דוגמאות")
-            for example in examples[:3]:  # 3 דוגמאות לכל טיפוס
-                print(f"  • {example}")
-
-
+    json_file = r"C:\Limor Shaked Products\HTML_Products\Facebook posts\facebook-limorshakked-11_09_2025-TgTG1qGz\this_profile's_activity_across_facebook\posts\profile_posts_1.json"
+    analyze_facebook_posts(json_file)

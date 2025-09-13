@@ -1,92 +1,66 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-בדיקת הפער בין מסד הנתונים לקבצי HTML
+בדיקת התאמה בין בסיס הנתונים לקבצי HTML
 """
 
+import csv
 import os
-import sqlite3
-import glob
+from pathlib import Path
 
 def check_database_vs_files():
-    print("🔍 בדיקת הפער בין מסד הנתונים לקבצי HTML")
-    print("=" * 60)
+    """בדיקת התאמה בין בסיס הנתונים לקבצי HTML"""
+    print("🔍 בודק התאמה בין בסיס הנתונים לקבצי HTML...")
     
-    # חיבור למסד נתונים
-    db_path = "dist/blog/posts.db"
-    if not os.path.exists(db_path):
-        print(f"❌ מסד נתונים לא נמצא: {db_path}")
-        return
+    # קריאת בסיס הנתונים
+    with open('facebook_posts_database.csv', 'r', encoding='utf-8') as f:
+        reader = csv.DictReader(f)
+        db_posts = list(reader)
     
-    conn = sqlite3.connect(db_path)
-    cursor = conn.cursor()
+    print(f"📊 פוסטים בבסיס הנתונים: {len(db_posts)}")
     
-    # ספירת פוסטים במסד נתונים
-    cursor.execute("SELECT COUNT(*) FROM posts")
-    total_posts_db = cursor.fetchone()[0]
+    # בדיקת post_ids ייחודיים
+    db_post_ids = set(row['\ufeffpost_id'] for row in db_posts)
+    print(f"📊 post_ids ייחודיים בבסיס הנתונים: {len(db_post_ids)}")
     
-    # ספירת קבצי HTML
-    html_files = glob.glob("dist/blog/posts/*.html")
-    total_html_files = len(html_files)
+    # דוגמאות post_ids
+    print("\n📋 דוגמאות post_ids מבסיס הנתונים:")
+    for i, post_id in enumerate(list(db_post_ids)[:10]):
+        print(f"  {i+1}. {post_id}")
     
-    print(f"📊 סטטיסטיקות:")
-    print(f"   • פוסטים במסד נתונים: {total_posts_db:,}")
-    print(f"   • קבצי HTML בפועל: {total_html_files:,}")
-    print(f"   • פער: {total_posts_db - total_html_files:,}")
-    print()
+    # בדיקת קבצי HTML
+    posts_dir = Path("blog/posts")
+    html_files = list(posts_dir.glob("fb_*.html"))
+    print(f"\n📊 קבצי HTML קיימים: {len(html_files)}")
     
-    # בדיקת פוסטים עם מדיה במסד נתונים
-    cursor.execute("""
-        SELECT COUNT(*) FROM posts 
-        WHERE media_files IS NOT NULL 
-        AND media_files != '[]' 
-        AND media_files != 'null'
-    """)
-    posts_with_media_db = cursor.fetchone()[0]
-    
-    print(f"📊 פוסטים עם מדיה במסד נתונים: {posts_with_media_db:,}")
-    
-    # בדיקת פוסטים עם div.media ריק
-    empty_media_count = 0
-    posts_with_media_in_files = 0
-    
+    # חילוץ post_ids מקבצי HTML
+    html_post_ids = set()
     for html_file in html_files:
-        try:
-            with open(html_file, 'r', encoding='utf-8') as f:
-                content = f.read()
-            
-            if '<div class="media"></div>' in content:
-                empty_media_count += 1
-            elif '<div class="media-item">' in content:
-                posts_with_media_in_files += 1
-                
-        except Exception as e:
-            print(f"❌ שגיאה בקריאת {html_file}: {e}")
+        match = re.match(r'fb_(\d+)_', html_file.name)
+        if match:
+            html_post_ids.add(match.group(1))
     
-    print(f"📊 בקבצי HTML:")
-    print(f"   • פוסטים עם div.media ריק: {empty_media_count}")
-    print(f"   • פוסטים עם מדיה (div.media-item): {posts_with_media_in_files}")
-    print(f"   • פוסטים ללא מדיה כלל: {total_html_files - empty_media_count - posts_with_media_in_files}")
-    print()
+    print(f"📊 post_ids בקבצי HTML: {len(html_post_ids)}")
     
-    # בדיקת דוגמאות פוסטים עם div.media ריק
-    print("🔍 דוגמאות פוסטים עם div.media ריק:")
-    count = 0
-    for html_file in html_files[:20]:  # 20 קבצים ראשונים
-        try:
-            with open(html_file, 'r', encoding='utf-8') as f:
-                content = f.read()
-            
-            if '<div class="media"></div>' in content:
-                post_id = os.path.basename(html_file).replace('.html', '').replace('fb_', '')
-                print(f"   {count + 1}. {post_id}")
-                count += 1
-                if count >= 5:
-                    break
-        except Exception as e:
-            continue
+    # השוואה
+    print(f"\n📊 השוואה:")
+    print(f"  - פוסטים בבסיס הנתונים: {len(db_post_ids)}")
+    print(f"  - פוסטים בקבצי HTML: {len(html_post_ids)}")
+    print(f"  - חסרים: {len(db_post_ids) - len(html_post_ids)}")
     
-    conn.close()
+    # בדיקת חפיפה
+    common_ids = db_post_ids.intersection(html_post_ids)
+    print(f"  - משותפים: {len(common_ids)}")
+    
+    # פוסטים חסרים
+    missing_ids = db_post_ids - html_post_ids
+    print(f"  - חסרים: {len(missing_ids)}")
+    
+    if missing_ids:
+        print(f"\n📋 דוגמאות post_ids חסרים:")
+        for i, post_id in enumerate(list(missing_ids)[:10]):
+            print(f"  {i+1}. {post_id}")
 
 if __name__ == "__main__":
+    import re
     check_database_vs_files()
