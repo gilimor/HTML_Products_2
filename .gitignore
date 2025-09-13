@@ -150,3 +150,23 @@ images/
 !dist/blog/media/.gitkeep
 !dist/images/.gitkeep
 !images/.gitkeep
+# Media files
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.svg
+*.ico
+*.heic
+*.m4v
+*.mp3
+*.wav
+*.flac
+*.aac
+*.ogg
+*.m4a
+# Media directories
+facebook_posts/
+Facebook posts/
+assets/
