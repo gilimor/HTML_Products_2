@@ -21,9 +21,9 @@ from utils.performance import time_function, cached, ConnectionPool, optimize_da
 class DatabaseManager:
     """Centralized database management with connection pooling"""
     
-    def __init__(self, db_path: str, config_manager=None):
-        self.db_path = db_path
-        self.config = config_manager
+    def __init__(self, config_manager):
+        self.config_manager = config_manager
+        self.db_path = config_manager.get("database.path", ":memory:")
         self.logger = Logger.get_logger(__name__)
         self._local = threading.local()
         self._connection_pool = None

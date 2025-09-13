@@ -4,27 +4,34 @@
     "port": 80,
     "dist_dir": "dist",
     "test_mode": false,
-    "cors_enabled": false
+    "cors_enabled": true
   },
   "database": {
     "path": "dist/blog/posts.db",
     "backup_enabled": true,
-    "backup_interval": 1800
+    "backup_interval": 3600
   },
   "logging": {
     "level": "WARNING",
     "file": "logs/app.log",
-    "max_size": 52428800,
-    "backup_count": 10
+    "max_size": 10485760,
+    "backup_count": 5
   },
   "blog": {
     "posts_per_page": 20,
     "cache_enabled": true,
-    "cache_ttl": 7200
+    "cache_ttl": 3600
   },
   "media": {
-    "max_file_size": 104857600,
-    "allowed_formats": ["jpg", "jpeg", "png", "gif", "mp4", "webm"],
+    "max_file_size": 52428800,
+    "allowed_formats": [
+      "jpg",
+      "jpeg",
+      "png",
+      "gif",
+      "mp4",
+      "webm"
+    ],
     "compression_enabled": true
   },
   "seo": {
