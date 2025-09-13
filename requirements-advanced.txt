@@ -1,0 +1,32 @@
+# Advanced Optimization Dependencies
+# ==================================
+
+# Core dependencies
+psutil>=5.9.0
+sqlite3  # Built-in with Python
+
+# Optional dependencies for advanced features
+redis>=4.5.0  # For Redis cache backend
+msgpack>=1.0.0  # For msgpack serialization
+lz4>=4.0.0  # For compression
+ujson>=5.0.0  # For faster JSON serialization
+
+# Development and testing
+pytest>=7.0.0
+pytest-cov>=4.0.0
+pytest-mock>=3.10.0
+pytest-html>=3.1.0
+
+# Performance monitoring
+memory-profiler>=0.60.0
+py-spy>=0.3.0  # For profiling
+
+# Code quality
+black>=22.0.0
+flake8>=5.0.0
+mypy>=0.991
+isort>=5.10.0
+
+# Documentation
+sphinx>=5.0.0
+sphinx-rtd-theme>=1.0.0

@@ -1,0 +1,42 @@
+{
+  "cache": {
+    "backend": "hybrid",
+    "max_size": 10000,
+    "max_memory_mb": 500,
+    "ttl_seconds": 3600,
+    "eviction_policy": "lru"
+  },
+  "monitoring": {
+    "enabled": true,
+    "interval": 1.0,
+    "alerts": {
+      "cpu_threshold": 80.0,
+      "memory_threshold": 85.0,
+      "disk_threshold": 90.0
+    }
+  },
+  "database": {
+    "path": "dist/blog/posts.db",
+    "optimize": true,
+    "vacuum": true,
+    "analyze": true,
+    "reindex": true
+  },
+  "memory": {
+    "optimize": true,
+    "monitor": true,
+    "gc_threshold": 0.8,
+    "max_memory_mb": 1000
+  },
+  "async": {
+    "max_workers": 8,
+    "max_priority_workers": 4,
+    "queue_size": 1000,
+    "timeout_seconds": 30
+  },
+  "performance": {
+    "enable_profiling": true,
+    "profile_output": "logs/profiling.json",
+    "benchmark_duration": 60
+  }
+}
