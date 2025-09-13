@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Union
 from contextlib import contextmanager
 from utils.logger import Logger
+from utils.performance import time_function, cached, ConnectionPool, optimize_database_queries
 
 
 class DatabaseManager:
@@ -25,8 +26,10 @@ class DatabaseManager:
         self.config = config_manager
         self.logger = Logger.get_logger(__name__)
         self._local = threading.local()
+        self._connection_pool = None
         self._ensure_database_exists()
         self._create_tables()
+        self._setup_connection_pool()
     
     def _ensure_database_exists(self):
         """Ensure database file and directory exist"""
@@ -34,6 +37,32 @@ class DatabaseManager:
         if db_dir and not os.path.exists(db_dir):
             os.makedirs(db_dir, exist_ok=True)
             self.logger.info(f"Created database directory: {db_dir}")
+    
+    def _setup_connection_pool(self):
+        """Setup connection pool for better performance"""
+        try:
+            def create_connection():
+                conn = sqlite3.connect(
+                    self.db_path,
+                    check_same_thread=False,
+                    timeout=30.0
+                )
+                conn.row_factory = sqlite3.Row
+                conn.execute("PRAGMA foreign_keys = ON")
+                # Enable WAL mode for better concurrency
+                conn.execute("PRAGMA journal_mode = WAL")
+                # Optimize for performance
+                conn.execute("PRAGMA synchronous = NORMAL")
+                conn.execute("PRAGMA cache_size = 10000")
+                conn.execute("PRAGMA temp_store = MEMORY")
+                return conn
+            
+            max_connections = self.config.get('database.max_connections', 10) if self.config else 10
+            self._connection_pool = ConnectionPool(create_connection, max_connections)
+            self.logger.info(f"Connection pool initialized with max {max_connections} connections")
+        except Exception as e:
+            self.logger.warning(f"Failed to setup connection pool: {e}")
+            self._connection_pool = None
     
     def _get_connection(self) -> sqlite3.Connection:
         """Get database connection (thread-local)"""
@@ -170,6 +199,8 @@ class DatabaseManager:
             self._get_connection().commit()
             return cursor.rowcount
     
+    @time_function("database.insert_post")
+    @optimize_database_queries
     def insert_post(self, post_data: Dict[str, Any]) -> bool:
         """
         Insert a new post
@@ -210,6 +241,8 @@ class DatabaseManager:
             self.logger.error(f"Failed to insert post: {e}")
             return False
     
+    @time_function("database.get_post")
+    @cached(ttl=300)  # Cache for 5 minutes
     def get_post(self, post_id: str) -> Optional[Dict[str, Any]]:
         """
         Get a single post by ID
@@ -224,6 +257,8 @@ class DatabaseManager:
         results = self.execute_query(query, (post_id,))
         return results[0] if results else None
     
+    @time_function("database.get_posts")
+    @cached(ttl=60)  # Cache for 1 minute
     def get_posts(self, limit: int = 20, offset: int = 0, 
                   category: Optional[str] = None,
                   published_only: bool = False) -> List[Dict[str, Any]]:
